@@ -36844,6 +36844,114 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/docs/client-integrations.md",
+      "sha256": "5ebd54d3f231e561c411c166f0416671bd46af905ff17787b2b6bd3dff548a50",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T17:42:35.064211+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Setup and push-replace share one rule for the Claude bridge: always ensured, placed first",
+        "authority": "Workshop maintenance on the developer's instruction (\"One shared rule, used by both\"); no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "3794357ea85ca0396f9cd7521f2b6a62bac22278a31546388a5b8163630f4f12",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/docs/installation.md",
+      "sha256": "faf1296f37bafdf41d81cd63014aa2368ec1f3b392afac38227642a54a868145",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T17:42:35.064211+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Setup and push-replace share one rule for the Claude bridge: always ensured, placed first",
+        "authority": "Workshop maintenance on the developer's instruction (\"One shared rule, used by both\"); no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "c0c7eb1a06e81363eaf2bcaf8efcfbdb685130c1037d802f8648f9d79f618722",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_clients.md",
+      "sha256": "875dc1328926ed637d0f93718773afb98a21f1969370274dd164c4d2c0d9dcf5",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T17:42:35.064211+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Setup and push-replace share one rule for the Claude bridge: always ensured, placed first",
+        "authority": "Workshop maintenance on the developer's instruction (\"One shared rule, used by both\"); no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "3f98774dae1aadeb251a14d8112b98556ac33daf2fa7581283a7ec82803f9574",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_push_integrations.md",
+      "sha256": "e7fc166ac8d2fd0f26cf6f110be7adb8cb3ab24491bb0988709bf4d0ba687880",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T17:42:35.064211+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Setup and push-replace share one rule for the Claude bridge: always ensured, placed first",
+        "authority": "Workshop maintenance on the developer's instruction (\"One shared rule, used by both\"); no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "ef391ba6638eafc9bccfb5beab394f0dcc0aafe73a64eb5b43c5c4167f0d5103",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_portable-cases-clients.md",
+      "sha256": "bbfb1b3b81e541482d0de5d45d97b5ff2fbe208ff34855a12d9ee9dcaacce3d9",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T17:42:35.064211+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Setup and push-replace share one rule for the Claude bridge: always ensured, placed first",
+        "authority": "Workshop maintenance on the developer's instruction (\"One shared rule, used by both\"); no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "7722ebd8e1283f4b87a6342d7147d676901534300626790dda45cd9ca7445dea",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_push_replace.md",
+      "sha256": "f3422d1e2dbd2bdecac093fb706917c2fd36eccf40ea3239f7030f72e3fff079",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T17:42:35.064211+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Setup and push-replace share one rule for the Claude bridge: always ensured, placed first",
+        "authority": "Workshop maintenance on the developer's instruction (\"One shared rule, used by both\"); no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "842fb2c09451cd915d05f33d37e32bbeb31d9380f6bcbb502354f400306c0ea6",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"

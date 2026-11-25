@@ -145,6 +145,26 @@ class PushReplaceTests(unittest.TestCase):
         self.assertTrue(again['unchanged'])
         self.assertFalse(again['applied'])
 
+    def test_setup_and_replacement_agree_on_every_integration_file(self):
+        # Setup has just run for both clients. With the same package, replacement may add only its own
+        # records; any other path here means the two commands disagree about an integration file.
+        records = {SYNC, BUILD, '.asdg/installation-ownership.json'}
+        plan = preview(self.source, self.client)
+        self.assertEqual(plan['conflicts'], [])
+        self.assertEqual({change['path'] for change in plan['changes']} - records, set())
+        # The same holds when the project already had its own Claude instructions before setup.
+        notes = '# Team Claude notes\nUse plan mode.\n'
+        (self.client / 'CLAUDE.md').write_text(notes)
+        self.initialize('both')
+        self.assertTrue((self.client / 'CLAUDE.md').read_text().endswith(notes))
+        plan = preview(self.source, self.client)
+        self.assertEqual({change['path'] for change in plan['changes']} - records, set())
+        # And in the other order: after replacement, setup has nothing left to change.
+        self.assertTrue(replace(self.source, self.client, apply=True, expected_plan=plan['plan_id'])['applied'])
+        before = self.snapshot()
+        self.initialize('both')
+        self.assertEqual(self.snapshot(), before)
+
     def test_plan_is_clock_independent_and_target_edit_invalidates(self):
         with patch('cli_push.now', return_value='2020-01-01T00:00:00Z'):
             first = preview(self.source, self.client)

@@ -503,7 +503,7 @@ runpy.run_path(entry, run_name='__main__')
             self.assertEqual((self.root / '.codex').exists(), 'codex' in expected)
             self.assertEqual((self.root / '.agents').exists(), 'codex' in expected)
             self.assertEqual((self.root / '.claude/skills').is_dir(), 'claude' in expected)
-            self.assertFalse((self.root / 'CLAUDE.md').exists())
+            self.assertEqual((self.root / 'CLAUDE.md').exists(), 'claude' in expected)
             self.assertEqual(self.statuses(), {n: 'COMPLETE' if n in expected else 'NOT_SELECTED' for n in ('codex', 'claude')})
             guard = json.loads(self.run_cli('status', '--json').stdout)['guard']['configuration']
             self.assertEqual(guard, 'PRESENT' if 'codex' in expected else 'NOT_INSTALLED')
@@ -601,15 +601,20 @@ runpy.run_path(entry, run_name='__main__')
         after = snapshot(self.root)
         self.assertEqual({k: after[k] for k in codex}, codex)
 
-    def test_claude_bridge_is_added_only_when_claude_md_would_hide_agents_md(self):
-        # Assumes no CLAUDE.md in the fixture's parent folders, which would itself require the bridge.
+    def test_claude_bridge_is_always_ensured_and_never_duplicates_a_user_import(self):
+        # One rule shared with push-replace: the outcome never depends on files in parent folders.
+        block = '<!-- ASDG:BEGIN claude-bridge-v1 -->\n@AGENTS.md\n<!-- ASDG:END claude-bridge -->\n'
         self.init('--client', 'claude')
-        self.assertFalse((self.root / 'CLAUDE.md').exists())
+        self.assertEqual((self.root / 'CLAUDE.md').read_text(), block)
+        self.assertEqual(self.statuses()['claude'], 'COMPLETE')
         notes = '# Team Claude notes\nUse plan mode.\n'
+        (self.root / 'CLAUDE.md').write_text(notes + '\n' + block)  # where push-replace used to write it
+        before = snapshot(self.root)
+        self.init('--client', 'claude')
+        self.assertEqual(snapshot(self.root), before)
         (self.root / 'CLAUDE.md').write_text(notes)
         self.assertEqual(self.statuses(expect=1)['claude'], 'DAMAGED')
         self.init('--client', 'claude')
-        block = '<!-- ASDG:BEGIN claude-bridge-v1 -->\n@AGENTS.md\n<!-- ASDG:END claude-bridge -->\n'
         self.assertEqual((self.root / 'CLAUDE.md').read_text(), block + '\n' + notes)
         self.assertIn(notes, [b.read_text() for b in (self.root / '.asdg/backups').glob('CLAUDE-before-*.md')])
         before = snapshot(self.root)

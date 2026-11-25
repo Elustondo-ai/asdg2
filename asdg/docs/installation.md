@@ -40,7 +40,7 @@ Claude prepares role/skill sources and adapters with Governance available by def
 | `.asdg/` | Target binding/provenance, inactive initial sprint, lifecycle, integration selection and append-only document receipts; existing state preserved |
 | `.agents/`, `.codex/` | Selected Codex adapters/configuration/hooks; collisions block, trust is separate |
 | `.claude/skills/` | Selected Claude adapters; existing files preserved or reported as conflicts |
-| `AGENTS.md`, optional `CLAUDE.md`, `.gitignore` | Managed integration plus preserved project text; instruction changes appear in preview, with instruction backups |
+| `AGENTS.md`, `CLAUDE.md` with the Claude integration, `.gitignore` | Managed integration plus preserved project text; instruction changes appear in preview, with instruction backups |
 | `docs/asdg/`, `logs/` | Missing generic stage introductions and log marker only; authored project content preserved |
 
 Existing incompatible versions, edited adapters or legacy linked installations require explicit repair/upgrade. Initialization does not reconcile them or grant lifecycle acceptance.
