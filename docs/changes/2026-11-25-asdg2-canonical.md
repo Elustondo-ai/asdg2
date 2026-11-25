@@ -1,5 +1,7 @@
 # asdg2 becomes the canonical repository
 
+> **Renamed later the same day.** The skills went from `asdg-meta-*` to `asdg2-*` and the folder from `meta/` to `asdg2/`. This record keeps the names used when it was written; see [the rename](2026-11-25-asdg2-skill-names.md).
+
 Pablo decided that this repository keeps the name `asdg2`: the methodology is ASDG, in the `asdg/` folder, and the project that develops it is asdg2. The old repository `Elustondo-ai/asdg` stays for now and will be retired later, after asdg2 has been tried in a sample project.
 Until this change only `push-replace` accepted asdg2, as a temporary allowance. The layout itself is pictured in the [layout record](2026-11-25-workshop-layout.md).
 

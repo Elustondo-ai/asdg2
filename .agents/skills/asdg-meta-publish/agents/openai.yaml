@@ -1,5 +1,0 @@
-interface:
-  display_name: "ASDG Meta: publish a release"
-  default_prompt: "Use $asdg-meta-publish."
-policy:
-  allow_implicit_invocation: false

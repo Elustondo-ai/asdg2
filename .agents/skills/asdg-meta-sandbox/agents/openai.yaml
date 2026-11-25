@@ -1,5 +1,0 @@
-interface:
-  display_name: "ASDG Meta: first install into a sample project"
-  default_prompt: "Use $asdg-meta-sandbox."
-policy:
-  allow_implicit_invocation: false

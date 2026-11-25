@@ -1,0 +1,5 @@
+interface:
+  display_name: "ASDG2: publish a release"
+  default_prompt: "Use $asdg2-publish."
+policy:
+  allow_implicit_invocation: false

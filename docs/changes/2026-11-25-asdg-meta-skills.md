@@ -1,7 +1,9 @@
 # ASDG Meta: the workshop gets its own skills
 
+> **Renamed later the same day.** The skills went from `asdg-meta-*` to `asdg2-*` and the folder from `meta/` to `asdg2/`. This record keeps the names used when it was written; see [the rename](2026-11-25-asdg2-skill-names.md).
+
 The workshop repository had instructions but no skills of its own: typing `/` in it showed nothing for ASDG, because the product's skills are source text here and are only installed in client projects.
-Pablo chose not to bring the ASDG Admin role into the workshop, and to give it its own skills instead, under the name ASDG Meta. The picture is in the [ASDG Meta overview](../../meta/README.md).
+Pablo chose not to bring the ASDG Admin role into the workshop, and to give it its own skills instead, under the name ASDG Meta. The picture is in the [ASDG Meta overview](../../asdg2/README.md).
 
 ## What was added
 

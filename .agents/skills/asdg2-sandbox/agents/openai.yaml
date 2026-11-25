@@ -1,0 +1,5 @@
+interface:
+  display_name: "ASDG2: first install into a sample project"
+  default_prompt: "Use $asdg2-sandbox."
+policy:
+  allow_implicit_invocation: false
