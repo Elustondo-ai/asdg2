@@ -12,7 +12,7 @@ The replacement planner needs exact package membership and a verified client bin
 
 ## Public interface
 
-`validated_source(source)` accepts a standalone canonical Git root. It requires an exact manifest, the canonical origin, a committed HEAD and the thirteen lifecycle identities. The returned `files` mapping is package-relative bytes; `identity` records repository, package and manifest digests, with a commit only when the entire package matches that commit. Dirty package snapshots remain usable after manifest reconciliation, with `commit: null`.
+`validated_source(source)` accepts the canonical Git root, with the package either at that root or in its `asdg/` folder, as in the workshop layout; the package folder itself is refused as a source, and so is a nested repository there. It requires an exact manifest, the canonical origin, a committed HEAD and the thirteen lifecycle identities. The returned `files` mapping is package-relative bytes in both layouts, with `core` and `prefix` naming where the package was found; `identity` records repository, package and manifest digests, with a commit only when the entire package matches that commit. Dirty package snapshots remain usable after manifest reconciliation, with `commit: null`.
 
 `target_identity(root)` requires an initialized embedded client at its Git worktree root. It validates project layout and reads sprint/lifecycle through the executing distribution's validators. It preserves their bytes and rejects the canonical provider as a client.
 

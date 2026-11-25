@@ -16,6 +16,8 @@ python3 scripts/cli.py push-replace --source /path/to/asdg --target /path/to/cli
 python3 scripts/cli.py push-replace --target /path/to/client --verify --json
 ```
 
+In the workshop repository the package is the `asdg/` folder: pass the repository root as `--source` and run `asdg/scripts/cli.py`.
+
 The preview includes exact proposed bytes in base64, before/after hashes, clients and conflicts. Apply requires its exact digest. Changes to source, destination, ownership evidence or review history invalidate the plan. No network lookup selects a version; an uncommitted source snapshot is never attributed to an older commit.
 
 The target must already be initialized. First adoption uses the exact installed package inventory and recognized generated integrations as bounded local evidence; unknown collisions block replacement. Later runs use the validated [ownership receipt](../metadata/push-replace-ownership.schema.json). The receipt is not an authenticated approval.

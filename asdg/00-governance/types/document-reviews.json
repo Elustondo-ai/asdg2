@@ -36682,6 +36682,96 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_push_inventory.md",
+      "sha256": "da4c8a5445b9194b33fec79206fadc633f23f273c71e6edb1d3853aa1c55f5a5",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T15:51:29.401475+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "push-replace reads its source from either layout: package at the Git root or in its asdg folder",
+        "authority": "Workshop maintenance on the developer's instruction; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "040f89c403395323700e2d44148248ab0a59009d368a6f0fa905355b193b0723",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_push.md",
+      "sha256": "d876ba9fddacad8ce3b70a88cace92c51a7dc7e3c3ad6358335424ddc0a55064",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T15:51:29.401475+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "push-replace reads its source from either layout: package at the Git root or in its asdg folder",
+        "authority": "Workshop maintenance on the developer's instruction; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "ef628c92b9e957cff604386beedfd6ab28aaa314594082dfa88dcc5dd6026274",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_push_inventory.md",
+      "sha256": "29d991ce98dfba1b0b4ecfeee1717ca1e12709218c337dda0e04d7bb8a39ec7c",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T15:51:29.401475+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "push-replace reads its source from either layout: package at the Git root or in its asdg folder",
+        "authority": "Workshop maintenance on the developer's instruction; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "6a3a89e4e2c3649fd362dfdb5ef452388c94e491f2d6086c83ce0209ebd46309",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_push_replace.md",
+      "sha256": "dd7985fb25d14e292e9ab71bf780611947fe50fc95f2ae0701dbd7a9bc5f875c",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T15:51:29.401475+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "push-replace reads its source from either layout: package at the Git root or in its asdg folder",
+        "authority": "Workshop maintenance on the developer's instruction; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "b246c95f8c087e07c22bdcf607efd5f718df142a0b0dccbe0060f6d0cc775bb0",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/docs/push-replace.md",
+      "sha256": "e0e42a20a24baa035931148ec2dbe8e6a65a0a9b55c809b61791cf0d4111cdd3",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T15:51:29.401475+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "push-replace reads its source from either layout: package at the Git root or in its asdg folder",
+        "authority": "Workshop maintenance on the developer's instruction; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "040bf6c20f3833f4f4e37f6ec1c2e9e808bf9d2dad89ee59e37258613907c734",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"

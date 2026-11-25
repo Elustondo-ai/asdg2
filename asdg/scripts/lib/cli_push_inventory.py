@@ -168,11 +168,16 @@ def validated_source(source: Path) -> dict:
     head = git_value(root, 'rev-parse', 'HEAD')
     remote = git_value(root, 'remote', 'get-url', 'origin')
     if not git_root or Path(git_root).resolve() != root or not head or not remote:
-        raise Conflict('Source must be a standalone canonical Git root with a committed HEAD and origin.')
+        raise Conflict('Source must be the canonical Git root with a committed HEAD and origin.')
     if repository_id(remote) != CANONICAL:
         raise Conflict('Source Git origin is not the canonical ASDG repository.')
-    names = _package_index(read_safe(root, INDEX))
-    files = {name: read_safe(root, name) for name in names}
+    # The package is the Git root itself, or its asdg/ folder in the workshop layout.
+    prefix = '' if read_safe(root, INDEX) is not None else 'asdg/'
+    core = root / 'asdg' if prefix else root
+    if prefix and os.path.lexists(core / '.git'):
+        raise Conflict('Source package folder must not be a nested repository.')
+    names = _package_index(read_safe(core, INDEX))
+    files = {name: read_safe(core, name) for name in names}
     if any(value is None for value in files.values()):
         raise Conflict('Missing file in source package inventory.')
     descriptor = _distribution(files[DESCRIPTOR])
@@ -207,10 +212,10 @@ def validated_source(source: Path) -> dict:
                                          'ASDG-%02d' % role['stage']) for role in roles)):
         raise Conflict('Source must preserve governance 00 and all twelve specialists.')
     from build_identity import commit_mismatch
-    commit = head if commit_mismatch(root, head, files) is None else None
+    commit = head if commit_mismatch(root, head, files, prefix) is None else None
     generator_files = {name: digest(raw) for name, raw in files.items()
                        if name.startswith('scripts/') and name.endswith('.py')}
-    return {'root': root, 'files': files, 'descriptor': descriptor, 'catalog': catalog,
+    return {'root': root, 'core': core, 'prefix': prefix, 'files': files, 'descriptor': descriptor, 'catalog': catalog,
             'catalog_sha256': digest(files[CATALOG]),
             'generator_sha256': digest(canonical(generator_files)),
             'identity': {'repository': identity, 'commit': commit,

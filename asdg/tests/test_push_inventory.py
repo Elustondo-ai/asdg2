@@ -100,6 +100,27 @@ class InventoryTests(unittest.TestCase):
         with self.assertRaises(Conflict):
             inventory.validated_source(self.source / 'metadata')
 
+    def test_source_may_keep_the_package_in_an_asdg_folder(self):
+        standalone = inventory.validated_source(self.source)
+        package = self.source / 'asdg'
+        package.mkdir()
+        for entry in sorted(p.name for p in self.source.iterdir() if p.name not in ('.git', 'asdg')):
+            git(self.source, 'mv', entry, 'asdg/' + entry)
+        git(self.source, '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '-qm', 'workshop layout')
+        nested = inventory.validated_source(self.source)
+        self.assertEqual((nested['core'], nested['prefix']), (package, 'asdg/'))
+        self.assertEqual(nested['files'], standalone['files'])
+        self.assertEqual(nested['identity']['commit'], git(self.source, 'rev-parse', 'HEAD'))
+        self.assertEqual(nested['identity']['package_sha256'], standalone['identity']['package_sha256'])
+        with self.assertRaises(Conflict):  # The Git root is the source, never the package folder itself.
+            inventory.validated_source(package)
+        write(package, 'AGENTS.md', b'changed methodology')
+        with self.assertRaisesRegex(Conflict, 'integrity'):
+            inventory.validated_source(self.source)
+        (package / '.git').mkdir()
+        with self.assertRaisesRegex(Conflict, 'nested repository'):
+            inventory.validated_source(self.source)
+
     def test_strict_json_rejects_duplicate_keys_and_nonfinite_values(self):
         for value in ('{"a":1,"a":2}', '{"a":NaN}', '{"a":Infinity}'):
             with self.subTest(value=value), self.assertRaises(Conflict):
