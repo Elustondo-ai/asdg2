@@ -14,6 +14,7 @@ A help request explains commands only: do not execute the listed workflows, insp
 
 In Claude Code use `/asdg-help`; in Codex use `$asdg-help`. Apply that prefix distinction to every skill below; these are chat skills, not terminal subcommands.
 If native discovery is unavailable, ask the agent to read and follow `asdg/skills/asdg-help/SKILL.md`; do not claim the command is installed or working from source presence alone.
+In Claude Code, commands that only the human may start (`disable-model-invocation: true`, such as `asdg-focus` and `asdg-status`) are absent from the agent's own skill list but still appear in the human's `/` menu. Judge availability from `.claude/skills/<name>/SKILL.md`, never from the agent's own list.
 With no topic, show the complete portable command table below, a few useful examples, and a link to the terminal reference. With a named command or task, explain the relevant entry first; show the full list when requested.
 Read the relevant linked canonical skill before explaining arguments, prerequisites or effects in detail. Descriptions below are navigation, not replacement policy.
 Keep missing client capabilities and optional dependencies visible: automated team setup and development panes require supported native tools; OpenSpec needs its separately installed workflow.

@@ -37204,6 +37204,24 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/skills/asdg-help/SKILL.md",
+      "sha256": "ba92c5cb75c6275ea0cb3668131a79481781d4422ff3f3c031d9d71cbf8e6060",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T20:22:03.967262+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Help explains that user-only commands are missing from the agent's own skill list in Claude Code",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "b5c8f550bdfb40a31595767b99d202cbae5fe16d63956ece25135a128dcb4b9f",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"
