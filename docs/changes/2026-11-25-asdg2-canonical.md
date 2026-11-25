@@ -21,10 +21,11 @@ Until this change only `push-replace` accepted asdg2, as a temporary allowance. 
 
 | Check | Result |
 | --- | --- |
-| Full product test suite | SUITE_RESULT |
+| Full product test suite | 396 run, none failed, 14 skipped |
 | New tests: a renamed canonical keeps a client's records; the former name in `push-replace`; the package and the source check name the same repositories | Pass; the upgrade test fails without the change |
 | Upgrade preview of a scratch copy of the Alice client, from asdg2 under its real name | Accepted, with baseline "adopted snapshot from github.com/elustondo-ai/asdg" |
-| REAL_CHECKS | REAL_RESULTS |
+| Installing from a clone of asdg2 under its real name, preview only | Accepted as a verified local clone of commit `78b5775`; 551 files planned; the sample project untouched |
+| `push-replace` from commit `78b5775` to `agentic-sandbox` | No conflicts; 35 files, all inside ASDG's own folders; applied and verified; a second preview had nothing to do |
 
 ## Seen in passing, not caused by this change
 
@@ -33,6 +34,7 @@ Until this change only `push-replace` accepted asdg2, as a temporary allowance. 
 
 ## What is not done
 
+- **No `asdg-meta-promote` skill yet.** Promotion works in the tests, but the manifest conflict above should be understood before it becomes a routine step.
 - **`asdg-component` and `asdg-presentation`** are also workshop-only skills still inside `asdg/skills/`. They have code, tests and references in shipped help, so moving them to ASDG Meta is a separate change.
 - **The two role-based tools** named in the layout record still hard-code the old name and the old layout.
 - **No real client project was changed**, and no agent session has been tried.
