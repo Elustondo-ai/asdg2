@@ -286,6 +286,19 @@ runpy.run_path(entry, run_name='__main__')
             self.assertEqual((self.root / path).read_bytes(), data)
         self.assertFalse((self.root / 'openspec/changes').exists())
 
+    def test_each_role_entry_is_headed_with_its_catalogue_title(self):
+        sys.path.insert(0, str(CORE / 'scripts'))
+        import check
+        self.assertEqual([issue for issue in check.validate() if 'Role heading' in issue], [])
+        core = Path(tempfile.mkdtemp(prefix='asdg-heading-')) / 'asdg'
+        self.addCleanup(shutil.rmtree, core.parent)
+        shutil.copytree(CORE, core, ignore=shutil.ignore_patterns('.git', '__pycache__'))
+        entry = core / '05-high-level-design-and-architecture/AGENTS.md'
+        entry.write_text(entry.read_text().replace('# High-Level Architecture Agent', '# Architecture Agent', 1))
+        found = [issue for issue in check.validate(core) if 'Role heading' in issue]
+        self.assertEqual(len(found), 1)
+        self.assertIn('High-Level Architecture Agent', found[0])
+
     def test_gui_visual_rule_is_shared_by_all_role_entry_points(self):
         self.init()
         self.root = self.root.rename(self.root.parent / 'relocated gui client')
