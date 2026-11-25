@@ -37222,6 +37222,42 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/skills/asdg-status/status-format.md",
+      "sha256": "32015fa685818b4fcc8ba4679e106f91aeef8dfe8c50f31430407b0a8a7c8320",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T20:30:42.691450+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Repoint two links to the renamed Status section on team readiness",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "37200c661bb7aca591938ef0486856fc8838595d4618f9db333c829aa0eb0d8a",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-suggestion/SKILL.md",
+      "sha256": "924e59e159ca73077f572262ea378b628481db97c77b0a38610c83f6abe7aeab",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T20:30:42.691450+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Repoint two links to the renamed Status section on team readiness",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "175e26873427bd6410bc4ffcc1c4bb5d2135472ace9bf786e511e420012de326",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"
