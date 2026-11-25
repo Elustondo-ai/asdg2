@@ -27,4 +27,4 @@ The helper scripts, the tests and what each skill does are unchanged. The regist
 | Registration check | Current for all six skills, for both tools |
 | Links in the root documents, `asdg2/` and the change records | All resolve |
 | Product files | None changed; the integrity check passes, so the product tests were not rerun |
-| The skills appearing as `/asdg2-…` in a new session | Not verified; it needs a new session |
+| The skills appearing as `/asdg2-…` in a new session | Seen by Pablo in a new Claude Code session in this repository: all six are listed, each with its description. Codex was not checked |
