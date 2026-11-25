@@ -31,7 +31,7 @@ The integrity check compares the product with `asdg/metadata/MANIFEST.json`. Ref
 ## Trying a change for real
 
 The tests use temporary projects and a simulated GitHub. They do not show how an agent behaves in a real client session.
-To see that, install the product into a separate, nearly empty client repository and work there. Keep that sandbox outside this repository.
+To see that, install the product into a separate, nearly empty client repository and work there; the [README](README.md) gives the verified steps. Keep that sandbox outside this repository.
 
 ## Where things are
 
