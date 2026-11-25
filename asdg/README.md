@@ -8,15 +8,15 @@ This consolidated pilot is a review candidate; packaging does not establish huma
 
 ![A verified ZIP carries one asdg folder into the developer's Git repository, where initialization creates local integrations and state.](docs/images/distribution-flow.svg)
 
-## Standalone source and contributions
+## Canonical source and contributions
 
-This repository root is the intended canonical development and distribution source; consumers receive it under `<project>/asdg/`.
-The prepared cutover is pending human review and commit. No release assets are published here by this migration.
+The canonical source is the `asdg/` folder of the workshop repository; consumers receive the same folder as `<project>/asdg/`.
+The workshop root holds the maintainers' own instructions and tools, which are never shipped. No release assets are published by this layout change.
 For a reviewed local clone, follow [Clone + Prompt](docs/install-clone-prompt.md); the source entry point is `scripts/init.py`.
 Source-only migration evidence is retained under `docs/migration/`; review it before cutover.
 Maintainers change definitions here, run the [build and verification commands](docs/distribution-build.md), review the resulting manifest and propose a focused change for human review.
-Do not initialize the source checkout as an application. Source checks use `scripts/check.py`; installed-client checks use `asdg/scripts/cli.py verify`.
-The catalogue's `asdg/` paths describe installed consumers, not a nested source directory.
+Do not initialize the workshop as an application. Source checks use `asdg/scripts/check.py` from the workshop root; installed-client checks use `asdg/scripts/cli.py verify`.
+The catalogue's `asdg/` paths are the same in the workshop and in installed consumers.
 
 ## Quick Start — give your agent the repository URL
 

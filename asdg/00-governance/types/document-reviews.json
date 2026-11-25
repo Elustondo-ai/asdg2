@@ -36646,6 +36646,42 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/AGENTS.md",
+      "sha256": "f0975f1e70fffc1e0827e21f90561bf8eec46e3b073b9988d9917fd97e504ef1",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T15:25:11.517054+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Describe the workshop layout: the product lives in asdg/ and does not govern its maintainers",
+        "authority": "Workshop maintenance on the developer's instruction; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "7339b122025b1902f006cb43384842399dfeeef6777c88bc77e25be09cc00071",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/README.md",
+      "sha256": "fd1cf02dcc24cc5207df6ba49e1a538f3828e38e0f9b49ed2b889c9ad7b90ce3",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T15:25:11.517054+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Describe the workshop layout: the product lives in asdg/ and does not govern its maintainers",
+        "authority": "Workshop maintenance on the developer's instruction; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "6a2c895a356a08ac93e3ff1a5b275e466a1989977a98368bb59b118afacf2668",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"

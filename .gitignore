@@ -1,0 +1,5 @@
+# Workshop-level ignores. The product keeps its own rules in asdg/.gitignore.
+/build/
+**/__pycache__/
+*.pyc
+.DS_Store
