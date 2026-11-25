@@ -18,9 +18,11 @@ DESCRIPTOR = 'metadata/distribution.json'
 CATALOG = 'metadata/push-replace-catalog.json'
 SCHEMA = 'metadata/push-replace-ownership.schema.json'
 OWNERSHIP = '.asdg/installation-ownership.json'
-CANONICAL = 'github.com/elustondo-ai/asdg'
-# The workshop-layout repository publishes the same methodology while it takes over that name.
-CANONICAL_SOURCES = (CANONICAL, 'github.com/elustondo-ai/asdg2')
+CANONICAL = 'github.com/elustondo-ai/asdg2'
+# The repository was first published under this name. It stays accepted so that existing
+# installations and their receipts keep working; metadata/distribution.json lists the same names.
+FORMER = ('github.com/elustondo-ai/asdg',)
+CANONICAL_SOURCES = (CANONICAL, *FORMER)
 HASH = re.compile(r'[0-9a-f]{64}')
 ENTRY_KINDS = {
     'distribution': ('shared', 'whole_file'), 'codex-skills': ('codex', 'whole_file'),

@@ -40,7 +40,7 @@ Use this after the product changed here and a project that already has ASDG shou
 
 - **A stale plan is refused.** If the source or the project changed after the preview, preview again.
 - **An interrupted update can be resumed or rolled back** with `--recover`; follow what the command reports and do not repair files by hand.
-- **Only `push-replace` accepts this repository as its source for now.** `upgrade` and installing from a clone still expect the original repository name.
+- **`upgrade` is the careful alternative.** It compares file by file against what the project last adopted and stops on any conflict, where `push-replace` replaces what ASDG owns. Use `upgrade` only when the human asks for it.
 
 ## Report
 

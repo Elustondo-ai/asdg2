@@ -36952,6 +36952,258 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/AGENTS.md",
+      "sha256": "bbb8fc2f5af6173707d7085816f217f638efda4bf2a38af14a27eb9d346d8e47",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T18:45:26.046633+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "asdg2 is the canonical repository; Elustondo-ai/asdg stays accepted as its former name",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "f0975f1e70fffc1e0827e21f90561bf8eec46e3b073b9988d9917fd97e504ef1",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/README.md",
+      "sha256": "9702a385ad856d0e3fbb98530b2a8963d160523ec3ec19163e287238eccceca6",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T18:45:26.046633+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "asdg2 is the canonical repository; Elustondo-ai/asdg stays accepted as its former name",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "fd1cf02dcc24cc5207df6ba49e1a538f3828e38e0f9b49ed2b889c9ad7b90ce3",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/docs/distribution-build.md",
+      "sha256": "78f7cba2e359c7ddcbc1f3edddd47966943753fb2f9767f6806cf398aadc04ee",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T18:45:26.046633+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "asdg2 is the canonical repository; Elustondo-ai/asdg stays accepted as its former name",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "9dff6197f759bfd8d608c3bed4c652c2bc3248f706eb620567a9cccfd2c76c07",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/docs/install-clone-prompt.md",
+      "sha256": "1a382d5fdb73c015a5e2a1e182a4f26bf22061758dbf339754ad67809f29b6ba",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T18:45:26.046633+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "asdg2 is the canonical repository; Elustondo-ai/asdg stays accepted as its former name",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "6ee7fc0f556db1b05fdf0db831cc5baffe3877f02bf404c1a1aaf02c080b90ba",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/docs/installation.md",
+      "sha256": "7653c0ea24c668ce79ee224e64cffc2d70a1e3f8ed2ffc0fd3dae05de9b04e9d",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T18:45:26.046633+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "asdg2 is the canonical repository; Elustondo-ai/asdg stays accepted as its former name",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "faf1296f37bafdf41d81cd63014aa2368ec1f3b392afac38227642a54a868145",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/docs/push-replace.md",
+      "sha256": "76e64c8ba4e718437bf123448eae2ed46c462beaa2c1aff2e26c527f437253e8",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T18:45:26.046633+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "asdg2 is the canonical repository; Elustondo-ai/asdg stays accepted as its former name",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "121492e17436d2411faa572db29ee69d3669a8f94feef31c64129fe4f7e5de34",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/docs/review-loop.md",
+      "sha256": "e6555e8cf064c3f18e5c1db46ee99dd842721347549e9cf227c6cefd015f8c8e",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T18:45:26.046633+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "asdg2 is the canonical repository; Elustondo-ai/asdg stays accepted as its former name",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "974697aac988cb366123e6a948d9d4b38c44c008c336c15a015b4c36cacf28f6",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/docs/synchronization.md",
+      "sha256": "453d4a891404894ea05c1c9286c7047ac50a684ce31666d1212f8141427b3b13",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T18:45:26.046633+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "asdg2 is the canonical repository; Elustondo-ai/asdg stays accepted as its former name",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "f2606b2da6f453d8dca1d9f356961a9d8036fd2183d4f944e57a3b2dbaebeff6",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_push_inventory.md",
+      "sha256": "62bfc5bbac2aea72f095783aae0abd28cffaeec9d0ce762c5ee394b3268a43ae",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T18:45:26.046633+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "asdg2 is the canonical repository; Elustondo-ai/asdg stays accepted as its former name",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "fbd3ed468632511d3107b479c15e5b469f2f665c025049ae8173fa6f430fc0e2",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_sync.md",
+      "sha256": "9e8a938b39637f340abf3ca9053a8d64623fc1bac71311a86d8301d2865c5097",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T18:45:26.046633+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "asdg2 is the canonical repository; Elustondo-ai/asdg stays accepted as its former name",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "d6b3e754d24ed46dc3e289690b3bb082910afb1d7e1b4f053983e51ba25d2e9e",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_sync_manifest.md",
+      "sha256": "3ab7d57e563d793f6feb8fd960fc5d0a3a79c2ec7c89ffcc1eba941a3ac46904",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T18:45:26.046633+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "asdg2 is the canonical repository; Elustondo-ai/asdg stays accepted as its former name",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "7cdaaf2c03227f297d1af67dca2a9110438926dc4010100baf90cb2b0362a664",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_push_inventory.md",
+      "sha256": "6e7745d3f0006861a67bb5a7b1d1b1b12b5e33d375775a6c037a42e7518e6b9c",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T18:45:26.046633+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "asdg2 is the canonical repository; Elustondo-ai/asdg stays accepted as its former name",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "8c49c83a952534323c2026446f88d5b2619631aca8a406fcf7a2bb6ab093a1dc",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_push_replace.md",
+      "sha256": "5d0999a29965625e891fbad5cba6960643cd08577b807afada0ae8d97846d009",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T18:45:26.046633+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "asdg2 is the canonical repository; Elustondo-ai/asdg stays accepted as its former name",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "f3422d1e2dbd2bdecac093fb706917c2fd36eccf40ea3239f7030f72e3fff079",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_sync.md",
+      "sha256": "91e9040e6ab2e607d2d4f5449fd95757bb8510b5bde784bad18d105baf85f6ed",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T18:45:26.046633+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "asdg2 is the canonical repository; Elustondo-ai/asdg stays accepted as its former name",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "150d047193d3552bcb5dbe6516528ea43205cb9205ae3f5b3d41fc61861a6be2",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"

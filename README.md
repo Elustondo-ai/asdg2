@@ -8,7 +8,7 @@ This repository is where the ASDG methodology is maintained. The methodology its
 | Change ASDG | [The workshop instructions](AGENTS.md), then the files under `asdg/` |
 | Check that the product is consistent | `python3 asdg/scripts/check.py --integrity` |
 | Run the tests | `python3 -B -m unittest discover -s asdg/tests` |
-| Use the workshop's own skills | [ASDG Meta](meta/README.md): `asdg-meta-check`, `asdg-meta-record-change`, `asdg-meta-sandbox`, `asdg-meta-update-client` |
+| Use the workshop's own skills | [ASDG Meta](meta/README.md): six skills named `asdg-meta-`, for checking, recording, building, trying in a sample project, updating a client and publishing |
 
 This repository is a meta project. ASDG is not installed here and must not be.
 

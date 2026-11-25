@@ -2,7 +2,7 @@
 
 ASDG initialization installs the methodology and prepares the project’s ASDG team.
 
-The recommended [repository-URL Quick Start](https://github.com/Elustondo-ai/asdg#quick-start--give-your-agent-the-repository-url) lets the agent acquire the ZIP safely. Manual ZIP + Prompt and Clone + Prompt remain alternatives using one Python 3.9+ engine on macOS/Linux. The prompts select inputs, show the plan and wait for approval; they never implement a second installer.
+The recommended [repository-URL Quick Start](../README.md#quick-start--give-your-agent-the-repository-url) lets the agent acquire the ZIP safely. Manual ZIP + Prompt and Clone + Prompt remain alternatives using one Python 3.9+ engine on macOS/Linux. The prompts select inputs, show the plan and wait for approval; they never implement a second installer.
 
 ![Both acquisitions use one integrity, approval and verification engine; the approved team workflow prepares Governance before the final Status assessment.](images/installation-engine.svg)
 

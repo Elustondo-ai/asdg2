@@ -18,10 +18,12 @@ flowchart LR
 | --- | --- | --- |
 | [`asdg-meta-check`](skills/asdg-meta-check/SKILL.md) | After any change, and before saying it is done | Yes |
 | [`asdg-meta-record-change`](skills/asdg-meta-record-change/SKILL.md) | When a change is finished and its tests pass | Yes |
+| [`asdg-meta-build`](skills/asdg-meta-build/SKILL.md) | To get the product as a ZIP file tied to a commit | Yes |
 | [`asdg-meta-sandbox`](skills/asdg-meta-sandbox/SKILL.md) | To install the product into a sample project for a first trial | Only when asked |
 | [`asdg-meta-update-client`](skills/asdg-meta-update-client/SKILL.md) | To update a project that already has ASDG | Only when asked |
+| [`asdg-meta-publish`](skills/asdg-meta-publish/SKILL.md) | To publish a version as a GitHub release; not yet run in this layout | Only when asked |
 
-In Claude Code type `/asdg-meta-check`; in Codex type `$asdg-meta-check`. The two that write into another project never start on an agent's own initiative.
+In Claude Code type `/asdg-meta-check`; in Codex type `$asdg-meta-check`. The three that write outside this repository never start on an agent's own initiative.
 
 ## The tools
 
