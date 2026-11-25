@@ -36772,6 +36772,78 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_push_inventory.md",
+      "sha256": "fbd3ed468632511d3107b479c15e5b469f2f665c025049ae8173fa6f430fc0e2",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T17:15:04.217344+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "push-replace accepts the workshop repository asdg2 as a canonical source during the move",
+        "authority": "Workshop maintenance on the developer's instruction (\"accept asdg2\"); no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "da4c8a5445b9194b33fec79206fadc633f23f273c71e6edb1d3853aa1c55f5a5",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_push_inventory.md",
+      "sha256": "8c49c83a952534323c2026446f88d5b2619631aca8a406fcf7a2bb6ab093a1dc",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T17:15:04.217344+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "push-replace accepts the workshop repository asdg2 as a canonical source during the move",
+        "authority": "Workshop maintenance on the developer's instruction (\"accept asdg2\"); no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "29d991ce98dfba1b0b4ecfeee1717ca1e12709218c337dda0e04d7bb8a39ec7c",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_push_replace.md",
+      "sha256": "842fb2c09451cd915d05f33d37e32bbeb31d9380f6bcbb502354f400306c0ea6",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T17:15:04.217344+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "push-replace accepts the workshop repository asdg2 as a canonical source during the move",
+        "authority": "Workshop maintenance on the developer's instruction (\"accept asdg2\"); no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "dd7985fb25d14e292e9ab71bf780611947fe50fc95f2ae0701dbd7a9bc5f875c",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/docs/push-replace.md",
+      "sha256": "121492e17436d2411faa572db29ee69d3669a8f94feef31c64129fe4f7e5de34",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-25T17:15:04.217344+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "push-replace accepts the workshop repository asdg2 as a canonical source during the move",
+        "authority": "Workshop maintenance on the developer's instruction (\"accept asdg2\"); no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "e0e42a20a24baa035931148ec2dbe8e6a65a0a9b55c809b61791cf0d4111cdd3",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"

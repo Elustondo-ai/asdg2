@@ -16,7 +16,7 @@ python3 scripts/cli.py push-replace --source /path/to/asdg --target /path/to/cli
 python3 scripts/cli.py push-replace --target /path/to/client --verify --json
 ```
 
-In the workshop repository the package is the `asdg/` folder: pass the repository root as `--source` and run `asdg/scripts/cli.py`.
+In the workshop repository the package is the `asdg/` folder: pass the repository root as `--source` and run `asdg/scripts/cli.py`. The source's `origin` must be `Elustondo-ai/asdg` or, during the move to that layout, `Elustondo-ai/asdg2`.
 
 The preview includes exact proposed bytes in base64, before/after hashes, clients and conflicts. Apply requires its exact digest. Changes to source, destination, ownership evidence or review history invalidate the plan. No network lookup selects a version; an uncommitted source snapshot is never attributed to an older commit.
 

@@ -19,6 +19,8 @@ CATALOG = 'metadata/push-replace-catalog.json'
 SCHEMA = 'metadata/push-replace-ownership.schema.json'
 OWNERSHIP = '.asdg/installation-ownership.json'
 CANONICAL = 'github.com/elustondo-ai/asdg'
+# The workshop-layout repository publishes the same methodology while it takes over that name.
+CANONICAL_SOURCES = (CANONICAL, 'github.com/elustondo-ai/asdg2')
 HASH = re.compile(r'[0-9a-f]{64}')
 ENTRY_KINDS = {
     'distribution': ('shared', 'whole_file'), 'codex-skills': ('codex', 'whole_file'),
@@ -169,7 +171,8 @@ def validated_source(source: Path) -> dict:
     remote = git_value(root, 'remote', 'get-url', 'origin')
     if not git_root or Path(git_root).resolve() != root or not head or not remote:
         raise Conflict('Source must be the canonical Git root with a committed HEAD and origin.')
-    if repository_id(remote) != CANONICAL:
+    origin = repository_id(remote)
+    if origin not in CANONICAL_SOURCES:
         raise Conflict('Source Git origin is not the canonical ASDG repository.')
     # The package is the Git root itself, or its asdg/ folder in the workshop layout.
     prefix = '' if read_safe(root, INDEX) is not None else 'asdg/'
@@ -182,7 +185,7 @@ def validated_source(source: Path) -> dict:
         raise Conflict('Missing file in source package inventory.')
     descriptor = _distribution(files[DESCRIPTOR])
     identity = repository_id(descriptor.get('canonical_repository', ''))
-    if identity != CANONICAL:
+    if identity not in CANONICAL_SOURCES:
         raise Conflict('Source does not identify the canonical ASDG repository.')
     hashes = _manifest(files[MANIFEST], names, descriptor['version'])
     if hashes != {name: digest(raw) for name, raw in files.items() if name != MANIFEST}:
@@ -218,7 +221,7 @@ def validated_source(source: Path) -> dict:
     return {'root': root, 'core': core, 'prefix': prefix, 'files': files, 'descriptor': descriptor, 'catalog': catalog,
             'catalog_sha256': digest(files[CATALOG]),
             'generator_sha256': digest(canonical(generator_files)),
-            'identity': {'repository': identity, 'commit': commit,
+            'identity': {'repository': origin, 'commit': commit,
                          'package_sha256': digest(canonical({name: digest(raw) for name, raw in files.items()})),
                          'manifest_sha256': digest(files[MANIFEST])}}
 
@@ -236,7 +239,7 @@ def target_identity(root: Path) -> dict:
     if not remote:
         raise Conflict('Target needs an identifiable origin repository.')
     repository = repository_id(remote)
-    if repository == CANONICAL:
+    if repository in CANONICAL_SOURCES:
         raise Conflict('The canonical source cannot be initialized/replaced as a client.')
     raw = read_safe(root, '.asdg/project.json')
     binding = _object(raw, '.asdg/project.json')
@@ -398,7 +401,7 @@ def validate_ownership(value, target=None, clients=None) -> dict:
     schema = _object(read_safe(CORE, SCHEMA), SCHEMA)
     if not _schema_matches(value, schema, schema):
         raise Conflict('Invalid or unsupported installation ownership receipt.')
-    if value['source']['repository'].lower() != CANONICAL:
+    if value['source']['repository'].lower() not in CANONICAL_SOURCES:
         raise Conflict('Ownership receipt has a foreign source repository.')
     if target is not None and value['target'] != target:
         raise Conflict('Ownership receipt belongs to another project binding or worktree.')

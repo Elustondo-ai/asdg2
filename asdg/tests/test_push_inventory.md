@@ -6,6 +6,7 @@ These tests exercise the read-only ownership boundary before a replacement plan 
 | --- | --- | --- |
 | Canonical Git source | Manifest-bound package and canonical origin. | Altered bytes fail integrity; a resealed dirty snapshot loses commit attribution. |
 | The same source in the workshop layout | The package moved into an `asdg/` folder of the Git root. | Same files, same package digest and exact commit attribution; the folder alone or a nested repository is refused. |
+| The workshop repository `asdg2` as origin | The same package, published under the second accepted name. | Accepted and recorded as the source; look-alike names are refused, and it can never be a client. |
 | Legacy embedded client | Exact old index plus an unknown adjacent document. | Only indexed candidates are returned; changing the inventory breaks its manifest binding. |
 | Local filesystem | Hard links, symlinks and a nested Git marker. | Every unsafe managed path fails before mutation. |
 | Ownership JSON | Both clients, unexpected fields and forged selectors. | Schema validity alone cannot widen writable category scope or move ownership to another project. |

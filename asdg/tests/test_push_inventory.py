@@ -100,6 +100,30 @@ class InventoryTests(unittest.TestCase):
         with self.assertRaises(Conflict):
             inventory.validated_source(self.source / 'metadata')
 
+    def test_workshop_repository_is_an_accepted_source_and_never_a_client(self):
+        workshop = 'github.com/elustondo-ai/asdg2'
+        self.assertEqual(inventory.validated_source(self.source)['identity']['repository'], inventory.CANONICAL)
+        git(self.source, 'remote', 'set-url', 'origin', 'https://github.com/Elustondo-ai/asdg2.git')
+        source = inventory.validated_source(self.source)
+        self.assertEqual(source['identity']['repository'], workshop)  # Records name where the commit lives.
+        self.assertEqual(source['identity']['commit'], git(self.source, 'rev-parse', 'HEAD'))
+        value = receipt()
+        value['source']['repository'] = workshop
+        self.validate(value)
+        for foreign in ('github.com/elustondo-ai/asdg3', 'github.com/example/asdg2'):
+            git(self.source, 'remote', 'set-url', 'origin', 'https://' + foreign + '.git')
+            with self.assertRaisesRegex(Conflict, 'origin'):
+                inventory.validated_source(self.source)
+            value['source']['repository'] = foreign
+            with self.assertRaisesRegex(Conflict, 'foreign source'):
+                self.validate(value)
+        client = self.root / 'workshop-as-client'
+        client.mkdir()
+        git(client, 'init', '-q')
+        git(client, 'remote', 'add', 'origin', 'git@github.com:Elustondo-ai/asdg2.git')
+        with self.assertRaisesRegex(Conflict, 'cannot be initialized/replaced as a client'):
+            inventory.target_identity(client)
+
     def test_source_may_keep_the_package_in_an_asdg_folder(self):
         standalone = inventory.validated_source(self.source)
         package = self.source / 'asdg'

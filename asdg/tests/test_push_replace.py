@@ -123,6 +123,28 @@ class PushReplaceTests(unittest.TestCase):
         # The workshop's own root instructions are outside the package and never reach the client.
         self.assertNotIn('workshop instructions', (self.client / 'AGENTS.md').read_text())
 
+    def test_workshop_repository_named_asdg2_replaces_and_is_recorded_as_the_source(self):
+        workshop = self.area / 'asdg2'
+        shutil.copytree(self.source, workshop / 'asdg', ignore=shutil.ignore_patterns('.git'))
+        git(workshop, 'init', '-q')
+        git(workshop, 'config', 'user.name', 'Fixture')
+        git(workshop, 'config', 'user.email', 'fixture@example.test')
+        git(workshop, 'remote', 'add', 'origin', 'https://github.com/Elustondo-ai/asdg2.git')
+        git(workshop, 'add', '.')
+        git(workshop, 'commit', '-qm', 'workshop repository')
+        plan = preview(workshop, self.client)
+        self.assertEqual(plan['conflicts'], [])
+        self.assertEqual(plan['source']['repository'], 'github.com/elustondo-ai/asdg2')
+        self.assertTrue(replace(workshop, self.client, apply=True, expected_plan=plan['plan_id'])['applied'])
+        self.assertTrue(verify_installed(self.client)['verified'])
+        state = json.loads((self.client / SYNC).read_text())['upstreams']
+        self.assertEqual(state['github.com/elustondo-ai/asdg2']['source_commit'], git(workshop, 'rev-parse', 'HEAD'))
+        receipt = json.loads((self.client / '.asdg/installation-ownership.json').read_text())
+        self.assertEqual(receipt['source']['repository'], 'github.com/elustondo-ai/asdg2')
+        again = replace(workshop, self.client, apply=True, expected_plan=preview(workshop, self.client)['plan_id'])
+        self.assertTrue(again['unchanged'])
+        self.assertFalse(again['applied'])
+
     def test_plan_is_clock_independent_and_target_edit_invalidates(self):
         with patch('cli_push.now', return_value='2020-01-01T00:00:00Z'):
             first = preview(self.source, self.client)
