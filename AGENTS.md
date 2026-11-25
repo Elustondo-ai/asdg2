@@ -13,8 +13,8 @@ The product is the [`asdg/`](asdg/README.md) folder: what a client project recei
 
 1. Make the bounded change the human asked for, and nothing wider. Report what you found beyond it instead of fixing it silently.
 2. Keep each Markdown file within 50 nonblank lines and keep every source file's companion page current, as the product's own [documentation standard](asdg/00-governance/docs/documentation-standard.md) requires.
-3. Run the checks below and report results plainly: what passed, what failed and what was not run.
-4. Record what changed: an exact-hash receipt for each edited product document in `asdg/00-governance/types/document-reviews.json`, and a short change record under `docs/changes/` at this root. The product's [maintenance procedure](asdg/admin/skills/maintain-rules/SKILL.md) is the model, without its role-selection steps.
+3. Check your work with [`asdg-meta-check`](meta/skills/asdg-meta-check/SKILL.md) and report results plainly: what passed, what failed and what was not run.
+4. Record what changed with [`asdg-meta-record-change`](meta/skills/asdg-meta-record-change/SKILL.md): an exact-hash receipt for each edited product document, a fresh manifest, and a short change record under `docs/changes/` at this root.
 5. Commit and push only when the human says so. Passing tests is not approval.
 
 ## Checks
@@ -31,13 +31,15 @@ The integrity check compares the product with `asdg/metadata/MANIFEST.json`. Ref
 ## Trying a change for real
 
 The tests use temporary projects and a simulated GitHub. They do not show how an agent behaves in a real client session.
-To see that, install the product into a separate, nearly empty client repository and work there; the [README](README.md) gives the verified steps. Keep that sandbox outside this repository.
+To see that, install the product into a separate, nearly empty client repository with [`asdg-meta-sandbox`](meta/skills/asdg-meta-sandbox/SKILL.md), and update it later with [`asdg-meta-update-client`](meta/skills/asdg-meta-update-client/SKILL.md). Both run only when the human asks and names the project. Keep that sandbox outside this repository.
 
 ## Where things are
 
 | Path | What it is |
 | --- | --- |
 | `asdg/` | The product: roles, shared skills, scripts, templates, tests and its own documentation |
+| `meta/` | [ASDG Meta](meta/README.md): the workshop's own skills, tools and tests, all named `asdg-meta-` |
+| `.claude/skills/`, `.agents/skills/` | Generated adapters that register those skills for Claude Code and Codex; never edit them by hand |
 | `docs/changes/` | The workshop's change records from the move to this layout onward |
 | `asdg/docs/asdg/` | The workshop's earlier change records and decisions, kept where they were written for now |
 | Everything else at the root | Workshop instructions and tools; not shipped |

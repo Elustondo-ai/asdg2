@@ -1,0 +1,5 @@
+interface:
+  display_name: "ASDG Meta: update a client project"
+  default_prompt: "Use $asdg-meta-update-client."
+policy:
+  allow_implicit_invocation: false
