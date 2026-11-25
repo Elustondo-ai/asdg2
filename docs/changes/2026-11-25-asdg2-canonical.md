@@ -27,6 +27,7 @@ Until this change only `push-replace` accepted asdg2, as a temporary allowance. 
 | New tests: a renamed canonical keeps a client's records; the former name in `push-replace`; the package and the source check name the same repositories | Pass; the upgrade test fails without the change |
 | Upgrade preview of a scratch copy of the Alice client, from asdg2 under its real name | Accepted, with baseline "adopted snapshot from github.com/elustondo-ai/asdg" |
 | Installing from a clone of asdg2 under its real name, preview only | Accepted as a verified local clone of commit `78b5775`; 551 files planned; the sample project untouched |
+| `push-replace` from commit `881c208` to LifeBuckets, a real client installed under the former name, at Pablo's request later the same day | No conflicts; 84 files added or changed, all inside ASDG's own folders; applied and verified; a second preview had nothing to do. The client now records both names as sources, and its application files have the same fingerprint before and after |
 | `push-replace` from commit `78b5775` to `agentic-sandbox` | No conflicts; 35 files, all inside ASDG's own folders; applied and verified; a second preview had nothing to do |
 
 ## Seen in passing, not caused by this change
@@ -39,4 +40,4 @@ Until this change only `push-replace` accepted asdg2, as a temporary allowance. 
 - **No `asdg-meta-promote` skill yet.** Promotion works in the tests, but the manifest conflict above should be understood before it becomes a routine step.
 - **`asdg-component` and `asdg-presentation`** are also workshop-only skills still inside `asdg/skills/`. They have code, tests and references in shipped help, so moving them to ASDG Meta is a separate change.
 - **The two role-based tools** named in the layout record still hard-code the old name and the old layout.
-- **No existing client project was changed.** Only the sandbox project `agentic-sandbox` was updated. No agent session has been tried in it yet.
+- **Alice and the website project were not changed.** The sandbox project and, later the same day, LifeBuckets were updated. Agent sessions have since run in the sandbox; none has been tried in LifeBuckets after its update.
