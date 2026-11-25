@@ -37,4 +37,4 @@ Until this change only `push-replace` accepted asdg2, as a temporary allowance. 
 - **No `asdg-meta-promote` skill yet.** Promotion works in the tests, but the manifest conflict above should be understood before it becomes a routine step.
 - **`asdg-component` and `asdg-presentation`** are also workshop-only skills still inside `asdg/skills/`. They have code, tests and references in shipped help, so moving them to ASDG Meta is a separate change.
 - **The two role-based tools** named in the layout record still hard-code the old name and the old layout.
-- **No real client project was changed**, and no agent session has been tried.
+- **No existing client project was changed.** Only the sandbox project `agentic-sandbox` was updated. No agent session has been tried in it yet.
