@@ -18,9 +18,10 @@ Run this in a team's lead chat. It starts the role chats 01 to 12 from this chat
 
 1. **Team.** Take the nickname and team number from this chat's first prompt. Without one, read them from this chat's title: `<Nickname> ASDG Team Lead` is team 1, `<Nickname> ASDG Team Lead N` is team N. If the title has another form, say so and stop.
 2. **Find what exists.** List the chats this chat started (`list_sessions` with `linked: true`). A role is present when one of them has that role's title.
-3. **Start each missing role,** 01 first, with one `start_session` call each: `initiation` `user_asked`, `context` `fresh`, `use_worktree` `false`, no `cwd`, so it works in this chat's folder, the `title` from the table (add ` N` from team 2, as in `05 Architecture 2`), `name` `asdg-NN-label` in lower case (add `-N` from team 2), `background` "ASDG team setup: this chat holds one specialist role for its team and waits for the human; it starts no project work.", and the `prompt` below with only the bracketed values filled in.
-4. **If the app refuses a start,** stop starting chats and try no other way.
-5. **Report** one line per role: its title and whether it was started, was already there or was not started. If any are missing, tell the human to type `/asdg-team-members-create` in this chat to add them.
+3. **Start each missing role,** 01 first and five at a time as step 4 says, with one `start_session` call each: `initiation` `user_asked`, `context` `fresh`, `use_worktree` `false`, no `cwd`, so it works in this chat's folder, the `title` from the table (add ` N` from team 2, as in `05 Architecture 2`), `name` `asdg-NN-label` in lower case (add `-N` from team 2), `background` "ASDG team setup: this chat holds one specialist role for its team and waits for the human; it starts no project work.", and the `prompt` below with only the bracketed values filled in.
+4. **Work in rounds of five.** The app lets a chat have at most five chats it started working at once. Start up to five missing roles, say in one line which ones, and end the turn. When the app wakes this chat after they report, start the next missing roles the same way, until none is left to try. A wake-up continues this run and needs no new authorization.
+5. **If a start is refused or denied,** do not retry that role and try no other way to start it. Go on with the other roles.
+6. **Report** when no role is left to try, one line per role: its title and whether it was started, was already there or was not started. If any are missing, tell the human to type `/asdg-team-members-create` in this chat to add them.
 
 | Role | Title |
 | --- | --- |

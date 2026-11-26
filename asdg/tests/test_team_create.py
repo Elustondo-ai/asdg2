@@ -66,6 +66,14 @@ class TeamCreate(unittest.TestCase):
         self.assertIn('asdg/skills/asdg-focus/SKILL.md', prompt)
         self.assertIn('create no chat', prompt)
 
+    def test_members_are_started_in_rounds_of_five(self):
+        members = page('asdg-team-members-create')
+        self.assertIn('**Work in rounds of five.**', members)
+        self.assertIn('at most five', members)
+        self.assertIn('needs no new authorization', members)
+        self.assertIn('**If a start is refused or denied,**', members)
+        self.assertNotIn('stop starting chats and try no other way', members)
+
     def test_only_the_human_request_authorizes_and_policy_names_both_routes(self):
         members = page('asdg-team-members-create')
         self.assertIn('Two things authorize it, and nothing else', members)

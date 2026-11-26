@@ -38007,6 +38007,42 @@
         "scope": "Two new skills for the Claude desktop app: Team create starts a team's lead chat in the right folder, and Team members create starts its twelve role chats.",
         "authority": "Workshop maintenance; no ASDG role applies in the workshop"
       }
+    },
+    {
+      "path": "asdg/skills/asdg-team-members-create/SKILL.md",
+      "sha256": "3260a304cfabebdf6033c764b4db964cd55b8e828fc27d4ae3a85b9ba7a3d1f9",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T02:43:38.163132+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Team members create starts role chats in rounds of five, continues when the app wakes the lead, and skips a refused or denied role.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "bc4149d8b7ec30b794e08c610f14d93b208cd290a749bc61dff2331a22978818",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_team_create.md",
+      "sha256": "8ab3e2427b50a0a35dd6381e286465cc8cbfaf76c09d70b4ebf6416a94ec19f7",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T02:43:38.163132+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Team members create starts role chats in rounds of five, continues when the app wakes the lead, and skips a refused or denied role.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "b765534ad5d548baa1ed198b38eee98d95470f753a914b9971b5cfe7f69707a2",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"
