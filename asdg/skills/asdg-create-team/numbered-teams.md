@@ -36,23 +36,22 @@ Do not start a chat in the clone and move it afterwards: on 20 November 2026 a c
 Where the surface cannot start a chat in a chosen folder, say so, keep the created worktree, and give the user the folder path to open by hand.
 
 In Codex the calling chat creates the team's chats as [missing-chat creation](create-chats.md) describes.
-In Claude a chat is listed under the chat that started it and is archived with it, so each team's chats are started by that team's own lead:
+In Claude a chat is listed under the chat that started it, and archiving a chat archives those under it. So the new team stays nested under the calling chat as one unit, and the team's own lead starts its twelve members:
 
 ```mermaid
 flowchart LR
-    L1["Calling chat<br/>team 1 lead"] -- "starts, then detaches" --> L2["Team 2 lead<br/>in team 2's folder"]
-    L2 -- "Create team, asked there by the user" --> S["01–12 of team 2"]
+    L1["Calling chat<br/>team 1 lead"] -- "starts" --> L2["Team 2 lead<br/>in team 2's folder"]
+    L2 -- "starts, on the user's first message" --> S["01–12 of team 2<br/>listed under team 2 lead"]
 ```
 
-*The calling chat starts one chat of the new team; that chat starts the rest.*
+*The calling chat starts the new team's lead; that lead starts its twelve members, all nested beneath it.*
 
-1. The calling chat starts only the new team's lead: role 00 Governance with the [team lead title](../asdg-focus/rename-chat.md#team-lead-title), or the one ASDG Admin chat of an admin team.
-2. It then moves that chat to the top level of the sidebar with the surface's detach action (`detach_session` in the desktop app). Report a refused or unavailable detach; never re-create the chat to get around it.
-3. It starts no specialist of the new team. It tells the user to open the new lead and ask for Create team there; that lead finds its own team incomplete and adds 01–12 in its folder, listed under it.
-4. The lead's initial prompt does not ask it to create them: the desktop app does not let a chat start chats during a turn that another chat's message began.
+1. The calling chat starts only the new team's lead, in the new worktree: role 00 Governance with the [team lead title](../asdg-focus/rename-chat.md#team-lead-title), or the one ASDG Admin chat of an admin team. It does not detach the lead.
+2. The lead's initial prompt only activates it and waits. It does not start the twelve members, because the desktop app does not let a chat start chats during a turn that another chat's message began.
+3. When the user first sends a message in the new lead, such as "create team", the lead adds 01–12 in its own folder. Each is started by the lead and so listed beneath it.
+4. Report the new lead's title and the twelve specialists as created or pending, with any start the app refused.
 
-Report the new lead's title, its detach outcome and the twelve specialists as not yet created.
-On 25 November 2026 a team 2 started entirely from team 1's lead had the right folder and branch, but all thirteen chats were listed under team 1's lead.
+Archiving the lead archives its team. That is intended: a team is one unit in the sidebar.
 
 ## Number in titles and receipts
 
@@ -64,4 +63,4 @@ Routing still verifies project folder, role and stable thread ID; a number in a 
 
 Each team has its own lead under 00 Governance, or under ASDG Admin for an admin team. A team number grants no role and no authority.
 Sprint state is a file in each team's folder, so two teams can show different sprint state until their branches are merged; merging is the human's decision.
-Creating a team starts no project work and no sprint. The worktree script and team 2's folders worked in the Claude desktop app on 25 November 2026; the lead-first route above has not yet been observed.
+Creating a team starts no project work and no sprint. The worktree script and team 2's folders worked in the Claude desktop app on 25 November 2026; on 25 November 2026 a sidebar test showed twelve sessions started by one chat nested beneath it. A lead starting its own twelve members is not yet observed end to end.

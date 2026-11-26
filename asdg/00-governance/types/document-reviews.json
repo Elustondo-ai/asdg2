@@ -37546,6 +37546,60 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/skills/asdg-create-team-admin/SKILL.md",
+      "sha256": "719049183bcecdd21342db1b962af0f90eeffdeecd0db609a5c6f12fadd5ced1",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T00:53:19.015270+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Create team: the new team lead stays nested under the calling chat and starts its own twelve members; the detach step is removed",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "983e0ce8d1ecbba17387d6cb02ea8eb2bc4b301bf03e40d5586fae2507be81d5",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-create-team/numbered-teams.md",
+      "sha256": "215674acda689466fd2443c33afdbcd49d7a3326155cf61b4459192a627b67a7",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T00:53:19.015270+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Create team: the new team lead stays nested under the calling chat and starts its own twelve members; the detach step is removed",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "b780d9c83ff35cda487b277c4df6dd93b96c88bd574d3dc1071ac9d2b867e496",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_numbered_teams.md",
+      "sha256": "bd72104187bd4072c8175ee17963b3a06f6228f55ef7e622e458faf8eb9a7957",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T00:53:19.015270+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Create team: the new team lead stays nested under the calling chat and starts its own twelve members; the detach step is removed",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "ac762be719218461be661f4057c3734d33e19254cb613cc5f7192275cc13a2f9",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"

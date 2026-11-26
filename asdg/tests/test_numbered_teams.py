@@ -76,7 +76,8 @@ class NumberedTeams(unittest.TestCase):
     def test_in_claude_each_team_lead_starts_its_own_chats(self):
         rule = (CORE / 'skills/asdg-create-team/numbered-teams.md').read_text()
         self.assertIn('## Who starts the chats', rule)
-        self.assertIn('detach_session', rule)
+        self.assertIn('nested beneath it', rule)
+        self.assertNotIn('detach_session', rule)
         for page in ('skills/asdg-create-team/SKILL.md', 'skills/asdg-create-team/create-chats.md',
                      'skills/asdg-create-team/ordering.md', 'skills/asdg-create-team-admin/SKILL.md'):
             self.assertIn('numbered-teams.md#who-starts-the-chats', (CORE / page).read_text(), page)
