@@ -10,6 +10,7 @@ These are user-owned chats sharing one repository; creating them does not assign
 For initialization, follow [init integration](initialization.md); it reuses this workflow, never a second team implementation.
 Read client instructions and [session policy](../asdg-focus/session-policy.md); preserve this chat's focus.
 A request to create the team, including invoking this skill for setup, authorizes the missing chats, their initial Focus prompts, a later team's worktree and local branch, and project-local ordering below, subject to the shared-preference approval gate.
+In Claude it also covers the role chats a new team's lead creates, when the project chat that starts the lead quotes it word for word in the lead's first prompt; no other relayed message authorizes creation.
 An exact approved Init plan explicitly including team effects also authorizes those effects; discovery, status or editing this skill does not.
 
 ## Client mode

@@ -37762,6 +37762,96 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/skills/asdg-create-team/SKILL.md",
+      "sha256": "192f84991e58cffb5e34afd42d5c0b544ad2cffae0df746d165748e7b382a78b",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T02:09:52.614502+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "In Claude, the project chat quotes the user's Create team request to each new team lead, which then creates its own twelve role chats, asking for a go only if the app refuses.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "210698bb6b049e5c6619ce441e141f196d1b1d92156dc3732d5f516ab401cdb3",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-create-team/create-chats.md",
+      "sha256": "036ab5c20358ac010016981392c307e93d7288cf3b717a9c550aba7d4d0b42bf",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T02:09:52.614502+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "In Claude, the project chat quotes the user's Create team request to each new team lead, which then creates its own twelve role chats, asking for a go only if the app refuses.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "3cf0d59ce45bea61592c3b81f2df0bf95d19ab7a5a35a0f287b4d9cdcf70e72b",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-create-team/numbered-teams.md",
+      "sha256": "1518daa0d4316c41a8c83511107ea7c625e4a74eb87dcd30d5e6c7c04fb13ff9",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T02:09:52.614502+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "In Claude, the project chat quotes the user's Create team request to each new team lead, which then creates its own twelve role chats, asking for a go only if the app refuses.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "8dba05375c0342184f7f0a0b261203b4e9bb0bb6fb8a0dfd5bd697f72749f1f8",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_numbered_teams.md",
+      "sha256": "c66c437c07a473631847ecf8e0ef0220e461b6ddd59e60721c5c4d589f6d2eff",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T02:09:52.614502+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "In Claude, the project chat quotes the user's Create team request to each new team lead, which then creates its own twelve role chats, asking for a go only if the app refuses.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "dc3197632ae01346ee2088e13d5f3b0a6c467cce7c473a11155d83f5300d4a97",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-create-team/create-chats.md",
+      "sha256": "45019e7025f3a7d1d2cc66ef848039e042c0ceb3c1218ccb6608377660e77011",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T02:10:37.876597+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Chat creation records that a chat's first turn was seen starting a chat, and keeps the go fallback for automatic follow-up turns.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "3cf0d59ce45bea61592c3b81f2df0bf95d19ab7a5a35a0f287b4d9cdcf70e72b",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"

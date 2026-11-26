@@ -36,7 +36,7 @@ Do not start a chat in the clone and move it afterwards: on 20 November 2026 a c
 Where the surface cannot start a chat in a chosen folder, say so, keep the created worktree, and give the user the folder path to open by hand.
 
 In Codex the calling chat creates the team's chats as [missing-chat creation](create-chats.md) describes.
-In Claude the project chat starts the new team's lead in the team's worktree, or the one ASDG Admin chat of an admin team. That lead starts its own twelve when the user asks it for Create team, as [the team tree](create-chats.md#the-team-tree) describes.
+In Claude the project chat starts the new team's lead in the team's worktree, or the one ASDG Admin chat of an admin team. That lead then starts its own twelve, as [the team tree](create-chats.md#the-team-tree) describes.
 
 ## Number in titles and receipts
 
