@@ -33,9 +33,13 @@ The skill said to stop at the first refused start. The lead did better than its 
 | Workshop tests, `asdg2/tests` | 7 run, none failed |
 | Integrity after recording | Pass; two receipts appended, manifest refreshed |
 
+## The second run, with the change
+
+Pablo archived the first team and ran `/asdg-team-create` again in a fresh chat, on commit `da9ad58`. The session data shows all twelve role chats started by the lead in three rounds, 01–05, 06–10 and 11–12, in about one minute, with no start denied and nothing typed after the command. He called the result "perfect".
+
 ## What is not done or verified
 
-- **06 and 08 were still missing** when this was written; typing `/asdg-team-members-create` in the lead is meant to add them.
+- **06 and 08 stayed missing in the first run**; `/asdg-team-members-create` typed in a lead, to add missing roles, has not been tried.
 - **The five-at-once limit comes from the lead's report** of the app's refusal. It was not found in Anthropic's documentation.
 - **A second team, in its own worktree, has not been run** with these skills. The sandbox has no commit yet, which that needs.
 - **The old Create team pages still describe the app's limits wrongly.** They were left alone.
