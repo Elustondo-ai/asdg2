@@ -36,22 +36,7 @@ Do not start a chat in the clone and move it afterwards: on 20 November 2026 a c
 Where the surface cannot start a chat in a chosen folder, say so, keep the created worktree, and give the user the folder path to open by hand.
 
 In Codex the calling chat creates the team's chats as [missing-chat creation](create-chats.md) describes.
-In Claude a chat is listed under the chat that started it, and archiving a chat archives those under it. So the new team stays nested under the calling chat as one unit, and the team's own lead starts its twelve members:
-
-```mermaid
-flowchart LR
-    L1["Calling chat<br/>team 1 lead"] -- "starts" --> L2["Team 2 lead<br/>in team 2's folder"]
-    L2 -- "starts, on the user's first message" --> S["01–12 of team 2<br/>listed under team 2 lead"]
-```
-
-*The calling chat starts the new team's lead; that lead starts its twelve members, all nested beneath it.*
-
-1. The calling chat starts only the new team's lead, in the new worktree: role 00 Governance with the [team lead title](../asdg-focus/rename-chat.md#team-lead-title), or the one ASDG Admin chat of an admin team. It does not detach the lead.
-2. The lead's initial prompt only activates it and waits. It does not start the twelve members, because the desktop app does not let a chat start chats during a turn that another chat's message began.
-3. When the user asks for Create team in the new lead, the lead adds 01–12 in its own folder, each listed beneath it, as [missing-chat creation](create-chats.md#in-claude) describes. Any other message creates no chat.
-4. The calling chat reports the new lead's title and tells the user to ask for Create team there. The lead reports its twelve as created or pending, with any start the app refused.
-
-Archiving the lead archives its team. That is intended: a team is one unit in the sidebar.
+In Claude the project chat starts the new team's lead in the team's worktree, or the one ASDG Admin chat of an admin team. That lead starts its own twelve when the user asks it for Create team, as [the team tree](create-chats.md#the-team-tree) describes.
 
 ## Number in titles and receipts
 
@@ -63,4 +48,4 @@ Routing still verifies project folder, role and stable thread ID; a number in a 
 
 Each team has its own lead under 00 Governance, or under ASDG Admin for an admin team. A team number grants no role and no authority.
 Sprint state is a file in each team's folder, so two teams can show different sprint state until their branches are merged; merging is the human's decision.
-Creating a team starts no project work and no sprint. The worktree script and team 2's folders worked in the Claude desktop app on 25 November 2026; on 25 November 2026 a sidebar test showed twelve sessions started by one chat nested beneath it. A lead starting its own twelve members is not yet observed end to end.
+Creating a team starts no project work and no sprint. The worktree script and team 2's folders worked in the Claude desktop app on 25 November 2026. The same day in a sandbox, one chat started all twelve role chats beneath it in one go; a project chat above the team leads is not yet observed.

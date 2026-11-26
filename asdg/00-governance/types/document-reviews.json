@@ -37654,6 +37654,114 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/skills/asdg-create-team/SKILL.md",
+      "sha256": "210698bb6b049e5c6619ce441e141f196d1b1d92156dc3732d5f516ab401cdb3",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T01:33:04.675637+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "In Claude, a project chat at the top starts every team's lead, team 1 included, and each lead starts its own twelve role chats.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "2c205e866547406608c402417b53fcd63fcb2128f344865562389c200d77779e",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-create-team/create-chats.md",
+      "sha256": "3cf0d59ce45bea61592c3b81f2df0bf95d19ab7a5a35a0f287b4d9cdcf70e72b",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T01:33:04.675637+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "In Claude, a project chat at the top starts every team's lead, team 1 included, and each lead starts its own twelve role chats.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "de85a1513db30cfd18da87b0fabb05fdeaeb9fc79da3f898f3e5035ba653b857",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-create-team/numbered-teams.md",
+      "sha256": "8dba05375c0342184f7f0a0b261203b4e9bb0bb6fb8a0dfd5bd697f72749f1f8",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T01:33:04.675637+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "In Claude, a project chat at the top starts every team's lead, team 1 included, and each lead starts its own twelve role chats.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "93144e78a8bc66f9fe0dccca53a11b6ba1f76833001bb6a2c8ac23648d0c2cf9",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-create-team/ordering.md",
+      "sha256": "3585ea5dc9d26dfbcd55cc8a487bb4e3a397ac7c71b3750329f992c6fd11f47b",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T01:33:04.675637+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "In Claude, a project chat at the top starts every team's lead, team 1 included, and each lead starts its own twelve role chats.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "fcb6337a7ca4d928137700380f1ff58ab188310819211381f013e524ac5f6bab",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-focus/rename-chat.md",
+      "sha256": "f9c7e64d5c51185933fd17a110664b525dfea3f30af33157861ca79a38d79832",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T01:33:04.675637+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "In Claude, a project chat at the top starts every team's lead, team 1 included, and each lead starts its own twelve role chats.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "14f7779cd5de02efdaa70ae5c83dd1d6ce300e0757abb2a3e0e7ac282ebd345a",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_numbered_teams.md",
+      "sha256": "dc3197632ae01346ee2088e13d5f3b0a6c467cce7c473a11155d83f5300d4a97",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T01:33:04.675637+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "In Claude, a project chat at the top starts every team's lead, team 1 included, and each lead starts its own twelve role chats.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "9fd09151a658b8aa7585f4cffed73cb489099d79ff0404ccc831d16679d80fe5",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"
