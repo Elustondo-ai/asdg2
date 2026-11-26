@@ -73,6 +73,16 @@ class NumberedTeams(unittest.TestCase):
         self.assertEqual(team_worktree.main(['--folder', self.temp.name]), 2)
         self.assertFalse((self.clone / '.claude').exists())
 
+    def test_in_claude_each_team_lead_starts_its_own_chats(self):
+        rule = (CORE / 'skills/asdg-create-team/numbered-teams.md').read_text()
+        self.assertIn('## Who starts the chats', rule)
+        self.assertIn('detach_session', rule)
+        for page in ('skills/asdg-create-team/SKILL.md', 'skills/asdg-create-team/create-chats.md',
+                     'skills/asdg-create-team/ordering.md', 'skills/asdg-create-team-admin/SKILL.md'):
+            self.assertIn('numbered-teams.md#who-starts-the-chats', (CORE / page).read_text(), page)
+        ordering = (CORE / 'skills/asdg-create-team/ordering.md').read_text()
+        self.assertNotIn('Role chats started from the team lead chat are listed under it', ordering)
+
     def test_both_team_skills_are_packaged_indexed_and_linked(self):
         packaged = {path.relative_to(CORE).as_posix() for path in package_files(CORE)}
         for name in ('skills/asdg-create-team/numbered-teams.md', 'skills/asdg-create-team/team_worktree.py',

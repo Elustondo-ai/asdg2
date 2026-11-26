@@ -37438,6 +37438,114 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/skills/asdg-create-team-admin/SKILL.md",
+      "sha256": "983e0ce8d1ecbba17387d6cb02ea8eb2bc4b301bf03e40d5586fae2507be81d5",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T00:00:25.121250+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "In Claude, each numbered team's chats are started by that team's own lead, so a later team is no longer listed under, or archived with, the first team's lead.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "1e3b70c8e32b3f957b0d78ec87ef3e6a6f167e711b4b8da545d94339b945ca6e",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-create-team/SKILL.md",
+      "sha256": "2c205e866547406608c402417b53fcd63fcb2128f344865562389c200d77779e",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T00:00:25.121250+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "In Claude, each numbered team's chats are started by that team's own lead, so a later team is no longer listed under, or archived with, the first team's lead.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "42a95ad79331faca5a90d16ec8a0d7cd6433870ff6bb545776b955946d519ee8",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-create-team/create-chats.md",
+      "sha256": "67ce5e2e7610e4ca372c5d1cbf7e0b8e5fc1ad1085700b876d4855e168c8ed13",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T00:00:25.121250+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "In Claude, each numbered team's chats are started by that team's own lead, so a later team is no longer listed under, or archived with, the first team's lead.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "f2f4b32d549bb4968f310c39ca965134fe05ca546087bf1eac7946e47c08e3a4",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-create-team/numbered-teams.md",
+      "sha256": "b780d9c83ff35cda487b277c4df6dd93b96c88bd574d3dc1071ac9d2b867e496",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T00:00:25.121250+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "In Claude, each numbered team's chats are started by that team's own lead, so a later team is no longer listed under, or archived with, the first team's lead.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "2ca0aa2faecf4ac28d0851e6bb859e73901f0324f6554445a63b1237289bbbc4",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-create-team/ordering.md",
+      "sha256": "fcb6337a7ca4d928137700380f1ff58ab188310819211381f013e524ac5f6bab",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T00:00:25.121250+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "In Claude, each numbered team's chats are started by that team's own lead, so a later team is no longer listed under, or archived with, the first team's lead.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "fc1ff279110f0fe0a0e548511ce448283c9a94bf3ee0de8c8e2ef719a4b918b0",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_numbered_teams.md",
+      "sha256": "ac762be719218461be661f4057c3734d33e19254cb613cc5f7192275cc13a2f9",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T00:00:25.121250+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "In Claude, each numbered team's chats are started by that team's own lead, so a later team is no longer listed under, or archived with, the first team's lead.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "93f1ed836320e91a455bdae618db2bfbf4b63a237d7fea01b48a7770a288fd8c",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"

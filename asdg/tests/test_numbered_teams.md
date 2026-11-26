@@ -1,6 +1,6 @@
 # Numbered team tests
 
-These tests check [team_worktree.py](../skills/asdg-create-team/team_worktree.md), the script behind [numbered teams](../skills/asdg-create-team/numbered-teams.md), and that [Create team admin](../skills/asdg-create-team-admin/SKILL.md) is packaged.
+These tests check [team_worktree.py](../skills/asdg-create-team/team_worktree.md), the script behind [numbered teams](../skills/asdg-create-team/numbered-teams.md), the rule on which chat starts a team's chats, and that [Create team admin](../skills/asdg-create-team-admin/SKILL.md) is packaged.
 
 | Test | What it shows |
 | --- | --- |
@@ -10,6 +10,7 @@ These tests check [team_worktree.py](../skills/asdg-create-team/team_worktree.md
 | `test_numbers_seen_in_titles_or_left_as_branches_are_never_reused` | A number passed as seen, or left behind as a branch, raises the next number |
 | `test_a_branch_that_only_looks_numbered_keeps_its_name_as_stem` | `release-2` in the clone is not a team, so its team 2 is `release-2-2` |
 | `test_blocked_states_exit_two_and_change_nothing` | A detached HEAD and a folder that is not a checkout exit 2 without creating anything |
+| `test_in_claude_each_team_lead_starts_its_own_chats` | Numbered teams says who starts a team's chats and to detach the new lead, Create team, chat creation, ordering and Create team admin link to it, and ordering no longer assumes one team under one lead |
 | `test_both_team_skills_are_packaged_indexed_and_linked` | The new files are in the package list, the skill index, Help, the title contract, the Admin entry and the adapter templates |
 
 ## Fixtures
@@ -24,4 +25,4 @@ cd asdg && python3 -B -m unittest tests.test_numbered_teams
 
 ## Limits
 
-The tests cover Git planning and packaging only. Starting chats inside a worktree, titles and Admin activation need a real client run.
+The tests cover Git planning, packaging and the wording of the rules only. Starting chats inside a worktree, where the sidebar lists them, titles and Admin activation need a real client run.
