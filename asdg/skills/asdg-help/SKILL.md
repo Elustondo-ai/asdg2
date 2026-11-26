@@ -29,6 +29,8 @@ For “all commands,” include the terminal commands in [the reference](command
 | [/asdg-init](../asdg-init/SKILL.md) | Preview installation; apply only after explicit approval of the exact preview. |
 | [/asdg-create-team](../asdg-create-team/SKILL.md) | Reuse/create the thirteen role chats, or the next numbered team in its own worktree and branch; shared sorting changes need approval. |
 | [/asdg-create-team-admin](../asdg-create-team-admin/SKILL.md) | Create one ASDG Admin chat in its own numbered worktree and branch; authorizes no rule change. |
+| [/asdg-team-create](../asdg-team-create/SKILL.md) | Claude desktop app: one request starts a team lead in the right folder, which creates its twelve role chats; asks nothing. |
+| [/asdg-team-members-create](../asdg-team-members-create/SKILL.md) | In a team lead chat, create the missing role chats 01–12. |
 | [/asdg-focus](../asdg-focus/SKILL.md) | Select a role, or use `subject` to change its topic independently. |
 | [/asdg-attitude](../asdg-attitude/SKILL.md) | Select a thinking attitude and scope, clear it, or report it. |
 | [/asdg-status](../asdg-status/SKILL.md) | Report project/session facts and one project-wide next step; facts-only omits advice. |

@@ -9,6 +9,8 @@ Canonical workflows live here; native discovery adapters remain thin references.
 | [Initialize](asdg-init/SKILL.md) | Bootstrap the explicitly identified client |
 | [Create team](asdg-create-team/SKILL.md) | Set up governance and twelve specialist chats, or the next numbered team in its own worktree and branch |
 | [Create team admin](asdg-create-team-admin/SKILL.md) | On explicit request, create one ASDG Admin chat in its own numbered worktree and branch for changes to ASDG |
+| [Team create](asdg-team-create/SKILL.md) | In the Claude desktop app, start one team from a single request: a lead chat in the right folder, which creates its role chats |
+| [Team members create](asdg-team-members-create/SKILL.md) | In a team lead chat, create the team's twelve role chats, skipping those that exist |
 | [Focus](asdg-focus/SKILL.md) | Select a role; use `subject` to change its topic independently |
 | [Attitude](asdg-attitude/SKILL.md) | Choose a thinking approach, temporary scope, NoAttitude or read-only status |
 | [Status](asdg-status/SKILL.md) | Show status, a suggested next step, then observations and technical debt |

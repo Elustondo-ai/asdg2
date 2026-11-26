@@ -37852,6 +37852,161 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/00-governance/docs/runtime-contract.md",
+      "sha256": "4fde45b990c5a11ccacd9683036d7854148619ffc8d1a17b236c6f8e05674f1f",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T02:31:15.956771+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Two new skills for the Claude desktop app: Team create starts a team's lead chat in the right folder, and Team members create starts its twelve role chats.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "49f7dc04a6bbd289d1eeabb88f73ca2c6040bee005a9bd71859b90a1aa144c13",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/README.md",
+      "sha256": "56d45e7a5dc72f6fac96dd492b5f1fe4c044e65d6222341fe81e55117e5c1218",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T02:31:15.956771+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Two new skills for the Claude desktop app: Team create starts a team's lead chat in the right folder, and Team members create starts its twelve role chats.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "6d31cac948b9b03fa07a2fe9968ac1a5dda21116184e889ef433fa6c811b4e45",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-focus/session-policy.md",
+      "sha256": "5dd52f6def8f187162fa2133dc0b2143b05aff748f78325c6d86e263a8fb1209",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T02:31:15.956771+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Two new skills for the Claude desktop app: Team create starts a team's lead chat in the right folder, and Team members create starts its twelve role chats.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "cfed2204ce19d0c721845ba8ef050d24a1aeacac344c5f3a5a96cc40d124e47a",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-help/SKILL.md",
+      "sha256": "7790ec0f040e0cb93fec610001ad131acb246708475f0b1c41d7d1739654a591",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T02:31:15.956771+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Two new skills for the Claude desktop app: Team create starts a team's lead chat in the right folder, and Team members create starts its twelve role chats.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "ba92c5cb75c6275ea0cb3668131a79481781d4422ff3f3c031d9d71cbf8e6060",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-team-create/SKILL.md",
+      "sha256": "3447ca3d86f3f5bd2d7a175b1c33b34ccb7d59009c2f4d16cbc8518a1dd39020",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T02:31:15.956771+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Two new skills for the Claude desktop app: Team create starts a team's lead chat in the right folder, and Team members create starts its twelve role chats.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-team-members-create/SKILL.md",
+      "sha256": "bc4149d8b7ec30b794e08c610f14d93b208cd290a749bc61dff2331a22978818",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T02:31:15.956771+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Two new skills for the Claude desktop app: Team create starts a team's lead chat in the right folder, and Team members create starts its twelve role chats.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      }
+    },
+    {
+      "path": "asdg/templates/.agents/skills/asdg-team-create/SKILL.md",
+      "sha256": "cfb20f352d5b20269e5ebc053e877cedeb5b6eac385797b6cd09c505ad82e29e",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T02:31:15.956771+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Two new skills for the Claude desktop app: Team create starts a team's lead chat in the right folder, and Team members create starts its twelve role chats.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      }
+    },
+    {
+      "path": "asdg/templates/.agents/skills/asdg-team-members-create/SKILL.md",
+      "sha256": "860a2a566aa3bbbdbab5248a6d8ed0fb85cfef700746272da7cf402575f420b7",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T02:31:15.956771+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Two new skills for the Claude desktop app: Team create starts a team's lead chat in the right folder, and Team members create starts its twelve role chats.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      }
+    },
+    {
+      "path": "asdg/tests/README.md",
+      "sha256": "b49208d3c13bec5fe60042e8147f130e356b9d8b169ef353b58c7f1288d8c6d3",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T02:31:15.956771+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Two new skills for the Claude desktop app: Team create starts a team's lead chat in the right folder, and Team members create starts its twelve role chats.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "febb19b99641eb96d4cd723aaf3637c178780d43c8e0df0217de6b6cf92b052f",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_team_create.md",
+      "sha256": "b765534ad5d548baa1ed198b38eee98d95470f753a914b9971b5cfe7f69707a2",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T02:31:15.956771+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Two new skills for the Claude desktop app: Team create starts a team's lead chat in the right folder, and Team members create starts its twelve role chats.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"
