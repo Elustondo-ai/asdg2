@@ -38267,6 +38267,179 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/00-governance/docs/runtime-contract.md",
+      "sha256": "f7702c757e1ee96dd77bc71487ef0bec337131507a34879c1dfff2a91dd7f7a2",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T22:26:11.831503+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Promote the validated Copilot asdg-team-create2 workflow and registration into the ASDG product",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "4fde45b990c5a11ccacd9683036d7854148619ffc8d1a17b236c6f8e05674f1f",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/README.md",
+      "sha256": "61805ebfac946f5b40dd9f6b52091eb04d4f3a1792c18c747ef5b13898d323b3",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T22:26:11.831503+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Promote the validated Copilot asdg-team-create2 workflow and registration into the ASDG product",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "079956167b5d6437c66f64c5e3f7f8ae056e647428e68cbe138dafceb211fa1f",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-focus/session-policy.md",
+      "sha256": "387ed5b2748c68063853b427a21b1f31ccc7e2f9e7564c79efd7100ffe7a4abc",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T22:26:11.831503+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Promote the validated Copilot asdg-team-create2 workflow and registration into the ASDG product",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "5dd52f6def8f187162fa2133dc0b2143b05aff748f78325c6d86e263a8fb1209",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-help/SKILL.md",
+      "sha256": "528cf53c6037346891c34bbea7eeb30d3a36cab0de259b35b74d6150c30cc1af",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T22:26:11.831503+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Promote the validated Copilot asdg-team-create2 workflow and registration into the ASDG product",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "4bb9f927d8799f26d45642ae4e83d18b3914c4060ef5ab710b66239c2a9623a7",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-help/command-reference.md",
+      "sha256": "e1b88d9a9f95f90217afd9b9f803db8ebe4685b511c4b1766d0347fc29f6bcac",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T22:26:11.831503+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Promote the validated Copilot asdg-team-create2 workflow and registration into the ASDG product",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "d11771805d6798090a000d60f77e091a283a3ae16b366f120b48b1b4edf2efe5",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-team-create2/SKILL.md",
+      "sha256": "ea7e89aec8a75731376d7046174079c6d4df9d339ea093dc1aaee323af84be55",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T22:26:11.831503+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Promote the validated Copilot asdg-team-create2 workflow and registration into the ASDG product",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-team-create2/TRY-IT.md",
+      "sha256": "12c520dcd0c367930acd50bc482a601043e244788f2df2c3692c192ede194cf5",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T22:26:11.831503+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Promote the validated Copilot asdg-team-create2 workflow and registration into the ASDG product",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-team-create2/activation.md",
+      "sha256": "e4f66b8056b05a38e44e9e6309ed700959a1df4ac3f152f95da1fb4b9e064b0d",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T22:26:11.831503+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Promote the validated Copilot asdg-team-create2 workflow and registration into the ASDG product",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-team-create2/session-protocol.md",
+      "sha256": "2bd7b7334430147f2ceb32ad8d49b143fb455e9d8fab2f02fd69ab24fe86dbd8",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T22:26:11.831503+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Promote the validated Copilot asdg-team-create2 workflow and registration into the ASDG product",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      }
+    },
+    {
+      "path": "asdg/templates/.agents/skills/asdg-team-create2/SKILL.md",
+      "sha256": "5207c4d6267bff85d9aa66121c46a81f5471907070df7e0ba595ad0d96796064",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T22:26:11.831503+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Promote the validated Copilot asdg-team-create2 workflow and registration into the ASDG product",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      }
+    },
+    {
+      "path": "asdg/tests/test_distribution.md",
+      "sha256": "a1dac679953c32bb0a1322b81c08a2dd2485f04b6e7110ab35e631b9b29a358a",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T22:26:11.831503+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Promote the validated Copilot asdg-team-create2 workflow and registration into the ASDG product",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "6345646f08aedcbefa714d9b4a96b052099e139b8226b461418a187a44d7082f",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"

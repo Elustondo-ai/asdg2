@@ -20,6 +20,7 @@ Examples use Claude's `/`; substitute `$` in Codex. Read the linked skill for it
 | `/asdg-report-project-status` | Three slides from the active specialist. Codex Governance can collect twelve sections with verified named delegation. The Markdown presentation is primary. PowerPoint export requires a reviewed provider renderer. |
 | `/asdg-decision <question>` | Analyze a decision; explicitly request recording when that is the intended output. |
 | `/asdg-openspec-propose <change>` | Request a bounded planning proposal; requires native `openspec-propose`. |
+| `Use asdg-team-create2` | In Copilot, create an independent top-level team with twelve specialists from any caller chat; human or agent invocation, setup only. See [the workflow](../asdg-team-create2/SKILL.md). |
 | `/asdg-project-plan-sync` | Compare the planner cache with GitHub Projects/Issues and apply the requested, conflict-free synchronization. |
 
 ## Terminal command families
