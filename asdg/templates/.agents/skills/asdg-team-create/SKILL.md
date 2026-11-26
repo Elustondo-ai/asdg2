@@ -1,6 +1,6 @@
 ---
 name: asdg-team-create
-description: Start one ASDG team in the Claude desktop app from a single request, a lead chat in the right folder that creates its twelve role chats. Only when the human types it.
+description: Start one ASDG team in the Claude desktop app: the fresh chat you type it in becomes the team lead and creates the twelve role chats. Only when the human types it.
 ---
 
 # ASDG team create — discovery adapter

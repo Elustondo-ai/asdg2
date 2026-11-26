@@ -40,9 +40,20 @@ flowchart LR
 | Workshop tests, `asdg2/tests` | 7 run, none failed |
 | Integrity after recording | Pass; five receipts appended, manifest refreshed |
 
+## The first real runs, the same night
+
+- **Team 5** (permission denied first): the lead's first two starts were denied by the app's check, and it stopped as the denial text tells it to. The program had recorded one denial and was waiting on the second.
+- **A permission rule did not help.** A rule allowing the start tool, put in a local settings file, was tested with a new chat in a folder that had it: the first two starts were denied, the next three went through. The rule was removed; it is not part of the product.
+- **Team 6** (no rule, no denials): the lead started 01 to 10 one at a time, about ten seconds apart, left cards for 11 and 12, printed its report and stopped. The program's saved progress agreed: 01 to 10 confirmed, 11 and 12 carded because of the limit. Nobody typed after the command. All twelve start calls went through, so the denial path is still untested against the real app.
+
+The program did what it was built to do: it stopped at ten and said why.
+
 ## What is not done or verified
 
-- **No lead has run the loop yet.** Whether a chat follows the printed steps exactly needs a real session.
 - **The two cards remain.** The app's limit of ten cannot be changed from here. Whether a clicked card puts its chat under the lead is not observed.
-- **A trial setting in the sandbox**, a permission rule allowing the start tool, may stop the denials. It is local to Pablo's machine, untested, and not part of the product.
+- **The denial path** has run only against the pretend app. Counting the five team leads' runs and the three test chats, the app's permission check denied at least one start in seven of nine and none in team 6 or in the second team 1 run; nothing explains the difference.
 - **Whether the limit of ten is per chat or per tree** is unknown; the test for it started too few chats to tell.
+
+## Superseded the same night
+
+The cap and the denials came from chats started by another chat, so [Team create](2026-11-25-team-create-typed-lead.md) now has the human type into the lead itself. The program stays, without its preset limits.

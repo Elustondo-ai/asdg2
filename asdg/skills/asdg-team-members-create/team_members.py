@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 from pathlib import Path
 
-BATCH = 5     # the Claude desktop app runs at most five started chats at once
-LIMIT = 10    # and starts at most ten chats without a card after each message from the human
+BATCH = 12    # chats the human typed into started twelve at once on 25 November 2026; a refusal lowers it
+LIMIT = 12    # the same for starts per message; a refusal after a wait turns the rest into cards
 DENIALS = 2   # after this many permission denials in a row, stop trying and leave cards
 PROGRAM = 'asdg/skills/asdg-team-members-create/team_members.py'
-STATE = Path('.asdg/cache/team-members.json')
 TOOL = 'mcp__ccd_session__start_session'
 OUTCOMES = ('started', 'denied', 'refused', 'carded', 'failed')
 ROLES = (('ASDG-01', 'Context'), ('ASDG-02', 'Purpose'), ('ASDG-03', 'UseCases'), ('ASDG-04', 'EvalStrategy'),
@@ -29,7 +29,7 @@ Do these in order, and ask nothing:
 Team setup gives you no work: write no file, start no sprint, create no chat and message no chat.'''
 WORDS = {'confirmed': 'started',
          'unconfirmed': 'start reported, but the chat is not seen in the list',
-         'carded-limit': 'card left in this chat (the app starts ten chats per message): click it to start',
+         'carded-limit': 'card left in this chat (the app would not start more): click it to start',
          'carded-denied': "card left in this chat (the app's permission check denied the start): click it to start",
          'failed': 'not started: the call failed',
          'denied': "not started: the app's permission check denied it",
@@ -40,8 +40,34 @@ class Problem(Exception):
     """A call the program cannot act on; nothing was changed."""
 
 
-def new_state(nickname, team, root):
-    """Describe a team whose twelve role chats are all still to be created."""
+def git_worktrees(folder):
+    """Return (path, branch) for every worktree of the project at folder; the clone itself comes first."""
+    result = subprocess.run(['git', '-C', str(folder), 'worktree', 'list', '--porcelain'], capture_output=True, text=True)
+    if result.returncode:
+        raise Problem('%s is not inside a Git checkout.' % folder)
+    rows = []
+    for line in result.stdout.splitlines():
+        if line.startswith('worktree '):
+            rows.append([Path(line[9:]), None])
+        elif line.startswith('branch refs/heads/') and rows:
+            rows[-1][1] = line[18:]
+    return [tuple(row) for row in rows]
+
+
+def team_root(team, here):
+    """Team 1 works in the clone; team N in the one worktree under .claude/worktrees on a branch ending -N."""
+    rows = git_worktrees(here)
+    if team == 1:
+        return rows[0][0]
+    found = [path for path, branch in rows[1:]
+             if branch and branch.endswith('-%d' % team) and '.claude/worktrees' in path.as_posix()]
+    if len(found) != 1:
+        raise Problem('Team %d has %d team folders under .claude/worktrees; it needs exactly one.' % (team, len(found)))
+    return found[0]
+
+
+def new_state(nickname, team, root, cwd=None):
+    """Describe a team whose twelve role chats are all still to be created; cwd is set when its folder is not the lead's."""
     team = int(team)
     if team < 1 or not str(nickname).strip():
         raise Problem('A nickname and a team number of 1 or more are needed.')
@@ -49,16 +75,19 @@ def new_state(nickname, team, root):
     members = [{'role': role, 'title': '%02d %s%s' % (number, label, suffix),
                 'name': 'asdg-%02d-%s%s' % (number, label.lower(), dash), 'status': 'todo', 'why': ''}
                for number, (role, label) in enumerate(ROLES, 1)]
-    return {'nickname': str(nickname).strip(), 'team': team, 'root': str(root), 'members': members,
-            'pending': None, 'batch': 0, 'since_human': 0, 'denials': 0, 'cards_only': False}
+    return {'nickname': str(nickname).strip(), 'team': team, 'root': str(root), 'cwd': str(cwd) if cwd else None,
+            'members': members, 'pending': None, 'batch': 0, 'since_human': 0, 'denials': 0, 'cards_only': False}
 
 
 def arguments(state, member, initiation):
     """Return the exact arguments of the one app call that starts, or proposes, a role chat."""
     prompt = PROMPT.format(title=member['title'], team=state['team'], nickname=state['nickname'],
                            root=state['root'], role=member['role'])
-    return {'initiation': initiation, 'context': 'fresh', 'use_worktree': False, 'title': member['title'],
+    call = {'initiation': initiation, 'context': 'fresh', 'use_worktree': False, 'title': member['title'],
             'name': member['name'], 'background': BACKGROUND, 'prompt': prompt}
+    if state.get('cwd'):
+        call['cwd'] = state['cwd']
+    return call
 
 
 def start(state, member):
@@ -118,7 +147,7 @@ def report(state):
 
 
 def next_action(state):
-    """Choose the single next step from the recorded progress and the app's two limits."""
+    """Choose the single next step from the recorded progress and what the app has refused so far."""
     pending = state.get('pending')
     if pending and pending['action'] in ('start', 'card'):
         member = find(state, pending['title'])
@@ -143,7 +172,7 @@ def next_action(state):
 
 
 def begin(state, have):
-    """A fresh run: the human's request, or the lead's first prompt, gives a new allowance of starts."""
+    """A fresh run: the human's request gives a new allowance of starts."""
     settle(state, have)
     state.update(pending=None, batch=0, since_human=0, denials=0, cards_only=False)
     for member in state['members']:
@@ -154,7 +183,7 @@ def begin(state, have):
 
 
 def woke(state, have):
-    """The app woke the lead because started chats reported, so five more may run."""
+    """The app woke the lead because started chats reported, so more may run."""
     settle(state, have)
     state['batch'] = 0
     reconcile(state, have)
@@ -188,9 +217,9 @@ def result(state, outcome, have):
     return next_action(state)
 
 
-def render(action):
+def render(action, team):
     """Print one action and the exact command that reports back, so the lead has nothing to decide."""
-    back = 'python3 %s %%s --have "<title>" (one --have per chat this chat has started)' % PROGRAM
+    back = 'python3 %s %%s --team %d --have "<title>" (one --have per chat this chat has started)' % (PROGRAM, team)
     kind = action['action']
     if kind in ('start', 'card'):
         note = ('It starts one chat.' if kind == 'start'
@@ -219,24 +248,27 @@ def main(argv=None):
     commands = parser.add_subparsers(dest='command', required=True)
     for name in ('begin', 'result', 'woke', 'status'):
         command = commands.add_parser(name)
-        command.add_argument('--root', default='.', help="the team's folder; default: here")
+        command.add_argument('--team', required=True, type=int)
+        command.add_argument('--here', default='.', help='the folder this chat works in; progress is kept here')
         command.add_argument('--have', action='append', default=[], help='title of a chat this chat has started; repeatable')
         if name == 'begin':
             command.add_argument('--nickname', required=True)
-            command.add_argument('--team', required=True, type=int)
+            command.add_argument('--root', help="the team's folder; default: found from Git")
         if name == 'result':
             command.add_argument('outcome', help=' | '.join(OUTCOMES))
     args = parser.parse_args(argv)
-    root = Path(args.root).resolve()
-    path = root / STATE
+    here = Path(args.here).resolve()
+    path = here / '.asdg/cache' / ('team-members-%d.json' % args.team)
     try:
         state = json.loads(path.read_text(encoding='utf-8')) if path.is_file() else None
         if args.command == 'begin':
-            if not state or (state['nickname'], state['team']) != (args.nickname.strip(), args.team):
-                state = new_state(args.nickname, args.team, root)
+            root = Path(args.root).resolve() if args.root else team_root(args.team, here)
+            cwd = None if root == here else root
+            if not state or (state['nickname'], state['team'], state['root']) != (args.nickname.strip(), args.team, str(root)):
+                state = new_state(args.nickname, args.team, root, cwd)
             action = begin(state, args.have)
         elif state is None:
-            raise Problem('No run has begun in %s. Run "begin" first.' % root)
+            raise Problem('No run has begun for team %d in %s. Run "begin" first.' % (args.team, here))
         elif args.command == 'status':
             print(report(state))
             return 0
@@ -249,7 +281,7 @@ def main(argv=None):
         return 2
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(state, indent=2) + '\n', encoding='utf-8')
-    print(render(action))
+    print(render(action, args.team))
     return 0
 
 

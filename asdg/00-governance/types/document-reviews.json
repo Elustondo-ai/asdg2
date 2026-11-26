@@ -38123,6 +38123,150 @@
         "scope": "Team members create is now a loop driven by a step program that decides one action at a time, checks each role chat in the app's list, and plans for the app's limits.",
         "authority": "Workshop maintenance; no ASDG role applies in the workshop"
       }
+    },
+    {
+      "path": "asdg/skills/README.md",
+      "sha256": "079956167b5d6437c66f64c5e3f7f8ae056e647428e68cbe138dafceb211fa1f",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T06:05:27.822588+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Team create makes the fresh chat the human types into the team lead and has it create the twelve role chats, since only chats the human typed into start them without caps or denials.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "56d45e7a5dc72f6fac96dd492b5f1fe4c044e65d6222341fe81e55117e5c1218",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-help/SKILL.md",
+      "sha256": "4bb9f927d8799f26d45642ae4e83d18b3914c4060ef5ab710b66239c2a9623a7",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T06:05:27.822588+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Team create makes the fresh chat the human types into the team lead and has it create the twelve role chats, since only chats the human typed into start them without caps or denials.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "7790ec0f040e0cb93fec610001ad131acb246708475f0b1c41d7d1739654a591",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-team-create/SKILL.md",
+      "sha256": "bde2f480f8d0dc2e5183f63b744f2cdd21879e87f4a0cec54a93119d0c208f90",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T06:05:27.822588+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Team create makes the fresh chat the human types into the team lead and has it create the twelve role chats, since only chats the human typed into start them without caps or denials.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "3447ca3d86f3f5bd2d7a175b1c33b34ccb7d59009c2f4d16cbc8518a1dd39020",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-team-members-create/SKILL.md",
+      "sha256": "50cc80987bed382dc4b6cf36afeb94198c4c4867e2e49a2fffa61575166feb30",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T06:05:27.822588+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Team create makes the fresh chat the human types into the team lead and has it create the twelve role chats, since only chats the human typed into start them without caps or denials.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "fc4f01b55fc352d43785024ac3aa44507ad844c61cc625091d3a504e0432c2c9",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-team-members-create/team_members.md",
+      "sha256": "a6e2b55c967449e0bc3d1d5b40cfcfe56a240d7b0714bcf56173661d0b7c9237",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T06:05:27.822588+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Team create makes the fresh chat the human types into the team lead and has it create the twelve role chats, since only chats the human typed into start them without caps or denials.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "f494a86e2f5db6fcfc7ffc3477674fb19c553070c42b95963e86bd174195c172",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/templates/.agents/skills/asdg-team-create/SKILL.md",
+      "sha256": "03136cf5af9e257b8c2fa60e43ae62bf5859f4a312f25af154e654cc12d0678b",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T06:05:27.822588+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Team create makes the fresh chat the human types into the team lead and has it create the twelve role chats, since only chats the human typed into start them without caps or denials.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "cfb20f352d5b20269e5ebc053e877cedeb5b6eac385797b6cd09c505ad82e29e",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_team_create.md",
+      "sha256": "196b0078c87c6d112cf5a3eb574dfc7f5ffab3a2ee12a25ea189488b7499043e",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T06:05:27.822588+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Team create makes the fresh chat the human types into the team lead and has it create the twelve role chats, since only chats the human typed into start them without caps or denials.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "de1606a8673d17594703392baf12dda166f27e86de1b29a90736ccea01075465",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_team_members.md",
+      "sha256": "52b0189f642965b1680a291ae595839ec4990adaa69e3ba5b79a28e3065b8d7f",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T06:05:27.822588+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Team create makes the fresh chat the human types into the team lead and has it create the twelve role chats, since only chats the human typed into start them without caps or denials.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "514201c4c7e6fcd2a6728e5e9ef7748e87f3bb7b4e6a2d95cb17d36ff0f0d5bb",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"
