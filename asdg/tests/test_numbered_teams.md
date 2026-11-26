@@ -10,7 +10,7 @@ These tests check [team_worktree.py](../skills/asdg-create-team/team_worktree.md
 | `test_numbers_seen_in_titles_or_left_as_branches_are_never_reused` | A number passed as seen, or left behind as a branch, raises the next number |
 | `test_a_branch_that_only_looks_numbered_keeps_its_name_as_stem` | `release-2` in the clone is not a team, so its team 2 is `release-2-2` |
 | `test_blocked_states_exit_two_and_change_nothing` | A detached HEAD and a folder that is not a checkout exit 2 without creating anything |
-| `test_in_claude_each_team_lead_starts_its_own_chats` | Numbered teams says the new lead stays nested under the calling chat and starts its own twelve members, with no detach step; Create team, chat creation, ordering and Create team admin link to it |
+| `test_in_claude_each_team_lead_starts_its_own_chats` | Numbered teams says the new lead stays nested under the calling chat and starts its own twelve members, with no detach step, only when the user asks for Create team there; chat creation asks the user for a second go when the app refuses further starts; Create team, chat creation, ordering and Create team admin link to it |
 | `test_both_team_skills_are_packaged_indexed_and_linked` | The new files are in the package list, the skill index, Help, the title contract, the Admin entry and the adapter templates |
 
 ## Fixtures

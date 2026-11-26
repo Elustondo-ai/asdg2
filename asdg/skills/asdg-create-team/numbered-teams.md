@@ -48,8 +48,8 @@ flowchart LR
 
 1. The calling chat starts only the new team's lead, in the new worktree: role 00 Governance with the [team lead title](../asdg-focus/rename-chat.md#team-lead-title), or the one ASDG Admin chat of an admin team. It does not detach the lead.
 2. The lead's initial prompt only activates it and waits. It does not start the twelve members, because the desktop app does not let a chat start chats during a turn that another chat's message began.
-3. When the user first sends a message in the new lead, such as "create team", the lead adds 01–12 in its own folder. Each is started by the lead and so listed beneath it.
-4. Report the new lead's title and the twelve specialists as created or pending, with any start the app refused.
+3. When the user asks for Create team in the new lead, the lead adds 01–12 in its own folder, each listed beneath it, as [missing-chat creation](create-chats.md#in-claude) describes. Any other message creates no chat.
+4. The calling chat reports the new lead's title and tells the user to ask for Create team there. The lead reports its twelve as created or pending, with any start the app refused.
 
 Archiving the lead archives its team. That is intended: a team is one unit in the sidebar.
 

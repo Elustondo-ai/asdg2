@@ -16,7 +16,7 @@ flowchart LR
 - `asdg/skills/asdg-create-team-admin/SKILL.md`: an admin team's lead stays nested under the calling chat instead of being detached.
 - `asdg/tests/test_numbered_teams.py` and `.md`: the test now asserts the nested wording and that `detach_session` is gone.
 
-No commit or push was made.
+Committed as `93e379e`; not pushed.
 
 ## Checks
 
@@ -31,4 +31,13 @@ The skip count was not compared with the previous record.
 
 - A lead starting its own twelve members has not been observed end to end. The sidebar test started twelve sessions from one chat, but the lead-starts-its-members path itself has not run.
 - The app refuses chat starts during a turn that another chat's message began. The new rule avoids that by starting the members on the user's first message, so this still needs a real run.
-- `numbered-teams.md` is about 70 nonblank lines, over the 50-line limit in the workshop's `AGENTS.md`. This was already true before this change and was not fixed here.
+
+## Follow-up the same evening
+
+A review in the maintaining session found three problems, fixed in the next commit:
+
+- **Permission.** The rule let the new lead create its twelve chats on the user's first message of any kind. It now does so only when the user asks for Create team in that lead; any other message creates no chat.
+- **Second go.** The test chat started ten of twelve, and the app refused the rest on its own follow-up turn. [Chat creation](../../asdg/skills/asdg-create-team/create-chats.md#in-claude) now has the lead name the missing roles and ask the user to say go.
+- **This record.** It said no commit was made, and that `numbered-teams.md` was about 70 nonblank lines, over the limit. The change is commit `93e379e`, and the page has 45 nonblank lines. Both are corrected above.
+
+The tightened test fails on the `93e379e` pages and passes after the fix. Full product suite: 398 run, none failed, 14 skipped, matching earlier records; workshop tests: 7 run, none failed; integrity passes after recording.

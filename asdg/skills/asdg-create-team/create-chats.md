@@ -26,6 +26,7 @@ Start one session per confirmed missing role in the team's folder: the clone for
 Only a team's own lead starts its role chats; for a new numbered team the calling chat starts just its lead, as [who starts the chats](numbered-teams.md#who-starts-the-chats) says. Each is a fresh conversation, not a copy of this one, and never gets a worktree of its own unless the user asks.
 Each initial prompt names the project root, asks the session to follow the canonical Focus workflow at `asdg/skills/asdg-focus/SKILL.md` for its catalogue role ID, to confirm the role briefly, and then to wait for the user.
 Retain every returned session identifier. A started session is not an activated role: confirm its first report shows the role loaded, or report activation pending or failed.
-Create in the batches the surface accepts. A refusal for a limit on sessions running at once is not a failure: wait for the started chats to report, then continue.
+Create in the batches the surface accepts. A refusal for a limit on sessions running at once is not a failure.
+The desktop app also refuses starts on a turn it began itself, such as one prompted by a started chat's report, so name the roles still missing and ask the user to say go to start them. On 25 November 2026 a test chat started ten of twelve and needed that second go.
 After the roster is confirmed, follow [ordering in Claude](ordering.md#in-claude): one offered sort by name, changed only with approval, and the team lead title for the calling chat. Group, pin or move Claude sessions only on the user's request.
 What a surface actually did is reported per run; this page promises no session creation on a surface where it has not been observed.

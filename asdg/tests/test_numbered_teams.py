@@ -78,6 +78,10 @@ class NumberedTeams(unittest.TestCase):
         self.assertIn('## Who starts the chats', rule)
         self.assertIn('nested beneath it', rule)
         self.assertNotIn('detach_session', rule)
+        self.assertIn('asks for Create team', rule)
+        self.assertNotIn('first sends a message', rule)
+        chats = (CORE / 'skills/asdg-create-team/create-chats.md').read_text()
+        self.assertIn('ask the user to say go', chats)
         for page in ('skills/asdg-create-team/SKILL.md', 'skills/asdg-create-team/create-chats.md',
                      'skills/asdg-create-team/ordering.md', 'skills/asdg-create-team-admin/SKILL.md'):
             self.assertIn('numbered-teams.md#who-starts-the-chats', (CORE / page).read_text(), page)

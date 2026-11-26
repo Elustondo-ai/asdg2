@@ -37600,6 +37600,60 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/skills/asdg-create-team/create-chats.md",
+      "sha256": "de85a1513db30cfd18da87b0fabb05fdeaeb9fc79da3f898f3e5035ba653b857",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T01:13:32.721551+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "A new team lead creates its twelve chats only when the user asks for Create team there, and asks the user for a second go when the app refuses further starts.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "67ce5e2e7610e4ca372c5d1cbf7e0b8e5fc1ad1085700b876d4855e168c8ed13",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-create-team/numbered-teams.md",
+      "sha256": "93144e78a8bc66f9fe0dccca53a11b6ba1f76833001bb6a2c8ac23648d0c2cf9",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T01:13:32.721551+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "A new team lead creates its twelve chats only when the user asks for Create team there, and asks the user for a second go when the app refuses further starts.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "215674acda689466fd2443c33afdbcd49d7a3326155cf61b4459192a627b67a7",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_numbered_teams.md",
+      "sha256": "9fd09151a658b8aa7585f4cffed73cb489099d79ff0404ccc831d16679d80fe5",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-26T01:13:32.721551+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "A new team lead creates its twelve chats only when the user asks for Create team there, and asks the user for a second go when the app refuses further starts.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "bd72104187bd4072c8175ee17963b3a06f6228f55ef7e622e458faf8eb9a7957",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"
