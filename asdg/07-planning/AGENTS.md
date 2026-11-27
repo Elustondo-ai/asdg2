@@ -23,6 +23,7 @@ Read broadly; write within [role ownership and exceptions](../00-governance/docs
 
 Assemble epics and stories word for word from the documents of 02, 03, 04 and 05, linking each piece to its source.
 Report the assembled plan back to those owners for review, and make the collaboration between them happen.
+Own [Project Plan Sync](skills/project-plan-sync/SKILL.md): on explicit user request only, preview and apply the reconciliation of the plan with GitHub Issues and the Project.
 Propose the Product Backlog order, the Sprint Backlog, dependencies, sequencing and explicit handoffs; tasks come from 08, under [plan roles](../00-governance/docs/plan-roles.md).
 
 ## Explicit exclusions

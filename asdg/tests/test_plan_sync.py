@@ -505,16 +505,18 @@ class PlanSyncTests(unittest.TestCase):
         self.assertFalse((self.root / sync.CACHE).exists())
         self.assertEqual(self.api.mutations, [])
 
-    def test_cache_utility_exception_is_exact_and_requires_known_role(self):
+    def test_cache_utility_exception_is_exact_and_belongs_to_planning(self):
         from cli_ownership import ownership_decision
-        context = {'role_id': 'ASDG-05', 'workflow': 'project-plan-sync', 'targets': [sync.CACHE]}
+        context = {'role_id': 'ASDG-07', 'workflow': 'project-plan-sync', 'targets': [sync.CACHE]}
         allowed, _, application = ownership_decision(self.root, [sync.CACHE], context, repo=ROOT)
         self.assertTrue(allowed)
         self.assertEqual(application, [])
-        for path in ['docs/asdg/07-planning/neighbor.json', '.asdg/sprint.json']:
-            changed = dict(context, targets=[path])
+        # The exception is exact: a neighbour is refused to a non-owner, and shared state to Planning.
+        for path, role in [('docs/asdg/07-planning/neighbor.json', 'ASDG-05'), ('.asdg/sprint.json', 'ASDG-07')]:
+            changed = dict(context, targets=[path], role_id=role)
             self.assertFalse(ownership_decision(self.root, [path], changed, repo=ROOT)[0], path)
-        self.assertFalse(ownership_decision(self.root, [sync.CACHE], dict(context, role_id='Unknown'), repo=ROOT)[0])
+        for other in ['Unknown', 'ASDG-05', 'ASDG-08', 'ASDG-09', 'ASDG-COORDINATOR']:
+            self.assertFalse(ownership_decision(self.root, [sync.CACHE], dict(context, role_id=other), repo=ROOT)[0], other)
 
 
 if __name__ == '__main__':

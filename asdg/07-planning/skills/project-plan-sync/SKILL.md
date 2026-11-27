@@ -5,10 +5,11 @@ description: Synchronize a project's structured planning cache with GitHub Issue
 
 # Project Plan Sync
 
-Use this on-demand utility after an explicit sync request; discovery or ordinary planning alone does not invoke it. The request authorizes this bounded sync, including its required GitHub Project, fields and Issues. Preserve the selected role and all implementation gates.
-Read client instructions, [session policy](../asdg-focus/session-policy.md), and the [workflow and cache guide](../../docs/project-plan-sync.md).
+Owner: `ASDG-07`; [entry point](../../AGENTS.md); [contract](../../types/contract.md). Planning runs this on-demand procedure only after an explicit sync request; discovery or ordinary planning alone does not invoke it. The request authorizes this bounded sync, including its required GitHub Project, fields and Issues. Preserve all implementation gates.
+Any other role asked to sync returns an OUT_OF_SCOPE handoff to ASDG Coordinator under [routing](../../../00-governance/docs/runtime-contract.md#routing), carrying the original request and verified project context; it neither syncs nor writes the cache. Reading the plan needs no handoff: every role may read and explain it directly.
+Read client instructions, [session policy](../../../skills/asdg-focus/session-policy.md), and the [workflow and cache guide](../../../docs/project-plan-sync.md).
 
-![Local plan and shared GitHub records are compared with their last common values; conflicts stop writes and independent changes synchronize.](../../docs/images/project-plan-sync-flow.svg)
+![Local plan and shared GitHub records are compared with their last common values; conflicts stop writes and independent changes synchronize.](../../../docs/images/project-plan-sync-flow.svg)
 
 ## Establish the plan and target
 
@@ -17,7 +18,7 @@ Read client instructions, [session policy](../asdg-focus/session-policy.md), and
 3. If the cache is absent, `--bootstrap-ref dev` may read an existing structured cache from that Git ref without switching branches. It does not interpret Markdown or give that branch priority during synchronization.
 4. If no structured cache is available, inspect relevant planning documents in the requested Git ref read-only as well as this worktree. Prepare items using the guide's schema, preserving documents, historical task labels and source references; omit the bootstrap option once a local cache exists. Use stable task IDs for new Issues. For a verified existing Issue, seed its observed imported entry from `cache_preview`, then record intended field edits; an unmarked Issue uses `github:<number>`, with the old document label retained in notes/source references. Never invent an Issue number or synchronized base. Ask only about material ambiguities in scope, identity or status.
 5. Reuse existing `GH_TOKEN`, `GITHUB_TOKEN`, or `gh auth` credentials. Do not print secrets or create credentials. Missing authentication or Project/Issue permissions is a reported prerequisite.
-Before preparing the structured cache, run the local `check-write` with this chat's actual `role_id`, `workflow: project-plan-sync`, and the exact target `docs/asdg/07-planning/project-plan-cache.json`. This utility exception does not grant other roles Planning's substantive document ownership.
+Before preparing the structured cache, run the local `check-write` with `role_id: ASDG-07`, `workflow: project-plan-sync`, and the exact target `docs/asdg/07-planning/project-plan-cache.json`. The exception belongs to Planning alone and grants no substantive document ownership.
 
 ## Preview, apply and verify
 

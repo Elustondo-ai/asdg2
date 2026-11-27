@@ -8,7 +8,7 @@ Developers and ASDG teams use Project Plan Sync to reconcile a structured local 
 
 ## On-demand workflow
 
-Invoke [`$asdg-project-plan-sync`](../skills/asdg-project-plan-sync/SKILL.md) in Codex or `/asdg-project-plan-sync` in Claude Code. One explicit request authorizes the required Project, field and Issue writes for that sync. There is no background schedule, polling loop or hook.
+Invoke [`$asdg-project-plan-sync`](../07-planning/skills/project-plan-sync/SKILL.md) in Codex or `/asdg-project-plan-sync` in Claude Code. One explicit request authorizes the required Project, field and Issue writes for that sync. There is no background schedule, polling loop or hook.
 From the client root, preview with `python3 asdg/scripts/cli.py project-plan-sync --dry-run --json`; inspect changes and apply the returned digest with `--apply --plan <digest> --json` instead of `--dry-run`.
 Optional `--repo owner/repo` and `--project-number N` select the target. Without an existing cache, `--bootstrap-ref dev` reads a structured cache from that Git ref; it neither switches branches nor makes `dev` the winner. Use identical options for preview and apply.
 Without a recorded Project number, a unique exact Project title is reused or a missing one is created; ambiguous matches block. Imports cover open and closed repository Issues, excluding pull requests. The preview exposes membership additions; other-repository Project items stay untouched.

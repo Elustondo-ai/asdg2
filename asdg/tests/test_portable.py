@@ -580,9 +580,11 @@ runpy.run_path(entry, run_name='__main__')
             targets = set()
             for folder in ('.agents/skills', '.claude/skills'):
                 adapter = self.root / folder / name / 'SKILL.md'
-                link = re.search(r'\]\(([^)]*asdg/skills/[^)]+)\)', adapter.read_text()).group(1)
+                link = re.search(r'\]\(([^)]*asdg/(?:skills|07-planning/skills)/[^)]+)\)', adapter.read_text()).group(1)
                 targets.add((adapter.parent / link).resolve())
-            self.assertEqual(targets, {(self.root / 'asdg/skills' / name / 'SKILL.md').resolve()}, name)
+            # A role-owned skill (Project Plan Sync belongs to Planning) keeps its one canonical file in the role folder.
+            canonical = 'asdg/07-planning/skills/project-plan-sync' if name == 'asdg-project-plan-sync' else f'asdg/skills/{name}'
+            self.assertEqual(targets, {(self.root / canonical / 'SKILL.md').resolve()}, name)
         self.run_cli('verify', cwd=self.root / 'docs')
 
     def test_claude_invocation_controls_mirror_the_codex_policy(self):

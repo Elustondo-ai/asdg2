@@ -38440,6 +38440,253 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/00-governance/docs/plan-roles.md",
+      "sha256": "0826e9745e62e9a66dd9648f588a3934ce5fdc4ec366c95bc71606ae12675873",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-27T00:37:02.073070+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Planning (ASDG-07) owns Project Plan Sync: canonical skill moved to 07-planning, cache-write exception limited to 07, routing and direct plan reading stated",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "060dae95c66bb280955b723216893ef7cd1c1c6c7c54fbe2e3eca148f92cd61d",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/00-governance/docs/runtime-contract.md",
+      "sha256": "d2b19fb73691efaa5d774d23079cd4d765c23019f69c4d9ac403d6a76fc8a242",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-27T00:37:02.073070+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Planning (ASDG-07) owns Project Plan Sync: canonical skill moved to 07-planning, cache-write exception limited to 07, routing and direct plan reading stated",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "f7702c757e1ee96dd77bc71487ef0bec337131507a34879c1dfff2a91dd7f7a2",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/00-governance/docs/write-controls.md",
+      "sha256": "17dc3138ed42173ecd0f3ea3bd245bf6513bd509240ddfbd227af7756b984da2",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-27T00:37:02.073070+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Planning (ASDG-07) owns Project Plan Sync: canonical skill moved to 07-planning, cache-write exception limited to 07, routing and direct plan reading stated",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "233940dc3b7a310a7b331303be00b305e26822cb52192ebd0ac6ac05b7b4d023",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/00-governance/docs/write-exceptions.md",
+      "sha256": "dcdf03cd642021cd395bcecd7080d2ca287fb2d0bce4d5a507ab1d4d935794af",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-27T00:37:02.073070+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Planning (ASDG-07) owns Project Plan Sync: canonical skill moved to 07-planning, cache-write exception limited to 07, routing and direct plan reading stated",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "1d898c37d62ef6ba1a469bbd7ddd588ae7a2629ebff1257ccb595077c1015cb1",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/07-planning/AGENTS.md",
+      "sha256": "25387ab379fa3e0fa18b93484a6e9587904d86fcf0c81548ea02b44d1ece227c",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-27T00:37:02.073070+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Planning (ASDG-07) owns Project Plan Sync: canonical skill moved to 07-planning, cache-write exception limited to 07, routing and direct plan reading stated",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "4297208ea0f7fc8b883b5c2da6d564f8a98aa745b87feff7bdf4cf7d0fc88f6c",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/07-planning/README.md",
+      "sha256": "da52d54ad3284563c259062bb675cfac7171d0f1a73a9b666a8a3cd7eb2fd888",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-27T00:37:02.073070+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Planning (ASDG-07) owns Project Plan Sync: canonical skill moved to 07-planning, cache-write exception limited to 07, routing and direct plan reading stated",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "4d217d93ea476f9ffc04afd14a80006f0709c9b0d7b829856dafd835e7155ff1",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/07-planning/skills/prepare-plan/SKILL.md",
+      "sha256": "53c3d88345cf691109a4d35db07da5832795ada6033ab045b57e61dad21415fd",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-27T00:37:02.073070+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Planning (ASDG-07) owns Project Plan Sync: canonical skill moved to 07-planning, cache-write exception limited to 07, routing and direct plan reading stated",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "bac45e4374ba784d9132f59a648a668c2885185be892caf628d796b935c551f2",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/07-planning/skills/project-plan-sync/SKILL.md",
+      "sha256": "f1389f145d3c23843461e0d324da202942b777ca3d32212b57c7d58eb193ff4b",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-27T00:37:02.073070+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Planning (ASDG-07) owns Project Plan Sync: canonical skill moved to 07-planning, cache-write exception limited to 07, routing and direct plan reading stated",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      }
+    },
+    {
+      "path": "asdg/07-planning/tests/acceptance.md",
+      "sha256": "dd06994569371706cbb895aafd3cd47979749f983e647dc4bfde941dc379b467",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-27T00:37:02.073070+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Planning (ASDG-07) owns Project Plan Sync: canonical skill moved to 07-planning, cache-write exception limited to 07, routing and direct plan reading stated",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "59697049f082817a9f62d4ada6ff5ef735d522b3bcfa0731a4680f1b26b791ae",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/docs/project-plan-sync.md",
+      "sha256": "4a9c1d6c12ac4fb0c246004ad9a088ee3f920b26a27dd52605bb9552de02f7e9",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-27T00:37:02.073070+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Planning (ASDG-07) owns Project Plan Sync: canonical skill moved to 07-planning, cache-write exception limited to 07, routing and direct plan reading stated",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "71c8d98ac23e65c38d50a27dd46591ee4703081c6561e3f77f48b8e848fda8ad",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_ownership.md",
+      "sha256": "6613f0161c5358ef144f40ed60f39c9fc7415778fcffa322763f1379c6a5a504",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-27T00:37:02.073070+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Planning (ASDG-07) owns Project Plan Sync: canonical skill moved to 07-planning, cache-write exception limited to 07, routing and direct plan reading stated",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "bad0a94d14338d54c23b9075fb7ce58567e0d95e4786669572fa64b12665c776",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-help/SKILL.md",
+      "sha256": "a3ee204d7654acdfd8d0bfd31d97331409b92a015ee525e6897fea007b1777d6",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-27T00:37:02.073070+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Planning (ASDG-07) owns Project Plan Sync: canonical skill moved to 07-planning, cache-write exception limited to 07, routing and direct plan reading stated",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "528cf53c6037346891c34bbea7eeb30d3a36cab0de259b35b74d6150c30cc1af",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/templates/.agents/skills/asdg-project-plan-sync/SKILL.md",
+      "sha256": "ef94988fb8783015741c7ab6bf7b95040212a8a7a917e381bb6d3a0499e324d2",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-27T00:37:02.073070+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Planning (ASDG-07) owns Project Plan Sync: canonical skill moved to 07-planning, cache-write exception limited to 07, routing and direct plan reading stated",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "7acf29c170655a867d6f3f44211660072df0dfd03d3060af578707d3b602ec2b",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/00-governance/docs/plan-roles.md",
+      "sha256": "332e0c04f83c33f644dabf15f42716c68d4c447ebb5ccb90c40f8b7e0d0f86d1",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-27T03:55:47.232796+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Planning (ASDG-07) owns Project Plan Sync: freshness wording",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "060dae95c66bb280955b723216893ef7cd1c1c6c7c54fbe2e3eca148f92cd61d",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"
