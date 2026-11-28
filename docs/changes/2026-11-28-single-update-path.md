@@ -35,6 +35,6 @@ With the marker removed, the regression test failed where it was recorded to: `i
 - **No real client was touched.** `asdg2-update-client` still uses `push-replace`; moving it to `update` is the next step.
 - **The source must be a canonical Git checkout,** as for `push-replace`; a ZIP cannot be an update source yet. A checkout missing the client's original commit, such as a shallow clone, turns a stranded recovery into a "cannot tell" conflict. Checking a ZIP's contents against an independent build before running its code is not done.
 - **`init` does not know about kept edits.** After an update that kept an adapter edit, an `init` refresh refuses rather than overwriting; it is not needed after an update.
-- **Untested edge cases:** an edited adapter removed upstream, and a new managed path colliding with an existing project file. The rules exist, and both stop as conflicts.
+- **Untested edge cases:** an edited adapter removed upstream, and a new managed path colliding with an existing project file. Both are now tested, with a fix for clients without a receipt; see [the edge cases](2026-11-28-update-edge-cases.md).
 - **Clients without an `owner/repo` origin and a committed HEAD** still cannot be updated.
 - This checkpoint is committed on the review branch `claude/bold-planck-tz14vw` only; it is not merged.

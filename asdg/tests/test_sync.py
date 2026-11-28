@@ -21,6 +21,9 @@ CANONICAL = 'https://example.test/team/asdg.git'
 PILOT = 'git@example.test:team/pilot.git'
 TEMPLATE = 'templates/.agents/skills/asdg-help/SKILL.md'  # The one template package B changes.
 ASDG2 = 'https://github.com/Elustondo-ai/asdg2'  # Update accepts only the canonical name; no network is used.
+REMOVED = ('templates/.agents/skills/asdg-view-dev/SKILL.md', 'templates/.agents/skills/asdg-view-dev/agents/openai.yaml')
+VIEW_DEV = ('.agents/skills/asdg-view-dev/SKILL.md', '.agents/skills/asdg-view-dev/agents/openai.yaml',
+            '.claude/skills/asdg-view-dev/SKILL.md')  # The adapters of the skill package B removes.
 os.environ.setdefault('ASDG_OPENSPEC', '0')  # Hermetic: setup's OpenSpec step would run a separately installed command.
 
 
@@ -522,6 +525,11 @@ class SyncTests(unittest.TestCase):
 
     def install_a_then_commit_b(self):
         """Package A, installed with both clients and verified; package B changes exactly one template."""
+        endpoints = self.install_a()
+        self.commit_b()
+        return endpoints
+
+    def install_a(self):
         from distribution_files import package_files
         for root in (self.canonical, self.pilot):
             shutil.rmtree(root / 'asdg')
@@ -537,11 +545,32 @@ class SyncTests(unittest.TestCase):
         self.assertTrue(self.cli(self.pilot, 'verify')['structure_ok'])
         for root in (self.canonical, self.pilot):
             self.commit(root)
-        template = self.canonical / 'asdg' / TEMPLATE
-        template.write_text(template.read_text() + '\nUpstream change in package B.\n')
-        self.refresh(self.canonical)  # Only the manifest follows; edit() would also reformat the file list.
-        self.commit(self.canonical)
         return ('--source', str(self.canonical), '--target', str(self.pilot))
+
+    def commit_b(self, change=None):
+        """Package B: by default one template change; otherwise the given edits to the canonical package."""
+        if change is None:
+            template = self.canonical / 'asdg' / TEMPLATE
+            template.write_text(template.read_text() + '\nUpstream change in package B.\n')
+            self.refresh(self.canonical)  # Only the manifest follows; edit() would also reformat the file list.
+        else:
+            change()
+        self.commit(self.canonical)
+
+    def remove_view_dev(self):
+        for name in REMOVED:
+            self.edit(self.canonical, name, None)
+
+    def assert_update_refused(self, endpoints, expected):
+        """Exactly these conflicts; apply refused; the client byte-for-byte unchanged and nothing uncommitted."""
+        before = tree(self.pilot)
+        preview = self.cli(self.canonical, 'update', *endpoints, '--dry-run', code=1)
+        self.assertEqual(len(preview['conflicts']), len(expected), preview['conflicts'])
+        for path, phrase in expected:
+            self.assertTrue(any(path in item and phrase in item for item in preview['conflicts']), (path, preview['conflicts']))
+        self.cli(self.canonical, 'update', *endpoints, '--apply', '--plan', preview['plan_id'], code=1)
+        self.assertEqual(tree(self.pilot), before)
+        self.assertEqual(git(self.pilot, 'status', '--porcelain'), '')
 
     def edit_client(self, *paths):
         """A genuine, committed local edit to installed adapters."""
@@ -623,6 +652,59 @@ class SyncTests(unittest.TestCase):
         self.cli(self.canonical, 'update', *endpoints, '--apply', '--plan', preview['plan_id'], code=1)
         self.assertEqual(tree(self.pilot), before)
         self.assertEqual(git(self.pilot, 'status', '--porcelain'), '')
+
+    def test_verify_detects_a_second_edit_after_an_update_kept_the_first(self):
+        endpoints = self.install_a_then_commit_b()
+        adapter, document = '.claude/skills/asdg-status/SKILL.md', 'asdg/02-purpose/README.md'
+        self.edit_client(adapter, document)
+        self.update(endpoints)
+        self.assertTrue(self.cli(self.pilot, 'verify')['structure_ok'])
+        self.assertTrue(self.cli(self.canonical, 'update', '--target', str(self.pilot), '--verify')['verified'])
+        self.edit_client(adapter, document)  # A second edit that no update reviewed.
+        report = self.cli(self.pilot, 'verify', code=1)
+        self.assertFalse(report['structure_ok'])
+        self.assertTrue(any(adapter in item for item in report['missing']), report['missing'])
+        receipt = self.cli(self.canonical, 'update', '--target', str(self.pilot), '--verify', code=1)
+        self.assertFalse(receipt['verified'])
+        for path in (adapter, document):
+            self.assertIn('Owned file changed: ' + path, receipt['problems'])
+
+    def test_update_removes_the_adapters_of_a_skill_removed_upstream(self):
+        endpoints = self.install_a()
+        self.commit_b(self.remove_view_dev)
+        self.update(endpoints)
+        self.assertEqual([path for path in VIEW_DEV if (self.pilot / path).exists()], [])
+        self.assert_current(endpoints)
+
+    def test_update_conflicts_on_an_edited_adapter_removed_upstream(self):
+        endpoints = self.install_a()
+        self.edit_client(VIEW_DEV[2])
+        self.commit_b(self.remove_view_dev)
+        self.assert_update_refused(endpoints, [(VIEW_DEV[2], 'Removed upstream but edited locally')])
+
+    def test_update_conflicts_on_an_edited_adapter_removed_upstream_after_an_earlier_update(self):
+        endpoints = self.install_a()
+        self.update(endpoints)  # The first update records ownership; the removal rule then reads the receipt.
+        self.assertTrue((self.pilot / '.asdg/installation-ownership.json').is_file())
+        self.commit(self.pilot)
+        self.edit_client(VIEW_DEV[2])
+        self.commit_b(self.remove_view_dev)
+        self.assert_update_refused(endpoints, [(VIEW_DEV[2], 'Removed upstream but edited locally')])
+
+    def test_update_conflicts_when_a_new_managed_path_collides_with_a_project_file(self):
+        endpoints = self.install_a()
+        own = self.pilot / '.claude/skills/asdg-new-skill/SKILL.md'
+        own.parent.mkdir(parents=True)
+        own.write_text("# The project's own skill\n")
+        (self.pilot / 'asdg/docs/project-notes.md').write_text('The project\'s own notes\n')
+        self.commit(self.pilot)
+        def add():
+            self.edit(self.canonical, 'templates/.agents/skills/asdg-new-skill/SKILL.md',
+                      '---\nname: asdg-new-skill\ndescription: A skill added in package B.\n---\n\n# New skill\n')
+            self.edit(self.canonical, 'docs/project-notes.md', 'Upstream notes\n')
+        self.commit_b(add)
+        self.assert_update_refused(endpoints, [('.claude/skills/asdg-new-skill/SKILL.md', 'not known to be ASDG'),
+                                               ('asdg/docs/project-notes.md', 'no common baseline')])
 
 if __name__ == '__main__':
     unittest.main()

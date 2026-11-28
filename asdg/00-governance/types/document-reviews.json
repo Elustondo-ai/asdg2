@@ -38939,6 +38939,60 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/docs/push-replace.md",
+      "sha256": "43e9535173fc50ccfff116b5ffc31896aaf4cac7fe00746f009c571b0c87e3c2",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T20:20:10.480973+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Retire adapters of skills removed upstream on clients without a receipt, conflict on edited ones, and test second edits, removals and collisions for update",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "7547427fc9dd21dfc40079817a7e2fd00582528bbdf7771644526f4efcc8919d",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_push_integrations.md",
+      "sha256": "259e5021a2e0352c44cffa18dc27af055650f57c97638f99724341cc95c5fc27",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T20:20:10.480973+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Retire adapters of skills removed upstream on clients without a receipt, conflict on edited ones, and test second edits, removals and collisions for update",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "0bc715f6b07830b10b84dbbd1e10825bbe927c23562eb7980264e97ce962e677",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_sync.md",
+      "sha256": "71d57686acbcb0659e7abd0832578019868d13df2d60c99a4838f55727c96ab1",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T20:20:10.480973+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Retire adapters of skills removed upstream on clients without a receipt, conflict on edited ones, and test second edits, removals and collisions for update",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "fce68c060824f1eb6b97b6a3637d9dea1472b288be7c2b78370eda0c116edbb8",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"

@@ -79,7 +79,7 @@ def _keep_local(path, old, data, owned, legacy, baseline):
     base = (owned[0]['installed_sha256'] if owned else digest(baseline[path][0]) if path in baseline
             else digest(legacy[path][0]) if path in legacy else None)
     if base is None:
-        raise Conflict('Cannot tell whether ASDG generated this adapter or it was edited; reconcile it first: ' + path)
+        raise Conflict('Existing file not known to be ASDG-generated; reconcile it before updating: ' + path)
     if base != digest(data):
         raise Conflict('Edited locally and changed upstream; choose one version before updating: ' + path)
     return True
@@ -375,6 +375,17 @@ def integration_plan(root: Path, source: Path, clients: list[str], prior_entries
                 raise Conflict('Removed upstream but edited locally; keep or delete it explicitly first: ' + path)
             desired[path] = None
         attempt(retire)
+    if merge:  # Without a receipt, the previous package's own rendering is the evidence of what ASDG installed.
+        recorded = {entry.get('path') for entry in prior_entries}
+        for path in sorted((set(legacy) | set(baseline)) - set(rendered) - recorded):
+            def obsolete(path=path):
+                current = _read(root, path, observations)
+                if current is None:
+                    return
+                if digest(current) not in {digest(render[path][0]) for render in (baseline, legacy) if path in render}:
+                    raise Conflict('Removed upstream but edited locally; keep or delete it explicitly first: ' + path)
+                desired[path] = None
+            attempt(obsolete)
     for entity, path, block, begin, end, first in (
             ('bootstrap', 'AGENTS.md', BRIDGE, BEGIN, END, True),
             ('ignore', '.gitignore', IGNORE, IGNORE_BEGIN, IGNORE_END, False)):
