@@ -1,6 +1,6 @@
 ---
 name: asdg2-update-client
-description: Update a project that already has ASDG to the product in this workshop, using push-replace with an exact previewed plan. Use only when the human asks and names the project.
+description: Update a project that already has ASDG to the product in this workshop, using update with an exact previewed plan. Use only when the human asks and names the project.
 ---
 
 # ASDG2: update a client project (workshop adapter)

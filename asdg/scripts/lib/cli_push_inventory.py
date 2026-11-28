@@ -10,7 +10,7 @@ from pathlib import Path, PurePosixPath
 
 from cli_files import Conflict
 from cli_model import CORE, PROVIDER, git_value
-from cli_sync_manifest import methodology_path, repository_id
+from cli_sync_manifest import methodology_path, repository_id, repository_identity
 
 INDEX = 'metadata/package-files.json'
 MANIFEST = 'metadata/MANIFEST.json'
@@ -237,10 +237,7 @@ def target_identity(root: Path) -> dict:
     detected = git_value(root, 'rev-parse', '--show-toplevel')
     if not detected or Path(detected).resolve() != root:
         raise Conflict('Target must be the root of an existing Git worktree.')
-    remote = git_value(root, 'remote', 'get-url', 'origin')
-    if not remote:
-        raise Conflict('Target needs an identifiable origin repository.')
-    repository = repository_id(remote)
+    repository = repository_identity(root)  # Its origin, or local/<project ID> for a client never pushed.
     if repository in CANONICAL_SOURCES:
         raise Conflict('The canonical source cannot be initialized/replaced as a client.')
     raw = read_safe(root, '.asdg/project.json')
@@ -355,6 +352,8 @@ def _entry_scope(entry):
     client, kind = ENTRY_KINDS[entity]
     if (entry['client'], entry['ownership_kind']) != (client, kind):
         raise Conflict('Ownership category/client mismatch: ' + name)
+    if 'accepted_local_sha256' in entry and (kind != 'whole_file' or entry['accepted_local_sha256'] == entry['installed_sha256']):
+        raise Conflict('Only a differing whole file can record a kept local edit: ' + name)
     if entity == 'distribution':
         if not name.startswith('asdg/'):
             raise Conflict('Distribution entry is outside asdg/: ' + name)
@@ -397,6 +396,18 @@ def _entry_scope(entry):
                 raise Conflict('Original owned value hash mismatch: ' + name)
 
 
+PORTABLE_TARGET = ('repository', 'project_id', 'binding_sha256')
+
+
+def portable_target(target: dict) -> dict:
+    """The project as every clone and worktree of it sees it; machine paths belong to one checkout only.
+
+    The committed receipt records just this, so another developer's clone can update. A plan still binds
+    the full target_identity, so each preview and apply stays tied to the exact worktree it inspected.
+    """
+    return {key: target.get(key) for key in PORTABLE_TARGET}
+
+
 def validate_ownership(value, target=None, clients=None) -> dict:
     """Check closed shape and exact scope; local receipt validity is not authentication."""
     canonical(value)
@@ -405,8 +416,8 @@ def validate_ownership(value, target=None, clients=None) -> dict:
         raise Conflict('Invalid or unsupported installation ownership receipt.')
     if value['source']['repository'].lower() not in CANONICAL_SOURCES:
         raise Conflict('Ownership receipt has a foreign source repository.')
-    if target is not None and value['target'] != target:
-        raise Conflict('Ownership receipt belongs to another project binding or worktree.')
+    if target is not None and portable_target(value['target']) != portable_target(target):
+        raise Conflict('Ownership receipt belongs to another project binding.')
     if clients is not None and set(value['clients']) != set(clients):
         raise Conflict('Ownership receipt client selection changed; reconcile explicitly.')
     paths = {}

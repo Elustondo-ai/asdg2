@@ -1,20 +1,23 @@
-"""Deterministic replacement of an initialized client's ASDG-owned entities."""
+"""Deterministic replacement or update of an initialized client's ASDG-owned entities."""
 from __future__ import annotations
 
 import base64
 import copy
 import os
 import stat
+import subprocess
 from pathlib import Path
 
-from build_identity import commit_build, record_bytes
+from build_identity import commit_build, commit_package, record_bytes
 from cli_clients import INTEGRATIONS, integrations_bytes, resolve_clients
 from cli_files import Conflict
 from cli_model import CORE, now
-from cli_push_inventory import (canonical, digest, legacy_distribution_inventory, load_ownership,
-                                read_safe, strict_json, target_identity, validated_source,
+from cli_push_inventory import (MANIFEST, canonical, digest, legacy_distribution_inventory, load_ownership,
+                                portable_target, read_safe, strict_json, target_identity, validated_source,
                                 validate_ownership)
 from cli_sync_manifest import encoded, git, read_state
+
+STRATEGIES = ('replace', 'update')
 
 OWNERSHIP = '.asdg/installation-ownership.json'
 LEDGER = '.asdg/document-reviews.json'
@@ -79,7 +82,75 @@ def _receipt_material(receipt):
             if key not in ('plan_basis_sha256', 'provenance')}
 
 
-def preview(source_path, target_path):
+def _merge_distribution(root, source, desired, entries, conflicts, kept):
+    """Update's rule for asdg/, decided by upgrade's own baseline and classifier.
+
+    Take the package's file where the client still matches the baseline, keep a local-only edit,
+    and report a conflict where both changed. Files the package neither delivers nor removes are not touched.
+    """
+    from cli_sync import classify
+    from cli_sync_manifest import baseline, snapshot
+    incoming, current = snapshot(source['root']), snapshot(root, local_client=True)
+    old, basis = baseline(incoming, current)
+    for name in sorted(set(old) | set(source['files']) | set(current['hashes'])):
+        path = 'asdg/' + name
+        data, local = source['files'].get(name), read_safe(root, path)
+        status, reason = classify(old.get(name), digest(data), digest(local))
+        if data is None and status == 'unchanged':
+            continue
+        if status == 'deleted' and path not in current['tracked']:
+            status, reason = 'conflicting', 'refusing to delete untracked work'
+        if status == 'conflicting':
+            conflicts.append(f'{path}: {reason}')
+            continue
+        keep = status == 'unchanged' and local != data
+        desired[path] = local if keep else data
+        if data is None:
+            continue
+        entry = {'entity_id': 'distribution', 'client': 'shared', 'path': path, 'ownership_kind': 'whole_file',
+                 'installed_sha256': digest(data), 'generator': {'id': 'package_manifest_files', 'version': '1'}}
+        if keep:
+            entry['accepted_local_sha256'] = digest(local)
+            kept.append(path)
+        entries.append(entry)
+    return basis
+
+
+def _git_bytes(repo, *args):
+    result = subprocess.run(['git', '-C', str(repo), *args], capture_output=True, timeout=60)
+    return result.stdout if result.returncode == 0 else None
+
+
+def _generated_baseline(root, source, clients):
+    """Rebuild the adapters a legacy client's installed package generated, when its asdg/ has moved on.
+
+    A client that ran upgrade and could not refresh its adapters holds a newer asdg/ beside adapters
+    from the package it was installed with. Its binding names that package's manifest; the canonical
+    source's history supplies the exact files, so those adapters can be recognized as ASDG's own.
+    """
+    from cli_push_integrations import render_files
+    binding = strict_json(read_safe(root, '.asdg/project.json'))
+    installed = binding.get('installation_source') if isinstance(binding, dict) else None
+    wanted = installed.get('manifest_sha256') if isinstance(installed, dict) else None
+    if not isinstance(wanted, str) or wanted == digest(read_safe(root, 'asdg/' + MANIFEST)):
+        return {}, None  # The installed templates still describe the installed adapters.
+    repo = source['root']
+    named = [installed.get('commit'), (installed.get('build') or {}).get('commit')]
+    history = (_git_bytes(repo, 'log', '--format=%H', '--', 'asdg/' + MANIFEST, MANIFEST) or b'').decode().split()
+    for commit in dict.fromkeys(c for c in named + history if isinstance(c, str) and c):
+        for prefix in ('asdg/', ''):
+            if digest(_git_bytes(repo, 'show', f'{commit}:{prefix}{MANIFEST}')) != wanted:
+                continue
+            files = commit_package(repo, commit, prefix)
+            if files and digest(files.get(MANIFEST)) == wanted:
+                return render_files(files, clients), {'commit': commit, 'manifest_sha256': wanted}
+    return {}, None
+
+
+def preview(source_path, target_path, *, strategy='replace'):
+    if strategy not in STRATEGIES:
+        raise Conflict('Unknown strategy: ' + str(strategy))
+    merge = strategy == 'update'
     from cli_push_integrations import integration_plan
     from cli_push_transaction import assert_idle
     source = validated_source(Path(source_path))
@@ -108,30 +179,39 @@ def preview(source_path, target_path):
     prior = load_ownership(root, target=target, clients=clients)
     legacy = legacy_distribution_inventory(root, source['core']) if prior is None else None
     owned = {entry['path'] for entry in prior['entries'] if entry['entity_id'] == 'distribution'} if prior else set(legacy['paths'])
-    desired, entries, conflicts, observations = {}, [], [], {}
-    for name, data in sorted(source['files'].items()):
-        path = 'asdg/' + name
-        old = read_safe(root, path)
-        if old is not None and path not in owned:
-            conflicts.append('Unproven existing distribution file: ' + path)
-        desired[path] = data
-        entries.append({'entity_id': 'distribution', 'client': 'shared', 'path': path,
-                        'ownership_kind': 'whole_file', 'installed_sha256': digest(data),
-                        'generator': {'id': 'package_manifest_files', 'version': '1'}})
-    for path in sorted(owned - set(desired)):
-        desired[path] = None
-    integration = integration_plan(root, source['core'], clients, prior['entries'] if prior else [])
+    desired, entries, conflicts, observations, kept = {}, [], [], {}, []
+    distribution_baseline = adapter_baseline = None
+    if merge:
+        distribution_baseline = _merge_distribution(root, source, desired, entries, conflicts, kept)
+    else:
+        for name, data in sorted(source['files'].items()):
+            path = 'asdg/' + name
+            old = read_safe(root, path)
+            if old is not None and path not in owned:
+                conflicts.append('Unproven existing distribution file: ' + path)
+            desired[path] = data
+            entries.append({'entity_id': 'distribution', 'client': 'shared', 'path': path,
+                            'ownership_kind': 'whole_file', 'installed_sha256': digest(data),
+                            'generator': {'id': 'package_manifest_files', 'version': '1'}})
+        for path in sorted(owned - set(desired)):
+            desired[path] = None
+    rebuilt = {}
+    if merge and prior is None:
+        rebuilt, adapter_baseline = _generated_baseline(root, source, clients)
+    integration = integration_plan(root, source['core'], clients, prior['entries'] if prior else [],
+                                   merge=merge, baseline=rebuilt)
     desired.update(integration['desired'])
     entries.extend(integration['entries'])
     conflicts.extend(integration['conflicts'])
     observations.update(integration['observations'])
+    kept.extend(integration['kept'])
     desired[INTEGRATIONS.as_posix()] = (read_safe(root, INTEGRATIONS.as_posix()) or integrations_bytes(recorded))
     # Keep the existing compatible upgrade schema and all other upstream records.
     state = read_state(root / 'asdg')
     hashes = {path: digest(data) for path, data in source['files'].items()}
     descriptor = strict_json(source['files']['metadata/distribution.json'])
     head = git(origin, 'rev-parse', 'HEAD')
-    record = {'operation': 'upgrade', 'method': 'push-replace',
+    record = {'operation': 'upgrade', 'method': 'update' if merge else 'push-replace',
               'target_repository': target['repository'], 'target_binding_sha256': target['binding_sha256'],
               'source_repository': source['identity']['repository'], 'source_commit': head,
               'version': descriptor['version'], 'snapshot_sha256': digest(encoded(hashes)),
@@ -156,13 +236,16 @@ def preview(source_path, target_path):
     material = {'schema_version': 1, 'kind': 'asdg-installation-ownership',
                 'evidence_status': 'LOCAL_UNAUTHENTICATED_EVIDENCE',
                 'catalog_schema_version': 2, 'catalog_sha256': source['catalog_sha256'],
-                'source': source['identity'], 'target': target, 'clients': clients, 'entries': entries}
+                'source': source['identity'], 'target': portable_target(target), 'clients': clients, 'entries': entries}
     payload_changes = _changes(root, desired)
     unchanged = prior is not None and _receipt_material(prior) == material and not payload_changes
     basis = {'schema_version': 1, 'source': source['identity'], 'target': target, 'clients': clients,
              'catalog_sha256': source['catalog_sha256'], 'generator_sha256': source['generator_sha256'],
              'legacy_evidence': legacy, 'observations': observations, 'preserved': preserved,
              'changes': [_description(change) for change in payload_changes], 'conflicts': sorted(conflicts)}
+    if merge:  # Replacement plans keep their earlier digests; update binds its strategy and baselines.
+        basis.update(strategy='update', target_head=git(root, 'rev-parse', 'HEAD'), kept_local=sorted(kept),
+                     distribution_baseline=distribution_baseline, adapter_baseline=adapter_baseline)
     basis_digest = digest(canonical(basis))
     if unchanged:
         desired[OWNERSHIP] = read_safe(root, OWNERSHIP)
@@ -179,7 +262,8 @@ def preview(source_path, target_path):
             events.append({'path': change['path'], 'sha256': digest(change['after']),
                            'event': 'AI-REMOVED' if change['after'] is None else 'AI-MODIFIED',
                            'human_approval': None, 'previous_sha256': change['before_sha256'],
-                           'provenance': {'role_id': 'ASDG-ADMIN', 'generator': 'asdg push-replace'}})
+                           'provenance': {'role_id': 'ASDG-ADMIN',
+                                          'generator': 'asdg update' if merge else 'asdg push-replace'}})
     intent = {'kind': 'append-review-events', 'path': LEDGER, 'before_sha256': digest(ledger_raw),
               'events': events, 'runtime_fields': ['recorded_at', 'plan_id']}
     plan_id = digest(canonical({'basis': basis, 'changes': [_description(c) for c in changes],
@@ -191,11 +275,17 @@ def preview(source_path, target_path):
         mode = _state(root, path)['mode']
         expected[path] = {'sha256': digest(data),
                           'mode': (mode if mode is not None else 0o644) if data is not None else None}
-    verification = {'target': target, 'clients': clients, 'expected': expected, 'preserved': preserved}
-    return {'operation': 'push-replace', 'source': source['identity'], 'target': target,
+    verification = {'target': target, 'clients': clients, 'expected': expected, 'preserved': preserved,
+                    'accepted': [entry for entry in entries if 'accepted_local_sha256' in entry]}
+    if kept:
+        notes.append('Local edits kept because their upstream version is unchanged: ' + ', '.join(sorted(kept)))
+    return {'operation': 'update' if merge else 'push-replace', 'strategy': strategy,
+            'source': source['identity'], 'target': target,
             'clients': clients, 'plan_id': plan_id, 'plan_basis_sha256': basis_digest,
             'changes': changes, 'audit_intent': intent, 'conflicts': sorted(conflicts),
             'unchanged': unchanged, 'notes': notes, 'verification': verification,
+            'kept_local': sorted(kept), 'distribution_baseline': distribution_baseline,
+            'adapter_baseline': adapter_baseline,
             'ownership_inventory': entries, 'preserved_paths': sorted(preserved),
             'native_runtime': 'NOT_VERIFIED', 'hook_trust': 'NOT_ASSESSED'}
 
@@ -213,15 +303,15 @@ def verify_payload(root, verification):
     # Verify structural compatibility without requiring a newly published ownership receipt.
     # Shared-file validation is performed by the new integration verifier below.
     from cli_push_integrations import integration_problems
-    problems = integration_problems(root, root / 'asdg', verification['clients'])
+    problems = integration_problems(root, root / 'asdg', verification['clients'], verification.get('accepted'))
     if problems:
         raise Conflict('Client integration verification failed: ' + '; '.join(problems))
     return {'files': 'VERIFIED', 'preserved': 'VERIFIED', 'native_runtime': 'NOT_VERIFIED'}
 
 
-def replace(source, target, *, apply=False, expected_plan=None):
+def replace(source, target, *, apply=False, expected_plan=None, strategy='replace'):
     from cli_push_transaction import execute
-    report = preview(source, target)
+    report = preview(source, target, strategy=strategy)
     if not apply:
         return dict(report, applied=False, dry_run=True)
     if expected_plan != report['plan_id']:
@@ -242,7 +332,7 @@ def replace(source, target, *, apply=False, expected_plan=None):
     changed_paths = {change['path'] for change in transaction['changes']}
     transaction['publish_paths'] = [path for path in transaction['publish_paths'] if path in changed_paths]
     def recheck():
-        if preview(source, target)['plan_id'] != report['plan_id']:
+        if preview(source, target, strategy=strategy)['plan_id'] != report['plan_id']:
             raise Conflict('Inputs changed after preview; review a new plan.')
     outcome = execute(root, transaction, verify_callback=lambda: verify_payload(root, report['verification']),
                       preflight_callback=recheck)
@@ -273,7 +363,8 @@ def verify_installed(target):
     from cli_push_integrations import integration_problems
     problems = integration_problems(root, root / 'asdg', receipt['clients'], receipt['entries'])
     for entry in receipt['entries']:
-        if entry['ownership_kind'] == 'whole_file' and digest(read_safe(root, entry['path'])) != entry['installed_sha256']:
+        if entry['ownership_kind'] == 'whole_file' and digest(read_safe(root, entry['path'])) not in (
+                entry['installed_sha256'], entry.get('accepted_local_sha256')):
             problems.append('Owned file changed: ' + entry['path'])
     structure = inspect(root, root)
     problems.extend(structure['missing'])
@@ -295,10 +386,11 @@ def render(report):
     if 'recovery' in report:
         return 'ASDG replacement recovery: ' + str(report['recovery'])
     label = 'no changes' if report['unchanged'] else 'applied' if report['applied'] else 'preview'
-    lines = ['ASDG push-replace: ' + label, 'Target: ' + report['target']['root'],
+    lines = [f"ASDG {report['operation']}: {label}", 'Target: ' + report['target']['root'],
              'Source: ' + report['source']['repository'] + ' / ' + report['source']['package_sha256'],
              'Clients: ' + ', '.join(report['clients']), 'Plan: ' + report['plan_id']]
     lines += [f"{_description(c)['action']}: {c['path']}" for c in report['changes']]
+    lines += ['KEPT LOCAL EDIT: ' + path for path in report.get('kept_local', [])]
     lines += ['CONFLICT: ' + item for item in report['conflicts']]
     lines += ['Native invocation and hook trust were not verified.']
     return '\n'.join(lines)

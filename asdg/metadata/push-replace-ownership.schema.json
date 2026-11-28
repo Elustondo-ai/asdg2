@@ -86,8 +86,6 @@
       },
       "required": [
         "repository",
-        "root",
-        "git_common_dir",
         "project_id",
         "binding_sha256"
       ]
@@ -237,6 +235,9 @@
           "$ref": "#/$defs/relative_path"
         },
         "installed_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "accepted_local_sha256": {
           "$ref": "#/$defs/sha256"
         },
         "generator": {

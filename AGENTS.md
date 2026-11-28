@@ -40,6 +40,7 @@ To see that, install the product into a separate, nearly empty client repository
 | `asdg/` | The product: roles, shared skills, scripts, templates, tests and its own documentation |
 | `asdg2/` | [This repository's own skills, tools and tests](asdg2/README.md); every skill is named `asdg2-` |
 | `.claude/skills/`, `.agents/skills/` | Generated adapters that register those skills for Claude Code and Codex; never edit them by hand |
+| `install.sh` | Installs a developer's `asdg` command, which runs `init` and `update` from this checkout in their own projects; it never installs ASDG here |
 | `docs/changes/` | The workshop's change records from the move to this layout onward |
 | `asdg/docs/asdg/` | The workshop's earlier change records and decisions, kept where they were written for now |
 | Everything else at the root | Workshop instructions and tools; not shipped |

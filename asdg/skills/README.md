@@ -4,7 +4,7 @@ Canonical workflows live here; native discovery adapters remain thin references.
 
 | Skill | Purpose |
 | --- | --- |
-| [Update](asdg-update/SKILL.md) | Preview a selected distribution update and separate adapter refresh; explicit approval per plan |
+| [Update](asdg-update/SKILL.md) | Preview one update of a selected distribution and its adapters; explicit approval of that plan |
 | [Help](asdg-help/SKILL.md) | Explain all ASDG commands, examples and invocation syntax without executing them |
 | [Initialize](asdg-init/SKILL.md) | Bootstrap the explicitly identified client |
 | [Create team](asdg-create-team/SKILL.md) | Set up governance and twelve specialist chats, or the next numbered team in its own worktree and branch |

@@ -19,14 +19,15 @@ An adopted snapshot supplies ancestry without treating the target's local change
 | --- | --- |
 | `digest(data)` / `encoded(value)` | SHA-256 of bytes (None stays None); deterministic UTF-8 JSON bytes. |
 | `git(root, *args)` / `repository_id(remote)` | Reads local Git; normalizes HTTP(S)/SSH origins to host/path without storing credentials. |
+| `repository_identity(root)` | The normalized origin; without any origin, an initialized client is `local/` plus its slugged ASDG project ID, which no remote can produce. An origin that exists but cannot be identified, or a repository without a binding, still fails. |
 | `methodology_path(name)` | Validates a distribution-relative path; rejects traversal, local adoption state and excluded project/build areas. Top-level areas are the stage folders, `admin`, `docs`, `metadata`, `mods`, `scripts`, `skills`, `templates`, `tests` and `scaffolds`, plus the four root files. |
 | `read_json(path)` / `hash_map(value)` | Validates bounded JSON objects and path-to-SHA-256 maps; no writes. |
 | `read_state(core)` | Returns schema-1 local adoption state or an empty state; corrupt identities or snapshot hashes fail. |
-| `snapshot(location)` | Requires an exact Git root, identifiable origin/HEAD, versioned metadata and the thirteen stable lifecycle identities. Returns bytes, hashes, history, binding and a public identity summary. |
+| `snapshot(location, *, local_client=False)` | Requires an exact Git root, identifiable origin/HEAD (or, with `local_client`, which only update passes for its target, a local identity), versioned metadata and the thirteen stable lifecycle identities. Returns bytes, hashes, history, binding and a public identity summary. |
 | `former_names(item)` | Earlier names of the canonical repository, read from its own descriptor's `former_repositories`; empty for a client. |
 | `baseline(source, target)` | Uses a recorded adoption, including one made under a former name of the canonical repository, then the installed commit, otherwise an exact shared current manifest or one unambiguous shared archive; absent/ambiguous ancestry makes differing existing files conflict. |
 | `installed_baseline(client, canonical)` | For a never-synchronized client, reads the commit named by its `metadata/build.json` (or the binding's `installation_source.commit`) from the canonical history and uses it only when the [package snapshot](build_identity.md) equals the recorded one. |
-| `adopted_binding(root, raw, version, catalog_hash)` | True only for an upgrade receipt matching this repository, original binding hash, adopted version and catalogue hash. |
+| `adopted_binding(root, raw, version, catalog_hash)` | True only for an upgrade receipt matching this repository (by `repository_identity`), original binding hash, adopted version and catalogue hash. |
 
 An explicit package list may describe uncommitted candidate files. A legacy pilot without a list selects only Git-tracked ASDG paths.
 Missing explicit members, symlinks, unsafe paths, malformed state and unverifiable identity/version raise `Conflict` or a caught JSON/filesystem error.

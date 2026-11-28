@@ -1,6 +1,6 @@
 # The asdg2 folder: this repository's own skills and tools
 
-This repository is asdg2, the project that develops ASDG. The product is the `asdg/` folder; this `asdg2/` folder holds the skills and tools a maintainer uses to work on it.
+This repository is asdg2, the project that develops ASDG. The product is the `asdg/` folder; this `asdg2/` folder holds the skills and tools a maintainer uses to work on it, and the `asdg` command developers install with the root `install.sh`.
 None of it is ever shipped to a client project. Its skills all start with `asdg2-`, so they cannot be mistaken for the product's `asdg-` skills: one name for the methodology, one for the project that develops it.
 
 ```mermaid
@@ -32,6 +32,8 @@ In Claude Code type `/asdg2-check`; in Codex type `$asdg2-check`. The three that
 | --- | --- |
 | [`record_change.py`](tools/record_change.md) | Appends receipts for changed product documents, refreshes the manifest and runs the integrity check |
 | [`register_skills.py`](tools/register_skills.md) | Writes the adapters for both tools from `asdg2/skills/`, or checks that they are current |
+| [`asdg_command.py`](tools/asdg_command.md) | The developer's `asdg` command: `init` and `update` a chosen project from this checkout |
+| [`install_command.py`](tools/install_command.md) | Run by the root `install.sh`: puts `asdg` on the PATH and records this checkout |
 
 ## Adding or changing a skill
 

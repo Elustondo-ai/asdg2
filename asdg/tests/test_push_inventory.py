@@ -192,8 +192,16 @@ class InventoryTests(unittest.TestCase):
             mutate(candidate)
             with self.assertRaises(Conflict):
                 self.validate(candidate)
-        with self.assertRaises(Conflict):
-            self.validate(value, target=dict(value['target'], root='/other'))
+        # A clone or worktree elsewhere is the same project; only machine paths differ.
+        elsewhere = dict(value['target'], root='/other', git_common_dir='/other/.git')
+        self.assertEqual(self.validate(value, target=elsewhere, clients=['codex']), value)
+        for field in ('repository', 'project_id', 'binding_sha256'):
+            with self.assertRaises(Conflict):
+                self.validate(value, target=dict(value['target'], **{field: 'f' * 64}))
+        portable = copy.deepcopy(value)
+        for field in ('root', 'git_common_dir'):
+            del portable['target'][field]
+        self.assertEqual(self.validate(portable, target=elsewhere, clients=['codex']), portable)
         with self.assertRaises(Conflict):
             self.validate(value, clients=['claude'])
         value['clients'] = ['claude']

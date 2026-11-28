@@ -1,6 +1,6 @@
 ---
 name: asdg-update
-description: Prepare a reviewed ASDG distribution update and separate client-adapter refresh. Apply each exact plan only after explicit approval; preserves project work.
+description: Prepare a reviewed ASDG update of methodology files and client adapters as one exact plan. Apply it only after explicit approval; preserves project work and unchanged-upstream local edits.
 ---
 
 # ASDG update — discovery adapter

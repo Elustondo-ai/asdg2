@@ -38687,6 +38687,474 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/tests/test_sync.md",
+      "sha256": "40cc71fdaf29959f6095e31fdf9a47444721371c6b090c5ff0e7dc434c571be8",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T18:45:13.624204+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Add a regression test for the documented update path after one skill template change; the defect it exposes is marked as an expected failure",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "91e9040e6ab2e607d2d4f5449fd95757bb8510b5bde784bad18d105baf85f6ed",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/docs/distribution-build.md",
+      "sha256": "3fcc61d1306c97f695b8680046e74b07beea8676e67ce626831aae41e51dc66e",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T19:32:41.125088+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Add one update command that refreshes asdg/ and client adapters in one transaction, keeps local edits whose upstream is unchanged and recovers clients stranded by upgrade then init",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "78f7cba2e359c7ddcbc1f3edddd47966943753fb2f9767f6806cf398aadc04ee",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/docs/push-replace.md",
+      "sha256": "7547427fc9dd21dfc40079817a7e2fd00582528bbdf7771644526f4efcc8919d",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T19:32:41.125088+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Add one update command that refreshes asdg/ and client adapters in one transaction, keeps local edits whose upstream is unchanged and recovers clients stranded by upgrade then init",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "76e64c8ba4e718437bf123448eae2ed46c462beaa2c1aff2e26c527f437253e8",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/docs/synchronization.md",
+      "sha256": "132562ecaef0c018189eca556f4b479b35b37287a185dc4f0588b52f071ae618",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T19:32:41.125088+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Add one update command that refreshes asdg/ and client adapters in one transaction, keeps local edits whose upstream is unchanged and recovers clients stranded by upgrade then init",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "453d4a891404894ea05c1c9286c7047ac50a684ce31666d1212f8141427b3b13",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli.md",
+      "sha256": "fc15b8692546926aa5f31d5191a112889a1ab2ae47de60872d8ce20252013dd0",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T19:32:41.125088+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Add one update command that refreshes asdg/ and client adapters in one transaction, keeps local edits whose upstream is unchanged and recovers clients stranded by upgrade then init",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "7a98c55302ed0d75b07d3bb7c8836d1ac31841bc10e39670932768f7ac7f4a7f",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_push.md",
+      "sha256": "7536e54b54038e3d46b0c547c02273ac06c9a58814a8eedc2c728c4726a53d0e",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T19:32:41.125088+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Add one update command that refreshes asdg/ and client adapters in one transaction, keeps local edits whose upstream is unchanged and recovers clients stranded by upgrade then init",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "d876ba9fddacad8ce3b70a88cace92c51a7dc7e3c3ad6358335424ddc0a55064",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_push_integrations.md",
+      "sha256": "0bc715f6b07830b10b84dbbd1e10825bbe927c23562eb7980264e97ce962e677",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T19:32:41.125088+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Add one update command that refreshes asdg/ and client adapters in one transaction, keeps local edits whose upstream is unchanged and recovers clients stranded by upgrade then init",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "e7fc166ac8d2fd0f26cf6f110be7adb8cb3ab24491bb0988709bf4d0ba687880",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_push_inventory.md",
+      "sha256": "b225af40cb7217b7cb4f9fcd179e12b053ce2fd545324d313e9f5df7c470e686",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T19:32:41.125088+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Add one update command that refreshes asdg/ and client adapters in one transaction, keeps local edits whose upstream is unchanged and recovers clients stranded by upgrade then init",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "62bfc5bbac2aea72f095783aae0abd28cffaeec9d0ce762c5ee394b3268a43ae",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/README.md",
+      "sha256": "53eaaf023e114e341b00bb8b93e421773b95d01ccc1d81ef6d879ee3bc8a7c3e",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T19:32:41.125088+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Add one update command that refreshes asdg/ and client adapters in one transaction, keeps local edits whose upstream is unchanged and recovers clients stranded by upgrade then init",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "61805ebfac946f5b40dd9f6b52091eb04d4f3a1792c18c747ef5b13898d323b3",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-help/SKILL.md",
+      "sha256": "62a820d06e78bbe78ac38549b9498aee174a1ecbdca2c92e3a2c70f83f0a3f75",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T19:32:41.125088+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Add one update command that refreshes asdg/ and client adapters in one transaction, keeps local edits whose upstream is unchanged and recovers clients stranded by upgrade then init",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "a3ee204d7654acdfd8d0bfd31d97331409b92a015ee525e6897fea007b1777d6",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-help/command-reference.md",
+      "sha256": "f1d846f0195bb18dc9a75d99b3040e27fbaeb2e33ebce2362310c090cf85a64f",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T19:32:41.125088+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Add one update command that refreshes asdg/ and client adapters in one transaction, keeps local edits whose upstream is unchanged and recovers clients stranded by upgrade then init",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "e1b88d9a9f95f90217afd9b9f803db8ebe4685b511c4b1766d0347fc29f6bcac",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-update/SKILL.md",
+      "sha256": "ece4f9074e316a15828ac30e31877d7afcfe7ff78514f2091889febd734fa3b7",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T19:32:41.125088+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Add one update command that refreshes asdg/ and client adapters in one transaction, keeps local edits whose upstream is unchanged and recovers clients stranded by upgrade then init",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "f467a177c0122a22ce9c6b936b4848eb20e3afad79bbf590bf13fd002c1c1432",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/templates/.agents/skills/asdg-update/SKILL.md",
+      "sha256": "841a84e57375bc0a8b34960c40f6182e5a65583608705e63205438d67b9c6922",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T19:32:41.125088+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Add one update command that refreshes asdg/ and client adapters in one transaction, keeps local edits whose upstream is unchanged and recovers clients stranded by upgrade then init",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "9fc31ad5543fe814276d324d183eb4cbd2f6101d8e4ddafeaaae5e6651586cc3",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_sync.md",
+      "sha256": "fce68c060824f1eb6b97b6a3637d9dea1472b288be7c2b78370eda0c116edbb8",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T19:32:41.125088+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Add one update command that refreshes asdg/ and client adapters in one transaction, keeps local edits whose upstream is unchanged and recovers clients stranded by upgrade then init",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "40cc71fdaf29959f6095e31fdf9a47444721371c6b090c5ff0e7dc434c571be8",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/docs/push-replace.md",
+      "sha256": "43e9535173fc50ccfff116b5ffc31896aaf4cac7fe00746f009c571b0c87e3c2",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T20:20:10.480973+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Retire adapters of skills removed upstream on clients without a receipt, conflict on edited ones, and test second edits, removals and collisions for update",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "7547427fc9dd21dfc40079817a7e2fd00582528bbdf7771644526f4efcc8919d",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_push_integrations.md",
+      "sha256": "259e5021a2e0352c44cffa18dc27af055650f57c97638f99724341cc95c5fc27",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T20:20:10.480973+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Retire adapters of skills removed upstream on clients without a receipt, conflict on edited ones, and test second edits, removals and collisions for update",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "0bc715f6b07830b10b84dbbd1e10825bbe927c23562eb7980264e97ce962e677",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_sync.md",
+      "sha256": "71d57686acbcb0659e7abd0832578019868d13df2d60c99a4838f55727c96ab1",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T20:20:10.480973+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Retire adapters of skills removed upstream on clients without a receipt, conflict on edited ones, and test second edits, removals and collisions for update",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "fce68c060824f1eb6b97b6a3637d9dea1472b288be7c2b78370eda0c116edbb8",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/docs/push-replace.md",
+      "sha256": "5f412b7c70d5411369d3c407d03f309d7614c8b19cf6ccee95581d201da2298f",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T20:54:21.696476+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Name a client without a Git remote local/<project ID> so update serves it; promote and upgrade still need an origin",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "7547427fc9dd21dfc40079817a7e2fd00582528bbdf7771644526f4efcc8919d",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_push_inventory.md",
+      "sha256": "928e76fba7ad1f1b761efa24bed50304e3cc0591280d7017ee5dba82eb08c3fe",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T20:54:21.696476+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Name a client without a Git remote local/<project ID> so update serves it; promote and upgrade still need an origin",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "b225af40cb7217b7cb4f9fcd179e12b053ce2fd545324d313e9f5df7c470e686",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_sync_manifest.md",
+      "sha256": "e0ac48e983b00a8089b5a4f8d025b2b5347e172f7cbaf341649cd7e6167f6328",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T20:54:21.696476+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Name a client without a Git remote local/<project ID> so update serves it; promote and upgrade still need an origin",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "3ab7d57e563d793f6feb8fd960fc5d0a3a79c2ec7c89ffcc1eba941a3ac46904",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_sync.md",
+      "sha256": "578e2af1e4393d6fbca8391407a7d4823b6aedd7c056e6d55410f9de8ac42ec5",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T20:54:21.696476+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Name a client without a Git remote local/<project ID> so update serves it; promote and upgrade still need an origin",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "fce68c060824f1eb6b97b6a3637d9dea1472b288be7c2b78370eda0c116edbb8",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/docs/push-replace.md",
+      "sha256": "0919593f201c6915d181e11fd19ec30a4eb328d4bb2de6970cefa1014278db5c",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T21:29:47.499492+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Bind the ownership receipt to the project, not to a folder, so any clone or worktree of a client can update",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "5f412b7c70d5411369d3c407d03f309d7614c8b19cf6ccee95581d201da2298f",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_push.md",
+      "sha256": "5f81d6557d68691f6fba1b10997560ba8a8d3173b27c8d2e6bc0f7d99ffa5048",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T21:29:47.499492+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Bind the ownership receipt to the project, not to a folder, so any clone or worktree of a client can update",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "7536e54b54038e3d46b0c547c02273ac06c9a58814a8eedc2c728c4726a53d0e",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_push_inventory.md",
+      "sha256": "26869ddfe6d113ffcbe0ec7945859be45c5a5ddc5fbdc9a96c6f4f54d18056e2",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T21:29:47.499492+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Bind the ownership receipt to the project, not to a folder, so any clone or worktree of a client can update",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "928e76fba7ad1f1b761efa24bed50304e3cc0591280d7017ee5dba82eb08c3fe",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_push_inventory.md",
+      "sha256": "c0e7966fb3760c10ecb7a1012eaa322f8248dc793bcf2fc8a60618948584a4af",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T21:29:47.499492+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Bind the ownership receipt to the project, not to a folder, so any clone or worktree of a client can update",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "6e7745d3f0006861a67bb5a7b1d1b1b12b5e33d375775a6c037a42e7518e6b9c",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_sync.md",
+      "sha256": "cc55e07d348faf365a148817f2636da4d43405cb2832fb64426ccaed8a727804",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T21:29:47.499492+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Bind the ownership receipt to the project, not to a folder, so any clone or worktree of a client can update",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "578e2af1e4393d6fbca8391407a7d4823b6aedd7c056e6d55410f9de8ac42ec5",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"
