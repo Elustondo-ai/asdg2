@@ -55,6 +55,34 @@ def repository_id(remote: str) -> str:
     return host.lower() + '/' + path.lower()
 
 
+def repository_identity(root: Path) -> str:
+    """A repository's normalized origin, or, for a client never pushed anywhere, a local name.
+
+    Without an origin, an initialized client is named by its ASDG project ID under `local/`, which no
+    remote can produce. A repository without a project binding, such as the canonical source, still needs an origin.
+    """
+    try:
+        return repository_id(git(root, 'remote', 'get-url', 'origin'))
+    except Conflict:
+        if git_optional(root, 'remote', 'get-url', 'origin') is not None:
+            raise  # An origin that exists but cannot be identified is not silently replaced.
+        raw = read_bytes(safe_path(root, '.asdg/project.json'))
+        try:
+            project = json.loads(raw).get('project_id') if raw else None
+        except (ValueError, AttributeError):
+            project = None
+        if not isinstance(project, str) or not project.strip():
+            raise Conflict('Repository needs an origin, or an ASDG project binding: ' + str(root)) from None
+        return 'local/' + (re.sub(r'[^a-z0-9.-]+', '-', project.strip().lower()).strip('-') or 'project')
+
+
+def git_optional(root: Path, *args: str) -> str | None:
+    try:
+        return git(root, *args)
+    except Conflict:
+        return None
+
+
 def methodology_path(name: str) -> str:
     """Allow distribution areas only, never installed project/state locations."""
     p = PurePosixPath(name)
@@ -109,14 +137,15 @@ def read_state(core: Path) -> dict:
     return state
 
 
-def snapshot(location: str | Path) -> dict:
+def snapshot(location: str | Path, *, local_client: bool = False) -> dict:
+    """promote and upgrade need an origin on both sides; update passes local_client for a client never pushed."""
     requested = Path(location).expanduser()
     if requested.is_symlink() or not requested.is_dir():
         raise Conflict('Expected an existing, nonsymlink Git repository root: ' + str(requested))
     root = requested.resolve()
     if Path(git(root, 'rev-parse', '--show-toplevel')).resolve() != root:
         raise Conflict('Supply the Git repository root, not a subdirectory.')
-    identity = repository_id(git(root, 'remote', 'get-url', 'origin'))
+    identity = repository_identity(root) if local_client else repository_id(git(root, 'remote', 'get-url', 'origin'))
     head = git(root, 'rev-parse', 'HEAD')
     core = distribution_core(root)
     descriptor = read_json(safe_path(core, DESCRIPTOR))
@@ -259,7 +288,7 @@ def adopted_binding(root: Path, raw: bytes, version: str, catalog_hash: str) -> 
     entries = read_state(safe_path(root, 'asdg'))['upstreams']
     if not entries:
         return False
-    identity = repository_id(git(root, 'remote', 'get-url', 'origin'))
+    identity = repository_identity(root)
     for entry in entries.values():
         if (entry.get('operation') == 'upgrade' and entry.get('target_repository') == identity
                 and entry.get('target_binding_sha256') == digest(raw) and entry.get('version') == version

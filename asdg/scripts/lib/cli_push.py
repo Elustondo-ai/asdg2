@@ -90,7 +90,7 @@ def _merge_distribution(root, source, desired, entries, conflicts, kept):
     """
     from cli_sync import classify
     from cli_sync_manifest import baseline, snapshot
-    incoming, current = snapshot(source['root']), snapshot(root)
+    incoming, current = snapshot(source['root']), snapshot(root, local_client=True)
     old, basis = baseline(incoming, current)
     for name in sorted(set(old) | set(source['files']) | set(current['hashes'])):
         path = 'asdg/' + name

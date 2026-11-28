@@ -585,7 +585,7 @@ class SyncTests(unittest.TestCase):
         self.cli(self.canonical, 'update', *endpoints, '--apply', '--plan', preview['plan_id'])
         return preview
 
-    def assert_current(self, endpoints):
+    def assert_current(self, endpoints, upgrade=True):
         """Both adapters of the changed skill hold B's rendering, verify passes and nothing is left to write."""
         from cli_clients import claude_adapter
         self.assertEqual((self.pilot / '.agents/skills/asdg-help/SKILL.md').read_bytes(),
@@ -595,9 +595,10 @@ class SyncTests(unittest.TestCase):
         self.assertTrue(self.cli(self.pilot, 'verify')['structure_ok'])
         again = self.cli(self.canonical, 'update', *endpoints, '--dry-run')
         self.assertEqual((again['changes'], again['conflicts'], again['unchanged']), ([], [], True))
-        upgrade = self.cli(self.canonical, 'upgrade', *endpoints, '--dry-run')
-        self.assertEqual({key: upgrade['counts'][key] for key in ('added', 'modified', 'deleted', 'conflicting')},
-                         {'added': 0, 'modified': 0, 'deleted': 0, 'conflicting': 0})
+        if upgrade:
+            upgrade = self.cli(self.canonical, 'upgrade', *endpoints, '--dry-run')
+            self.assertEqual({key: upgrade['counts'][key] for key in ('added', 'modified', 'deleted', 'conflicting')},
+                             {'added': 0, 'modified': 0, 'deleted': 0, 'conflicting': 0})
 
     def test_one_template_change_upgrades_without_conflict(self):
         """Guards the fixture: B differs from A by one template, and upgrade applies only that."""
@@ -705,6 +706,14 @@ class SyncTests(unittest.TestCase):
         self.commit_b(add)
         self.assert_update_refused(endpoints, [('.claude/skills/asdg-new-skill/SKILL.md', 'not known to be ASDG'),
                                                ('asdg/docs/project-notes.md', 'no common baseline')])
+
+    def test_update_serves_a_client_without_a_git_remote(self):
+        endpoints = self.install_a_then_commit_b()
+        git(self.pilot, 'remote', 'remove', 'origin')  # A project that was never pushed anywhere.
+        preview = self.update(endpoints)
+        self.assertEqual(preview['target']['repository'], 'local/pilot-s-project')  # From its project ID, "pilot's project".
+        self.assert_current(endpoints, upgrade=False)
+        self.cli(self.canonical, 'upgrade', *endpoints, '--dry-run', code=1)  # promote and upgrade still need an origin.
 
 if __name__ == '__main__':
     unittest.main()

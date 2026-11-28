@@ -38993,6 +38993,78 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/docs/push-replace.md",
+      "sha256": "5f412b7c70d5411369d3c407d03f309d7614c8b19cf6ccee95581d201da2298f",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T20:54:21.696476+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Name a client without a Git remote local/<project ID> so update serves it; promote and upgrade still need an origin",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "7547427fc9dd21dfc40079817a7e2fd00582528bbdf7771644526f4efcc8919d",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_push_inventory.md",
+      "sha256": "928e76fba7ad1f1b761efa24bed50304e3cc0591280d7017ee5dba82eb08c3fe",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T20:54:21.696476+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Name a client without a Git remote local/<project ID> so update serves it; promote and upgrade still need an origin",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "b225af40cb7217b7cb4f9fcd179e12b053ce2fd545324d313e9f5df7c470e686",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_sync_manifest.md",
+      "sha256": "e0ac48e983b00a8089b5a4f8d025b2b5347e172f7cbaf341649cd7e6167f6328",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T20:54:21.696476+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Name a client without a Git remote local/<project ID> so update serves it; promote and upgrade still need an origin",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "3ab7d57e563d793f6feb8fd960fc5d0a3a79c2ec7c89ffcc1eba941a3ac46904",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_sync.md",
+      "sha256": "578e2af1e4393d6fbca8391407a7d4823b6aedd7c056e6d55410f9de8ac42ec5",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T20:54:21.696476+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Name a client without a Git remote local/<project ID> so update serves it; promote and upgrade still need an origin",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "fce68c060824f1eb6b97b6a3637d9dea1472b288be7c2b78370eda0c116edbb8",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"

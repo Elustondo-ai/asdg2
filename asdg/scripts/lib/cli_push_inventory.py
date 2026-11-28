@@ -10,7 +10,7 @@ from pathlib import Path, PurePosixPath
 
 from cli_files import Conflict
 from cli_model import CORE, PROVIDER, git_value
-from cli_sync_manifest import methodology_path, repository_id
+from cli_sync_manifest import methodology_path, repository_id, repository_identity
 
 INDEX = 'metadata/package-files.json'
 MANIFEST = 'metadata/MANIFEST.json'
@@ -237,10 +237,7 @@ def target_identity(root: Path) -> dict:
     detected = git_value(root, 'rev-parse', '--show-toplevel')
     if not detected or Path(detected).resolve() != root:
         raise Conflict('Target must be the root of an existing Git worktree.')
-    remote = git_value(root, 'remote', 'get-url', 'origin')
-    if not remote:
-        raise Conflict('Target needs an identifiable origin repository.')
-    repository = repository_id(remote)
+    repository = repository_identity(root)  # Its origin, or local/<project ID> for a client never pushed.
     if repository in CANONICAL_SOURCES:
         raise Conflict('The canonical source cannot be initialized/replaced as a client.')
     raw = read_safe(root, '.asdg/project.json')
