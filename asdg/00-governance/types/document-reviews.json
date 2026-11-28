@@ -38687,6 +38687,24 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/tests/test_sync.md",
+      "sha256": "40cc71fdaf29959f6095e31fdf9a47444721371c6b090c5ff0e7dc434c571be8",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T18:45:13.624204+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Add a regression test for the documented update path after one skill template change; the defect it exposes is marked as an expected failure",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "91e9040e6ab2e607d2d4f5449fd95757bb8510b5bde784bad18d105baf85f6ed",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"

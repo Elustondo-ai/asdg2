@@ -10,6 +10,7 @@ The suite uses actual filesystem changes and CLI subprocesses; no real repositor
 | `SyncTests.setUp`, `commit`, `refresh`, `edit` | Create temporary repositories, controlled baselines, versioned files and source/local variations. |
 | `git`, `tree` | Inspect local Git and exact non-Git bytes for preservation checks. |
 | `preview`, `apply`, `row` | Call the shared synchronizer, pass the reviewed digest and locate a reported path. |
+| `cli`, `install_a_then_commit_b` | Run a repository's own CLI as the documented update does; install the real package A with both clients, then commit B, which changes one skill template. |
 | Portable CLI and selected package | Test parser modes and a real initialized Codex/Claude client's version upgrade and structural verification. |
 | Existing file transaction | Inject failed creation/stream setup, an interrupted partial write and a replacement failure after deletion; verify cleanup, descriptor closure, prior-write rollback and preservation of unrelated replacement inodes. |
 
@@ -27,3 +28,11 @@ Temporary fixtures clean up themselves. These checks do not prove native agent i
 Run `python3 -B -m unittest discover -s asdg/tests -p test_sync.py -v` from the repository root.
 
 The standalone regression exercises upgrade from a root canonical source and promotion back into it, preserving consumer application bytes and preventing a nested canonical `asdg/` directory.
+
+## Update path after a template change: a known defect
+
+`test_one_template_change_upgrades_without_conflict` checks the fixture: `upgrade` from A to B changes only that template and the manifest, without conflict.
+`test_documented_update_refreshes_adapters_after_one_template_change` follows the [Update skill](../skills/asdg-update/SKILL.md): `upgrade`, then the client's own `init` to refresh its adapters.
+It requires both `asdg-help` adapters to hold B's rendering, `verify` to pass and a second preview of each step to plan no writes.
+Today it fails at the first refresh step, `init --dry-run`, with `Refusing to overwrite existing file: .claude/skills/asdg-help/SKILL.md`, so it is marked as an expected failure.
+When the update path is fixed, the test reports an unexpected success: remove the marker, and keep every assertion if a new command replaces the two steps.

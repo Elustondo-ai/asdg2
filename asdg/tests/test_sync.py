@@ -19,6 +19,7 @@ from cli_sync_manifest import DESCRIPTOR, INDEX, MANIFEST, STATE, digest, encode
 
 CANONICAL = 'https://example.test/team/asdg.git'
 PILOT = 'git@example.test:team/pilot.git'
+TEMPLATE = 'templates/.agents/skills/asdg-help/SKILL.md'  # The one template package B changes.
 os.environ.setdefault('ASDG_OPENSPEC', '0')  # Hermetic: setup's OpenSpec step would run a separately installed command.
 
 
@@ -510,6 +511,70 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(verification['distribution_version'], '1.1.0-test')
         self.assertEqual(before, {p: b for p, b in tree(self.pilot).items() if not p.startswith('asdg/')})
         self.assertEqual(self.apply('upgrade')['written_files'], [])
+
+    def cli(self, root, *args):
+        """Run that repository's own CLI, as the documented update does; return its JSON report."""
+        result = subprocess.run([sys.executable, '-B', str(root / 'asdg/scripts/cli.py'), *args, '--json'],
+                                cwd=root, capture_output=True, text=True, timeout=120)
+        self.assertEqual(result.returncode, 0, ' '.join(args) + '\n' + result.stdout + result.stderr)
+        return json.loads(result.stdout)
+
+    def install_a_then_commit_b(self):
+        """Package A, installed with both clients and verified; package B changes exactly one template."""
+        from distribution_files import package_files
+        for root in (self.canonical, self.pilot):
+            shutil.rmtree(root / 'asdg')
+            shutil.rmtree(root / '.asdg')
+            for source in package_files(CORE):
+                target = root / 'asdg' / source.relative_to(CORE)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(source.read_bytes())
+            descriptor = root / 'asdg' / DESCRIPTOR
+            value = json.loads(descriptor.read_text())
+            value['canonical_repository'] = CANONICAL
+            descriptor.write_bytes(encoded(value))
+            self.refresh(root)
+        preview = self.cli(self.pilot, 'init', '--client', 'both', '--dry-run')
+        self.cli(self.pilot, 'init', '--client', 'both', '--apply', '--plan', preview['plan'])
+        self.assertTrue(self.cli(self.pilot, 'verify')['structure_ok'])
+        for root in (self.canonical, self.pilot):
+            self.commit(root)
+        template = self.canonical / 'asdg' / TEMPLATE
+        template.write_text(template.read_text() + '\nUpstream change in package B.\n')
+        self.refresh(self.canonical)  # Only the manifest follows; edit() would also reformat the file list.
+        self.commit(self.canonical)
+        return ('--source', str(self.canonical), '--target', str(self.pilot))
+
+    def test_one_template_change_upgrades_without_conflict(self):
+        """Guards the next test's fixture: B differs from A by one template, and upgrade applies only that."""
+        endpoints = self.install_a_then_commit_b()
+        preview = self.cli(self.canonical, 'upgrade', *endpoints, '--dry-run')
+        changed = sorted(row['path'] for row in preview['files'] if row['status'] != 'unchanged')
+        self.assertEqual(changed, ['asdg/' + MANIFEST, 'asdg/' + TEMPLATE])
+        self.assertEqual(preview['counts']['conflicting'], 0)
+        self.cli(self.canonical, 'upgrade', *endpoints, '--apply', '--plan', preview['plan_id'])
+        self.assertEqual((self.pilot / 'asdg' / TEMPLATE).read_bytes(), (self.canonical / 'asdg' / TEMPLATE).read_bytes())
+
+    # Known defect: after this upgrade the client's init refuses to refresh the changed adapters, verify
+    # fails and push-replace reports unknown collisions. Remove the marker when the update path is fixed;
+    # if a new update command replaces the two steps below, switch the invocation and keep every assertion.
+    @unittest.expectedFailure
+    def test_documented_update_refreshes_adapters_after_one_template_change(self):
+        endpoints = self.install_a_then_commit_b()
+        preview = self.cli(self.canonical, 'upgrade', *endpoints, '--dry-run')
+        self.cli(self.canonical, 'upgrade', *endpoints, '--apply', '--plan', preview['plan_id'])
+        refresh = self.cli(self.pilot, 'init', '--dry-run')  # Update skill step two: recorded clients kept.
+        self.cli(self.pilot, 'init', '--apply', '--plan', refresh['plan'])
+        from cli_clients import claude_adapter
+        self.assertEqual((self.pilot / '.agents/skills/asdg-help/SKILL.md').read_bytes(),
+                         (self.canonical / 'asdg' / TEMPLATE).read_bytes())
+        self.assertEqual((self.pilot / '.claude/skills/asdg-help/SKILL.md').read_bytes(),
+                         claude_adapter(self.canonical, 'asdg-help'))
+        self.assertTrue(self.cli(self.pilot, 'verify')['structure_ok'])
+        again = self.cli(self.canonical, 'upgrade', *endpoints, '--dry-run')
+        self.assertEqual({key: again['counts'][key] for key in ('added', 'modified', 'deleted', 'conflicting')},
+                         {'added': 0, 'modified': 0, 'deleted': 0, 'conflicting': 0})
+        self.assertTrue(self.cli(self.pilot, 'init', '--dry-run')['unchanged'])
 
 
 if __name__ == '__main__':
