@@ -22,4 +22,4 @@ Until now [`asdg2-update-client`](../../asdg2/skills/asdg2-update-client/SKILL.m
 ## Not done
 
 - No real client was updated with the switched skill.
-- Not committed.
+- Committed as `a7c14ea` on the review branch `claude/bold-planck-tz14vw` only; it is not merged.
