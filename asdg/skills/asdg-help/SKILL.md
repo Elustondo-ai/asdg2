@@ -24,7 +24,7 @@ For “all commands,” include the terminal commands in [the reference](command
 | Command (Claude spelling) | Purpose and effects |
 | --- | --- |
 | [/asdg-help](SKILL.md) | Explain commands and examples; changes nothing. |
-| [/asdg-update](../asdg-update/SKILL.md) | As selected Admin, preview a distribution update and separate adapter refresh; approve each plan before apply. |
+| [/asdg-update](../asdg-update/SKILL.md) | As selected Admin, preview one update of methodology files and adapters; approve that exact plan before apply. |
 | [/asdg-init](../asdg-init/SKILL.md) | Preview installation; apply only after explicit approval of the exact preview. |
 | [/asdg-create-team](../asdg-create-team/SKILL.md) | Reuse/create the thirteen role chats, or the next numbered team in its own worktree and branch; shared sorting changes need approval. |
 | [/asdg-team-create2](../asdg-team-create2/SKILL.md) | Copilot session tools: human or agent creates an independent top-level team with twelve specialists from any caller; no worktree or project work. |

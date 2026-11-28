@@ -21,7 +21,7 @@ python3 asdg/scripts/cli.py init --dry-run --json
 - **`test_one_template_change_upgrades_without_conflict`** guards that fixture: `upgrade` changes exactly the template and the manifest, without conflict. It passes.
 - **`test_documented_update_refreshes_adapters_after_one_template_change`** runs the two documented steps and requires both `asdg-help` adapters to hold B's rendering, `verify` to pass and a second preview of each step to plan no writes. It fails at the first refresh step and is marked as an expected failure, so the suite stays usable and the fix will show up as an unexpected success.
 - **`asdg/tests/test_sync.md`**, the companion page, describes both tests and the defect.
-- No engine code changed. Commits: none yet.
+- No engine code changed. Committed as `7d10031`; the fix is recorded in [one update path](2026-11-28-single-update-path.md).
 
 ## What was checked
 

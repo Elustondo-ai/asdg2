@@ -239,6 +239,9 @@
         "installed_sha256": {
           "$ref": "#/$defs/sha256"
         },
+        "accepted_local_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
         "generator": {
           "$ref": "#/$defs/generator"
         },

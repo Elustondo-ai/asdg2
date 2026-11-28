@@ -355,6 +355,8 @@ def _entry_scope(entry):
     client, kind = ENTRY_KINDS[entity]
     if (entry['client'], entry['ownership_kind']) != (client, kind):
         raise Conflict('Ownership category/client mismatch: ' + name)
+    if 'accepted_local_sha256' in entry and (kind != 'whole_file' or entry['accepted_local_sha256'] == entry['installed_sha256']):
+        raise Conflict('Only a differing whole file can record a kept local edit: ' + name)
     if entity == 'distribution':
         if not name.startswith('asdg/'):
             raise Conflict('Distribution entry is outside asdg/: ' + name)

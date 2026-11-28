@@ -50,17 +50,19 @@ def main(argv: list[str] | None = None) -> int:
     plan_sync.add_argument('--bootstrap-ref', help='seed an absent cache from this local Git ref without switching branches')
     plan_sync.add_argument('--acknowledge-uncertain', action='store_true', help='human acknowledgement of unresolved remote outcome when abandoning; never inferred')
     plan_sync.add_argument('--json', action='store_true')
-    push = sub.add_parser('push-replace', help='Replace proven ASDG-owned files with a pinned canonical package')
-    push.add_argument('--source', help='explicit local canonical Git root; required for preview/apply')
-    push.add_argument('--target', required=True, help='initialized client Git root')
-    mode = push.add_mutually_exclusive_group(required=True)
-    mode.add_argument('--dry-run', action='store_true')
-    mode.add_argument('--apply', action='store_true')
-    mode.add_argument('--verify', action='store_true')
-    mode.add_argument('--recover', metavar='TRANSACTION_ID')
-    push.add_argument('--recovery', choices=('resume', 'rollback'), default='rollback')
-    push.add_argument('--plan', help='exact digest returned by the reviewed preview')
-    push.add_argument('--json', action='store_true')
+    for name, summary in (('update', 'Update asdg/ and client adapters in one transaction, keeping local edits whose upstream is unchanged'),
+                          ('push-replace', 'Replace proven ASDG-owned files with a pinned canonical package')):
+        push = sub.add_parser(name, help=summary)
+        push.add_argument('--source', help='explicit local canonical Git root; required for preview/apply')
+        push.add_argument('--target', required=True, help='initialized client Git root')
+        mode = push.add_mutually_exclusive_group(required=True)
+        mode.add_argument('--dry-run', action='store_true')
+        mode.add_argument('--apply', action='store_true')
+        mode.add_argument('--verify', action='store_true')
+        mode.add_argument('--recover', metavar='TRANSACTION_ID')
+        push.add_argument('--recovery', choices=('resume', 'rollback'), default='rollback')
+        push.add_argument('--plan', help='exact digest returned by the reviewed preview')
+        push.add_argument('--json', action='store_true')
     for name in ('promote', 'upgrade'):
         sync = sub.add_parser(name, help='Preview or explicitly apply local methodology synchronization')
         sync.add_argument('--source', required=True, help='source Git repository root')
@@ -132,7 +134,7 @@ def main(argv: list[str] | None = None) -> int:
                                  acknowledge_uncertain=args.acknowledge_uncertain)
             print(json.dumps(result, indent=2) if args.json else render(result))
             return 1 if result.get('conflicts') else 0
-        if args.operation == 'push-replace':
+        if args.operation in ('push-replace', 'update'):
             from cli_push import replace, recover, render, serializable, verify_installed
             if args.recover:
                 result = recover(args.target, args.recover, args.recovery)
@@ -140,8 +142,9 @@ def main(argv: list[str] | None = None) -> int:
                 result = verify_installed(args.target)
             else:
                 if not args.source:
-                    raise Conflict('--source is required for replacement preview/apply.')
-                result = replace(args.source, args.target, apply=args.apply, expected_plan=args.plan)
+                    raise Conflict(f'--source is required for {args.operation} preview/apply.')
+                result = replace(args.source, args.target, apply=args.apply, expected_plan=args.plan,
+                                 strategy='update' if args.operation == 'update' else 'replace')
             print(json.dumps(serializable(result), indent=2) if args.json else render(result))
             return 1 if result.get('conflicts') or result.get('verified') is False else 0
         if args.operation == 'check-write':

@@ -14,7 +14,7 @@ Examples use Claude's `/`; substitute `$` in Codex. Read the linked skill for it
 | `/asdg-attitude <color>` | Select White (facts), Red (intuition), Green (ideas), Yellow (benefits), Black (risks) or Blue (process). |
 | `/asdg-attitude Green for this answer only` | Use an explicitly bounded attitude, then restore its prior value. |
 | `/asdg-attitude NoAttitude` / `status` | Clear the attitude or report it without changing it. |
-| `/asdg-update` | Prepare an update from a selected local canonical source; methodology and adapter application need separate exact-plan approval. |
+| `/asdg-update` | Prepare an update from a selected local canonical source; methodology files and adapters change together after one exact-plan approval. |
 | `/asdg-admin clear` | Leave Admin and load Governance. |
 | `/asdg-status facts-only` | Request project/session facts without advice. |
 | `/asdg-report-project-status` | Three slides from the active specialist. Codex Governance can collect twelve sections with verified named delegation. The Markdown presentation is primary. PowerPoint export requires a reviewed provider renderer. |

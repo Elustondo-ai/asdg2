@@ -56,12 +56,33 @@ def _read(root, relative, observations):
     return raw
 
 
-def _entry(entity, client, path, kind, raw, selector=None, original=None):
+def _entry(entity, client, path, kind, raw, selector=None, original=None, accepted=None):
     value = {'entity_id': entity, 'client': client, 'path': str(path), 'ownership_kind': kind,
              'installed_sha256': digest(raw), 'generator': dict(GENERATOR)}
     if selector is not None:
         value.update(selector=selector, original=original or {'present': False})
+    if accepted is not None:  # The project's own bytes, kept by an approved update; ASDG's rendering stays the baseline.
+        value['accepted_local_sha256'] = digest(accepted)
     return value
+
+
+def _keep_local(path, old, data, owned, legacy, baseline):
+    """Update rule for an adapter that differs from the new rendering.
+
+    Refresh it when ASDG generated it (any known earlier rendering); keep it when it was edited and
+    its upstream rendering has not changed since that baseline; otherwise stop before any write.
+    """
+    generated = {owned[0]['installed_sha256']} if owned else set()
+    generated |= {digest(render[path][0]) for render in (baseline, legacy) if path in render}
+    if digest(old) in generated:
+        return False
+    base = (owned[0]['installed_sha256'] if owned else digest(baseline[path][0]) if path in baseline
+            else digest(legacy[path][0]) if path in legacy else None)
+    if base is None:
+        raise Conflict('Cannot tell whether ASDG generated this adapter or it was edited; reconcile it first: ' + path)
+    if base != digest(data):
+        raise Conflict('Edited locally and changed upstream; choose one version before updating: ' + path)
+    return True
 
 
 def _prior(entries, path, entity=None):
@@ -79,26 +100,34 @@ def _original(prior, present, value, raw=None):
 
 def _render(core, clients):
     """Render selected source members directly; never import a target's Python."""
-    selected = {p.relative_to(core).as_posix(): p for p in package_files(core)}
+    return render_files({p.relative_to(core).as_posix(): p.read_bytes() for p in package_files(core)}, clients)
+
+
+def render_files(selected, clients):
+    """Render client integration files from package members given as {package path: bytes}.
+
+    The same renderer serves a package on disk and one read from a canonical commit, so update can
+    rebuild exactly what an earlier package generated.
+    """
     result = {}
-    for name, path in selected.items():
+    for name, data in selected.items():
         if name.startswith('templates/.agents/skills/') and 'codex' in clients:
-            result[name[len('templates/'):]] = (path.read_bytes(), 'codex-skills', 'codex')
+            result[name[len('templates/'):]] = (data, 'codex-skills', 'codex')
         elif name.startswith('templates/.codex/agents/') and 'codex' in clients:
-            result[name[len('templates/'):]] = (path.read_bytes(), 'codex-roles', 'codex')
+            result[name[len('templates/'):]] = (data, 'codex-roles', 'codex')
     if 'claude' in clients:
         names = sorted(Path(name).parent.name for name in selected
                        if name.startswith('templates/.agents/skills/') and name.endswith('/SKILL.md'))
         for name in names:
             prefix = 'templates/.agents/skills/' + name + '/'
-            text = selected[prefix + 'SKILL.md'].read_bytes().decode('utf-8')
+            text = selected[prefix + 'SKILL.md'].decode('utf-8')
             match = re.match(r'---\n(.*?)\n---\n', text, re.DOTALL)
             fields = dict(line.split(': ', 1) for line in match.group(1).splitlines() if ': ' in line) if match else {}
             if not match or set(fields) != {'name', 'description'} or fields['name'] != name:
                 raise Conflict('Invalid source skill adapter: ' + name)
             head = f"---\nname: {name}\ndescription: {fields['description']}\n"
             policy = selected.get(prefix + 'agents/openai.yaml')
-            if policy and re.search(rb'^\s+allow_implicit_invocation:\s*false\s*$', policy.read_bytes(), re.MULTILINE):
+            if policy and re.search(rb'^\s+allow_implicit_invocation:\s*false\s*$', policy, re.MULTILINE):
                 head += 'disable-model-invocation: true\n'
             result['.claude/skills/' + name + '/SKILL.md'] = (
                 (head + '---\n' + text[match.end():]).encode(), 'claude-skills', 'claude')
@@ -108,10 +137,9 @@ def _render(core, clients):
             if name in names:
                 raise Conflict('Source skill and mod share a name: ' + name)
             for suffix in MOD_FILES:
-                member = selected.get('mods/' + name + '/' + suffix)
-                if member is None:
+                data = selected.get('mods/' + name + '/' + suffix)
+                if data is None:
                     raise Conflict('Missing source mod runtime member: ' + name + '/' + suffix)
-                data = member.read_bytes()
                 if suffix == '.claude-plugin/plugin.json' and _json(data).get('name') != name:
                     raise Conflict('Source mod manifest name differs: ' + name)
                 result['.claude/skills/' + name + '/' + suffix] = (data, 'claude-mods', 'claude')
@@ -290,17 +318,25 @@ def _hooks(raw, expected, prior):
     return raw if result == current else (json.dumps(result, indent=2, ensure_ascii=False) + '\n').encode(), entries
 
 
-def integration_plan(root: Path, source: Path, clients: list[str], prior_entries: list[dict]) -> dict:
-    """Pure plan. Caller validates bound ownership, source identity and explicit apply permission."""
+def integration_plan(root: Path, source: Path, clients: list[str], prior_entries: list[dict], *,
+                     merge: bool = False, keep_accepted: bool = False, baseline: dict | None = None) -> dict:
+    """Pure plan. Caller validates bound ownership, source identity and explicit apply permission.
+
+    Replacement (the default) overwrites proven ASDG files. `merge` is update's rule: refresh files
+    ASDG generated, keep edits whose upstream rendering is unchanged, and report the rest as conflicts.
+    `keep_accepted` honours edits an earlier update kept, for verification. `baseline` holds the
+    rendering of the package that generated the installed adapters, when that is not the installed one.
+    """
     root, source = Path(root).resolve(), Path(source).resolve()
-    desired, observations, entries, conflicts = {}, {}, [], []
+    desired, observations, entries, conflicts, kept = {}, {}, [], [], []
+    baseline = baseline or {}
     if not clients or set(clients) - {'codex', 'claude'} or len(clients) != len(set(clients)):
-        return {'desired': {}, 'entries': [], 'observations': {}, 'conflicts': ['Invalid selected clients.']}
+        return {'desired': {}, 'entries': [], 'observations': {}, 'conflicts': ['Invalid selected clients.'], 'kept': []}
     try:
         rendered = _render(source, clients)
         legacy = _old_render(root, clients)
     except (OSError, ValueError, UnicodeError) as exc:
-        return {'desired': {}, 'entries': [], 'observations': {}, 'conflicts': [str(exc)]}
+        return {'desired': {}, 'entries': [], 'observations': {}, 'conflicts': [str(exc)], 'kept': []}
     def attempt(call):
         try:
             call()
@@ -310,10 +346,19 @@ def integration_plan(root: Path, source: Path, clients: list[str], prior_entries
         def whole(path=path, data=data, entity=entity, client=client):
             old = _read(root, path, observations)
             owned = _prior(prior_entries, path, entity)
-            if old not in (None, data) and not owned and (path not in legacy or old != legacy[path][0]):
-                raise Conflict('Unknown integration collision; explicit adoption required: ' + path)
-            desired[path] = data
-            entries.append(_entry(entity, client, path, 'whole_file', data))
+            keep = False
+            if old not in (None, data):
+                accepted = owned[0].get('accepted_local_sha256') if owned else None
+                if (merge or keep_accepted) and accepted == digest(old) and owned[0]['installed_sha256'] == digest(data):
+                    keep = True
+                elif merge:
+                    keep = _keep_local(path, old, data, owned, legacy, baseline)
+                elif not owned and (path not in legacy or old != legacy[path][0]):
+                    raise Conflict('Unknown integration collision; explicit adoption required: ' + path)
+            desired[path] = old if keep else data
+            entries.append(_entry(entity, client, path, 'whole_file', data, accepted=old if keep else None))
+            if keep:
+                kept.append(path)
         attempt(whole)
     for old in prior_entries:
         path = old.get('path', '')
@@ -325,7 +370,9 @@ def integration_plan(root: Path, source: Path, clients: list[str], prior_entries
                        else path.startswith('.claude/skills/asdg-'))
             if not allowed or old.get('ownership_kind') != 'whole_file':
                 raise Conflict('Out-of-scope prior integration ownership: ' + path)
-            _read(root, path, observations)
+            current = _read(root, path, observations)
+            if merge and current is not None and digest(current) != old['installed_sha256']:
+                raise Conflict('Removed upstream but edited locally; keep or delete it explicitly first: ' + path)
             desired[path] = None
         attempt(retire)
     for entity, path, block, begin, end, first in (
@@ -374,12 +421,13 @@ def integration_plan(root: Path, source: Path, clients: list[str], prior_entries
                                   {'start': BRIDGE_BEGIN, 'end': BRIDGE_END}, original))
         attempt(bridge)
     entries.sort(key=lambda e: (e['path'], canonical(e.get('selector')).decode()))
-    return {'desired': desired, 'entries': entries, 'observations': observations, 'conflicts': conflicts}
+    return {'desired': desired, 'entries': entries, 'observations': observations, 'conflicts': conflicts,
+            'kept': sorted(kept)}
 
 
 def integration_problems(root: Path, source: Path, clients: list[str], entries=None) -> list[str]:
     """Verify owned semantics, preserving unrelated settings; never certify native execution."""
-    result = integration_plan(root, source, clients, entries or [])
+    result = integration_plan(root, source, clients, entries or [], keep_accepted=True)
     problems = list(result['conflicts'])
     for path, wanted in result['desired'].items():
         try:

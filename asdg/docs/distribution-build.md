@@ -50,7 +50,7 @@ Source repository commits and the candidate version live in `metadata/distributi
 
 This candidate supports fresh embedded installations, repeat setup and [reviewed local promote/upgrade](synchronization.md).
 Existing linked providers still require explicit migration. Version upgrades use an adoption record; init does not silently change versions.
-Synchronization preserves `.asdg/`, client documents, installed adapters and hooks; changed templates need separately reviewed integration work.
+`upgrade` preserves `.asdg/`, client documents, installed adapters and hooks; [`update`](push-replace.md#update-the-same-transaction-keeping-local-edits) also refreshes the adapters of changed templates in the same plan.
 Contributors invoke `python3 asdg/scripts/cli.py` from the workshop root; consumers invoke their installed `python3 asdg/scripts/cli.py`. Source maintenance uses the checks above, not client initialization.
 Historical installer, namespace migration and baseline code are retained for separate reconciliation; they are not a second active source or installer.
 The preserved presentation/component tools are outside this core package and its acceptance claim.

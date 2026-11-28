@@ -5,7 +5,7 @@ Both commands use the same conservative file comparison; neither decides that on
 
 ![Pilot and canonical snapshots are compared with an adopted baseline; review precedes explicit application and a local adoption record.](images/synchronization.svg)
 
-The conversational [Update skill](../skills/asdg-update/SKILL.md) guides approved upgrades and a separate integration preview for new command adapters; it preserves the engine prerequisites below.
+To update a client, the conversational [Update skill](../skills/asdg-update/SKILL.md) runs [`update`](push-replace.md#update-the-same-transaction-keeping-local-edits): this comparison for `asdg/` and the client's adapters in one transaction. `upgrade` alone leaves adapters as they were.
 
 For an intentional reset of proven ASDG-owned package and integration files, use [push replacement](push-replace.md). Its exact-plan transaction, backup and recovery contract is separate from the conservative promote/upgrade commands described here.
 
@@ -45,7 +45,7 @@ Console/JSON identify WORKING_TREE_SNAPSHOT versus MANIFEST_MATCHED_DISTRIBUTION
 A manifest or adoption receipt proves content identity, not human approval, validation quality, a release or permission to change governance.
 An explicit reviewed apply adopts only those bytes. No command stages, commits, pushes, merges, tags, publishes or contacts GitHub.
 Version upgrades are recognized through the adoption record without rewriting `.asdg/`; incompatible lifecycle state or client adapters can still fail `verify`.
-Run `python3 -B asdg/scripts/cli.py verify` in the pilot afterward. Changed adapter templates require separate reviewed integration work.
+Run `python3 -B asdg/scripts/cli.py verify` in the pilot afterward. When adapter templates changed, use `update` instead, which refreshes them in the same plan.
 Claude and Codex use the same Python files; this command does not establish native discovery, invocation or hook trust.
 Writes use the existing rollback mechanism for ordinary failures; concurrent writers and power-loss recovery are outside its transaction guarantee.
 

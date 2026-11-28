@@ -18,7 +18,7 @@ The replacement planner needs exact package membership and a verified client bin
 
 `legacy_distribution_inventory(root, source=None)` requires a matching installed index/manifest shape and a manifest-bound index hash. When a source is supplied, descriptor and catalogue hashes must match current canonical bytes or a historical delivery. Its candidate list is local unauthenticated evidence, reviewed by the exact apply plan; it cannot authenticate historical ownership.
 
-`validate_ownership(value, target=None, clients=None)` enforces the packaged closed JSON schema plus exact category destinations, selectors, original-value hashes and overlap rules. Optional target and client arguments require exact binding. `load_ownership` reads the client record or returns `None` when absent. Receipt validity never establishes human approval.
+`validate_ownership(value, target=None, clients=None)` enforces the packaged closed JSON schema plus exact category destinations, selectors, original-value hashes and overlap rules. An `accepted_local_sha256` is allowed only on a whole file and must differ from its installed hash. Optional target and client arguments require exact binding. `load_ownership` reads the client record or returns `None` when absent. Receipt validity never establishes human approval.
 
 `read_safe`, `safe_relative`, `strict_json`, `canonical` and `digest` supply shared read-only primitives. Paths must be normalized and exact; symlinks, multiple hard links, nested repositories, malformed JSON and duplicate keys raise `cli_files.Conflict`. Shared JSON/TOML values hash canonical JSON; marked blocks hash UTF-8 text.
 
