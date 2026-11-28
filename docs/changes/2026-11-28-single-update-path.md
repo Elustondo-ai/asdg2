@@ -37,4 +37,4 @@ With the marker removed, the regression test failed where it was recorded to: `i
 - **`init` does not know about kept edits.** After an update that kept an adapter edit, an `init` refresh refuses rather than overwriting; it is not needed after an update.
 - **Untested edge cases:** an edited adapter removed upstream, and a new managed path colliding with an existing project file. Both are now tested, with a fix for clients without a receipt; see [the edge cases](2026-11-28-update-edge-cases.md).
 - **Clients without an `owner/repo` origin and a committed HEAD** still cannot be updated.
-- This checkpoint is committed on the review branch `claude/bold-planck-tz14vw` only; it is not merged.
+- Committed as `3e04755` on the review branch `claude/bold-planck-tz14vw` only; it is not merged.

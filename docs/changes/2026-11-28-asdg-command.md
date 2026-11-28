@@ -32,4 +32,5 @@ Pablo passed on ChatGPT's request for a first-time developer experience. Clone a
 - No real clone from GitHub; macOS and its installer branches were not tried.
 - Claude Code and Codex were not started in the new project, so the first-session instructions are untested in a live agent.
 - A project that later adds a remote gets a new identity; its records then name another repository and `update` refuses until reconciled.
-- `asdg init` does not add a second client to a project that already uses ASDG. A workshop-wide list of client projects was deferred, as asked. Not committed.
+- `asdg init` does not add a second client to a project that already uses ASDG. A workshop-wide list of client projects was deferred, as asked.
+- Committed as `a53349e` on the review branch `claude/bold-planck-tz14vw` only; it is not merged.

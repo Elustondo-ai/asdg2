@@ -38,4 +38,4 @@ Without a receipt, the planner adopted current adapters but never retired old on
 
 - No real client was touched, and `asdg2-update-client` still uses `push-replace`.
 - An empty folder may remain where removed adapters were; like `push-replace`, update never deletes directories.
-- Not committed.
+- Committed as `affc186` on the review branch `claude/bold-planck-tz14vw` only; it is not merged.
