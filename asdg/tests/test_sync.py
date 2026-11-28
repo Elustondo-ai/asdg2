@@ -715,5 +715,29 @@ class SyncTests(unittest.TestCase):
         self.assert_current(endpoints, upgrade=False)
         self.cli(self.canonical, 'upgrade', *endpoints, '--dry-run', code=1)  # promote and upgrade still need an origin.
 
+    def test_update_serves_another_clone_of_a_client_whose_receipt_names_another_folder(self):
+        endpoints = self.install_a()
+        self.update(endpoints)  # The receipt is written here, in the first developer's folder.
+        receipt = self.pilot / '.asdg/installation-ownership.json'
+        value = json.loads(receipt.read_text())
+        value['target'].update(root='/Users/someone/projects/pilot', git_common_dir='/Users/someone/projects/pilot/.git')
+        receipt.write_bytes(encoded(value))  # As an earlier engine recorded it on another machine.
+        self.commit(self.pilot)
+        clone = self.area / 'second developer' / 'pilot'
+        git(self.area, 'clone', '-q', str(self.pilot), str(clone))
+        git(clone, 'remote', 'set-url', 'origin', PILOT)
+        self.commit_b()
+        here = ('--source', str(self.canonical), '--target', str(clone))
+        preview = self.cli(self.canonical, 'update', *here, '--dry-run')
+        self.assertEqual(preview['conflicts'], [])
+        self.cli(self.canonical, 'update', *here, '--apply', '--plan', preview['plan_id'])
+        from cli_clients import claude_adapter
+        self.assertEqual((clone / '.claude/skills/asdg-help/SKILL.md').read_bytes(), claude_adapter(self.canonical, 'asdg-help'))
+        self.assertTrue(self.cli(clone, 'verify')['structure_ok'])
+        written = json.loads((clone / '.asdg/installation-ownership.json').read_text())['target']
+        self.assertEqual(sorted(written), ['binding_sha256', 'project_id', 'repository'])  # No machine paths are committed.
+        again = self.cli(self.canonical, 'update', *here, '--dry-run')
+        self.assertEqual((again['changes'], again['unchanged']), ([], True))
+
 if __name__ == '__main__':
     unittest.main()

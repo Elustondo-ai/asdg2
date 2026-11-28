@@ -39065,6 +39065,96 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/docs/push-replace.md",
+      "sha256": "0919593f201c6915d181e11fd19ec30a4eb328d4bb2de6970cefa1014278db5c",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T21:29:47.499492+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Bind the ownership receipt to the project, not to a folder, so any clone or worktree of a client can update",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "5f412b7c70d5411369d3c407d03f309d7614c8b19cf6ccee95581d201da2298f",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_push.md",
+      "sha256": "5f81d6557d68691f6fba1b10997560ba8a8d3173b27c8d2e6bc0f7d99ffa5048",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T21:29:47.499492+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Bind the ownership receipt to the project, not to a folder, so any clone or worktree of a client can update",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "7536e54b54038e3d46b0c547c02273ac06c9a58814a8eedc2c728c4726a53d0e",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/scripts/lib/cli_push_inventory.md",
+      "sha256": "26869ddfe6d113ffcbe0ec7945859be45c5a5ddc5fbdc9a96c6f4f54d18056e2",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T21:29:47.499492+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Bind the ownership receipt to the project, not to a folder, so any clone or worktree of a client can update",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "928e76fba7ad1f1b761efa24bed50304e3cc0591280d7017ee5dba82eb08c3fe",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_push_inventory.md",
+      "sha256": "c0e7966fb3760c10ecb7a1012eaa322f8248dc793bcf2fc8a60618948584a4af",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T21:29:47.499492+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Bind the ownership receipt to the project, not to a folder, so any clone or worktree of a client can update",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "6e7745d3f0006861a67bb5a7b1d1b1b12b5e33d375775a6c037a42e7518e6b9c",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/tests/test_sync.md",
+      "sha256": "cc55e07d348faf365a148817f2636da4d43405cb2832fb64426ccaed8a727804",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-11-28T21:29:47.499492+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Bind the ownership receipt to the project, not to a folder, so any clone or worktree of a client can update",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "578e2af1e4393d6fbca8391407a7d4823b6aedd7c056e6d55410f9de8ac42ec5",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"

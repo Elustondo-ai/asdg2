@@ -23,7 +23,7 @@ With `strategy='update'`, `asdg/` follows upgrade's baseline and classifier: a f
 
 ## State and effects
 
-Ownership has no clock value. Material equality excludes transaction provenance so repeat runs do not recursively replace receipts. The plan binds fixed audit intent; timestamps and realized ledger bytes belong to execution.
+Ownership has no clock value and no machine path: the receipt records only the portable target, so it can be committed and used from any clone, while each plan still binds the full worktree identity. Material equality excludes transaction provenance so repeat runs do not recursively replace receipts. The plan binds fixed audit intent; timestamps and realized ledger bytes belong to execution.
 
 The synchronization record remains an `upgrade` with a `push-replace` or `update` method, preserving other upstreams; its file hashes stay the package's, so a kept edit keeps the package version as its baseline. A matching commit establishes build identity; a working snapshot removes stale attribution. Project binding, sprint state and documents remain unchanged.
 

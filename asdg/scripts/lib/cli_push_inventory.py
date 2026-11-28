@@ -396,6 +396,18 @@ def _entry_scope(entry):
                 raise Conflict('Original owned value hash mismatch: ' + name)
 
 
+PORTABLE_TARGET = ('repository', 'project_id', 'binding_sha256')
+
+
+def portable_target(target: dict) -> dict:
+    """The project as every clone and worktree of it sees it; machine paths belong to one checkout only.
+
+    The committed receipt records just this, so another developer's clone can update. A plan still binds
+    the full target_identity, so each preview and apply stays tied to the exact worktree it inspected.
+    """
+    return {key: target.get(key) for key in PORTABLE_TARGET}
+
+
 def validate_ownership(value, target=None, clients=None) -> dict:
     """Check closed shape and exact scope; local receipt validity is not authentication."""
     canonical(value)
@@ -404,8 +416,8 @@ def validate_ownership(value, target=None, clients=None) -> dict:
         raise Conflict('Invalid or unsupported installation ownership receipt.')
     if value['source']['repository'].lower() not in CANONICAL_SOURCES:
         raise Conflict('Ownership receipt has a foreign source repository.')
-    if target is not None and value['target'] != target:
-        raise Conflict('Ownership receipt belongs to another project binding or worktree.')
+    if target is not None and portable_target(value['target']) != portable_target(target):
+        raise Conflict('Ownership receipt belongs to another project binding.')
     if clients is not None and set(value['clients']) != set(clients):
         raise Conflict('Ownership receipt client selection changed; reconcile explicitly.')
     paths = {}

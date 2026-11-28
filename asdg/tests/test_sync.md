@@ -40,4 +40,5 @@ The standalone regression exercises upgrade from a root canonical source and pro
 `test_verify_detects_a_second_edit_after_an_update_kept_the_first` edits a kept adapter and document again: `verify` and `update --verify` both report them.
 `test_update_removes_the_adapters_of_a_skill_removed_upstream` deletes the three unedited adapters of a skill B removes, on a client without a receipt.
 `test_update_serves_a_client_without_a_git_remote` updates a client whose remote was removed, named `local/pilot-s-project`, while `upgrade` still refuses it.
+`test_update_serves_another_clone_of_a_client_whose_receipt_names_another_folder` gives a receipt another machine's paths, clones the client elsewhere and updates the clone; the new receipt holds no machine paths.
 The two `test_update_conflicts_on_an_edited_adapter_removed_upstream` tests, without and with an earlier receipt, and `test_update_conflicts_when_a_new_managed_path_collides_with_a_project_file`, for an adapter and an `asdg/` file, use `assert_update_refused`: exactly the expected conflicts, a refused apply and a byte-identical client with nothing uncommitted.

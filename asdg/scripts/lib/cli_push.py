@@ -13,7 +13,7 @@ from cli_clients import INTEGRATIONS, integrations_bytes, resolve_clients
 from cli_files import Conflict
 from cli_model import CORE, now
 from cli_push_inventory import (MANIFEST, canonical, digest, legacy_distribution_inventory, load_ownership,
-                                read_safe, strict_json, target_identity, validated_source,
+                                portable_target, read_safe, strict_json, target_identity, validated_source,
                                 validate_ownership)
 from cli_sync_manifest import encoded, git, read_state
 
@@ -236,7 +236,7 @@ def preview(source_path, target_path, *, strategy='replace'):
     material = {'schema_version': 1, 'kind': 'asdg-installation-ownership',
                 'evidence_status': 'LOCAL_UNAUTHENTICATED_EVIDENCE',
                 'catalog_schema_version': 2, 'catalog_sha256': source['catalog_sha256'],
-                'source': source['identity'], 'target': target, 'clients': clients, 'entries': entries}
+                'source': source['identity'], 'target': portable_target(target), 'clients': clients, 'entries': entries}
     payload_changes = _changes(root, desired)
     unchanged = prior is not None and _receipt_material(prior) == material and not payload_changes
     basis = {'schema_version': 1, 'source': source['identity'], 'target': target, 'clients': clients,

@@ -86,8 +86,6 @@
       },
       "required": [
         "repository",
-        "root",
-        "git_common_dir",
         "project_id",
         "binding_sha256"
       ]

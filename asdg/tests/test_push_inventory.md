@@ -13,6 +13,6 @@ These tests exercise the read-only ownership boundary before a replacement plan 
 
 Run `python3 -B -m unittest discover -s tests -p test_push_inventory.py -v` from the canonical source. The fixtures supply the ownership schema locally, allowing source-package assembly to proceed independently of these checks.
 
-The tests cover deterministic JSON, duplicate-key rejection, canonical origin checks, source integrity, exact commit attribution, linked/nested path rejection, unknown-file preservation, receipt closure, target/client binding, overlapping claims and original-value hashes.
+The tests cover deterministic JSON, duplicate-key rejection, canonical origin checks, source integrity, exact commit attribution, linked/nested path rejection, unknown-file preservation, receipt closure, target binding by repository, project ID and binding hash (another folder is accepted, a receipt without paths validates), client binding, overlapping claims and original-value hashes.
 
 They do not authenticate local receipts, test native Claude/Codex discovery, or prove transaction recovery. Those responsibilities belong to separate integration and transaction tests.
