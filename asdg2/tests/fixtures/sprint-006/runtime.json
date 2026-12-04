@@ -1,0 +1,11 @@
+{
+  "active": true,
+  "sprint_id": "006",
+  "items": {
+    "S006-REL1": ["app/release/"],
+    "S006-FIX": ["app/screens/"],
+    "S006-RELOAD": ["app/storage/"],
+    "S006-X": ["app/settings/"]
+  },
+  "since": "2026-11-20T09:05:00+00:00"
+}

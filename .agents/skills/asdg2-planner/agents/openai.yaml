@@ -1,0 +1,5 @@
+interface:
+  display_name: "ASFG2 Planner"
+  default_prompt: "Use $asdg2-planner."
+policy:
+  allow_implicit_invocation: false

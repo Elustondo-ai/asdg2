@@ -1,0 +1,5 @@
+interface:
+  display_name: "ASDG2: Project Plan Sync"
+  default_prompt: "Use $asdg2-project-plan-sync."
+policy:
+  allow_implicit_invocation: false
