@@ -33,7 +33,7 @@ Keep editable diagram sources and accessible labels; inspect rendering, legibili
 Review representative rendered documents as well as source. Counting alone cannot certify readability.
 Graphical interfaces also require a plain-language opening and a captioned [representative screenshot or labelled mockup](gui-visuals.md).
 See the [assessment example](../../skills/asdg-documentation/example.md).
-Every maintained programming source file has a [human-readable interface companion](code-companions.md), updated with code changes.
+Orient readers with a short [folder README](code-companions.md#folder-readmes) in each maintained source directory. Every maintained programming source file has a [human-readable interface companion](code-companions.md), updated with code changes.
 Apply the [documentation review criteria](documentation-review.md); missing or inaccurate explanations remain reported gaps.
 
 ## Review history without clutter

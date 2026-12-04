@@ -39155,6 +39155,96 @@
         "visible_review_markers": [],
         "approval_binding": "Legacy declarations only; no approval inferred or transferred."
       }
+    },
+    {
+      "path": "asdg/00-governance/docs/code-companions.md",
+      "sha256": "538df627a592382a87e85894453566c6cbbd05d3b029f5c8f3086c6313bed3a4",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-12-02T20:34:18.688430+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Require short linked README guides for maintained source folders during authoring and review.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "7bbdcf58b916281b5c5454dea927bb7f7438823a7647002e156db121e568c1ea",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/00-governance/docs/documentation-review.md",
+      "sha256": "cf7f395aba1fb1ea485ea6446ef412b99a9e5c238427c64051cbc7a5e89d255b",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-12-02T20:34:18.688430+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Require short linked README guides for maintained source folders during authoring and review.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "2f8bd0af880a61767554ab08f923283cec8a5ececea2941dd6fee6ee6e530b5a",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/00-governance/docs/documentation-standard.md",
+      "sha256": "16ad968db1ffca24348f4e037d33655c1ab0858176013436274409334e8cf238",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-12-02T20:34:18.688430+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Require short linked README guides for maintained source folders during authoring and review.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "eb811e008c1010c51db431f97f04c5c815bed1e3a962738a1a76ec3f95626081",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/AGENTS.md",
+      "sha256": "64f286da9fd94da8cc96499cda42ec01a12843e5b2fbfffd442010461df363bb",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-12-02T20:34:18.688430+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Require short linked README guides for maintained source folders during authoring and review.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "bbb8fc2f5af6173707d7085816f217f638efda4bf2a38af14a27eb9d346d8e47",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
+    },
+    {
+      "path": "asdg/skills/asdg-documentation/SKILL.md",
+      "sha256": "8603202905f8e78b8016c9f7b51a9901c384c5772310c2ba979b7667efb84edb",
+      "event": "AI-MODIFIED",
+      "recorded_at": "2026-12-02T20:34:18.688430+00:00",
+      "human_approval": null,
+      "provenance": {
+        "role_id": "MAINTAINER",
+        "requester": "Pablo",
+        "scope": "Require short linked README guides for maintained source folders during authoring and review.",
+        "authority": "Workshop maintenance; no ASDG role applies in the workshop"
+      },
+      "previous_state": {
+        "sha256": "4c3f4e0e49980282d341399464aa0bf320dc51192337443caf181d70d32623dd",
+        "visible_review_markers": [],
+        "approval_binding": "Legacy declarations only; no approval inferred or transferred."
+      }
     }
   ],
   "distribution_version": "0.3.0-pilot.2"

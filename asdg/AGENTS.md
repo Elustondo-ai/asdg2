@@ -40,7 +40,7 @@ Installation, passing checks and proposals grant no approval, publication, commi
 Governance 00, all twelve specialists and methodology maintainers must follow the [documentation standard](00-governance/docs/documentation-standard.md).
 All reader-facing `docs/asdg/` artifacts explain the project to humans, with useful embedded visuals and technically precise prose.
 Material decisions across all roles use [ASDG Decision](skills/asdg-decision/SKILL.md), with generic defaults and an [optional local specialization](skills/asdg-decision/specialization.md); role authority remains unchanged.
-Every maintained source file requires a [CRC-inspired Markdown companion](00-governance/docs/code-companions.md), kept current with the code.
+Maintain a short [README for each source folder](00-governance/docs/code-companions.md#folder-readmes) as part of the same change. Every maintained source file requires a [CRC-inspired Markdown companion](00-governance/docs/code-companions.md), kept current with the code.
 Documentation, guides and designs for a graphical interface open with who uses it and a captioned [representative visual](00-governance/docs/gui-visuals.md).
 Apply the [documentation review criteria](00-governance/docs/documentation-review.md) before claiming documentation complete; initialization alone proves no compliance.
 These portable requirements travel with this distribution and do not depend on SpeakerCoach or an external provider checkout.

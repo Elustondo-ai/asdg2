@@ -20,7 +20,7 @@ Treat all human-readable artifacts under `docs/asdg/` as explanations for people
 Keep machine records and implementation evidence available without making readers decode logs to understand the project.
 Inspect rendered visuals and Markdown; a decorative image or a list of signatures does not satisfy the explanation requirement.
 Navigation-only indexes, brief change notes and reference appendices may link to the substantive visual rather than duplicate it.
-Check maintained application code, methodology tooling, scripts and tests in every language, including Python, TypeScript and JavaScript.
+Within the reviewed source tree, open each folder README, check its stated purpose against the contents, and follow its entry-point and child-guide links. Report missing or stale guides by path. Check maintained application code, methodology tooling, scripts and tests in every language, including Python, TypeScript and JavaScript.
 Generated code and third-party dependencies follow the exclusions in the companion contract; document their maintained integration boundaries.
 Update companions in the same change as their source contracts; reconcile renamed files and incoming links.
 For an existing project, report missing companions and stale explanations explicitly; never infer coverage from initialization or folder structure.

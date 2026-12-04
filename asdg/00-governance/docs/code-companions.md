@@ -7,6 +7,13 @@ Use the same stem, such as `example.py` → `example.md`.
 If multiple source extensions share a stem, use unambiguous names such as `example.py.md` and `example.ts.md`.
 Preserve an existing useful companion rather than replacing it with a template.
 
+## Folder READMEs
+
+Give each maintained source directory a short `README.md`, including source roots and folders that group features, scripts, tests or other source directories. Skip generated output, caches and vendored dependencies.
+Explain in a few sentences what belongs here and how this folder relates to its parent or callers. Use the role the code actually plays, such as a data layer, feature, route or shared component.
+Link to a good first source file or companion. In a grouping folder, link to the child guides and give a short reason to open each one.
+Extend useful existing READMEs in place. When adding, moving or changing a source folder’s responsibility, update its guide and the affected parent or incoming links in the same change.
+
 ## Explain the component as an engineer would
 
 Use Class–Responsibility–Collaborator (CRC) thinking for a class, module, script or component; do not invent classes where none exist.

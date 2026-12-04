@@ -32,7 +32,9 @@ Keep editable diagram sources with supporting assets such as `images/`; use `bui
 Optional presentation tools may derive slides; they are not included in this core.
 See the [readable assessment example](example.md).
 
-## Source companions
+## Folder guides and source companions
+
+On a documentation baseline, cover the maintained source tree. On subsequent changes, create or refresh [folder READMEs](../../00-governance/docs/code-companions.md#folder-readmes) in affected directories and update navigation in their parents.
 
 For every maintained programming file, follow the [CRC-inspired companion standard](../../00-governance/docs/code-companions.md).
 Read the implementation and its callers; explain purpose, responsibilities, types, functions, collaborators and effects.

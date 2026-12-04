@@ -4,18 +4,27 @@ This repository is where the ASDG methodology is maintained. The methodology its
 
 ## Quick Start
 
+### Install ASDG2 in your Computer
+
 ```bash
-# Once per developer
+# Install ASDG in your computer
 git clone https://github.com/Elustondo-ai/asdg2.git
 cd asdg2
 ./install.sh
 asdg --version
+```
+
+### Initialize ASDG in your Project
+
+```bash
 # From any existing project the developer chooses
 cd ~/projects/my-app
 asdg init
 # Later, from that same project
 asdg update
 ```
+
+## Notes:
 
 - **`./install.sh`** needs Git and Python 3.9 or newer; `asdg update` in a Codex project needs 3.11 or newer. It puts the `asdg` command in `~/.local/bin` and records this checkout in `~/.config/asdg/config.json`. If `~/.local/bin` is not on your PATH, it offers to add it and prints the line to run in the current terminal. Nothing is built: `asdg init` installs straight from this checkout.
 - **`asdg init`** adopts ASDG in the current Git project only. It asks whether you use Claude Code, Codex or both, shows the files it will add, applies them when you say yes, verifies the result and tells you how to start your first ASDG session.
