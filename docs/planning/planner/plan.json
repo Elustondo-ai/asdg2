@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "revision": 4,
+  "project": {
+    "name": "asdg2 workshop",
+    "repository": "Elustondo-ai/asdg2",
+    "product_goal": null,
+    "sprint_owner": "Pablo",
+    "humans": [
+      "Pablo"
+    ],
+    "backlog_sources": [
+      "docs/planning"
+    ],
+    "source_ref": "main"
+  },
+  "github": {
+    "owner": "Elustondo-ai",
+    "repository": "Elustondo-ai/asdg2",
+    "project_url": "https://github.com/orgs/Elustondo-ai/projects/4",
+    "note": "Live target for /asdg2-project-plan-sync. Record it with sync-target or by passing OWNER/REPO PROJECT_URL to the skill."
+  },
+  "definition_of_done": [
+    {
+      "id": "criteria",
+      "text": "Every acceptance criterion has current pass evidence"
+    },
+    {
+      "id": "tests",
+      "text": "asdg2-check results are reported: what passed, failed and was not run"
+    },
+    {
+      "id": "docs",
+      "text": "companion pages are current and a change record is written under docs/changes"
+    }
+  ],
+  "definition_of_done_source": "AGENTS.md#how-to-work (proposed by ASFG2-07; not yet agreed)",
+  "backlog_order": {
+    "decided_by": null,
+    "note": "Proposed by ASFG2-07 from the priority each story records. Pablo decides the order."
+  },
+  "references": [
+    "docs/planning/planner-state-machine.md"
+  ],
+  "items": [
+    {
+      "id": "architecture-specialists",
+      "type": "story",
+      "title": "Create the architecture specialists",
+      "source": "docs/planning/architecture-specialists.md",
+      "status": "proposed",
+      "priority": "Next story",
+      "order": 1,
+      "owner": null,
+      "sprint": null,
+      "depends_on": [],
+      "paths": [],
+      "criteria": [],
+      "criteria_source": "docs/planning/architecture-specialists.md#acceptance-criteria"
+    },
+    {
+      "id": "planner-scrum-enforcement",
+      "type": "story",
+      "title": "Give 07 Planning ownership of Scrum advice, checks and GitHub visibility",
+      "source": "docs/planning/planner-scrum-enforcement.md",
+      "status": "proposed",
+      "priority": "Important to Pablo; sprint and sequence are open",
+      "order": 2,
+      "owner": null,
+      "sprint": null,
+      "depends_on": [],
+      "paths": [],
+      "criteria": [],
+      "criteria_source": "docs/planning/planner-scrum-enforcement.md#acceptance-criteria",
+      "notes": "A workshop implementation of ASFG2-07 (asdg2/planner/) is ready for review. The story stays Proposed until Pablo decides."
+    },
+    {
+      "id": "stage-10-documenter",
+      "type": "story",
+      "title": "Add the Stage 10 Documenter",
+      "source": "docs/planning/stage-10-documenter.md",
+      "status": "proposed",
+      "priority": "",
+      "order": 3,
+      "owner": null,
+      "sprint": null,
+      "depends_on": [],
+      "paths": [],
+      "criteria": [],
+      "criteria_source": "docs/planning/stage-10-documenter.md#acceptance-criteria"
+    },
+    {
+      "id": "shared-and-specialist-knowledge",
+      "type": "story",
+      "title": "How much does every ASFG specialist need to know?",
+      "source": "docs/planning/shared-and-specialist-knowledge.md",
+      "status": "proposed",
+      "priority": "Unassigned",
+      "order": 4,
+      "owner": null,
+      "sprint": null,
+      "depends_on": [],
+      "paths": [],
+      "criteria": [],
+      "criteria_source": "docs/planning/shared-and-specialist-knowledge.md#acceptance-criteria-for-the-discussion"
+    },
+    {
+      "id": "context-specialist-purpose",
+      "type": "story",
+      "title": "Give 01 Context a clear job and a worked example",
+      "source": "docs/planning/context-specialist-purpose.md",
+      "status": "proposed",
+      "priority": "Unassigned",
+      "order": null,
+      "owner": null,
+      "sprint": null,
+      "depends_on": [],
+      "paths": [],
+      "criteria": [],
+      "criteria_source": "docs/planning/context-specialist-purpose.md#acceptance-criteria"
+    },
+    {
+      "id": "asfg-common-and-governance",
+      "type": "story",
+      "title": "Explore ASFG Common and 00 Governance as a management specialist",
+      "source": "docs/planning/asfg-common-and-governance.md",
+      "status": "proposed",
+      "priority": "Unranked",
+      "order": null,
+      "owner": null,
+      "sprint": null,
+      "depends_on": [
+        "planner-scrum-enforcement"
+      ],
+      "paths": [],
+      "criteria": [],
+      "criteria_source": "docs/planning/asfg-common-and-governance.md#what-the-exploration-should-deliver",
+      "notes": "Review point, as written: second pass through 00 Governance after the 07 Planner work."
+    },
+    {
+      "id": "scrum-certification-assessment",
+      "type": "task",
+      "parent": "planner-scrum-enforcement",
+      "title": "Decide whether to seek a formal Scrum certification assessment",
+      "source": "asdg2/planner/scrum-guidance.md#open-item-formal-certification-assessment",
+      "status": "proposed",
+      "priority": "",
+      "order": null,
+      "owner": null,
+      "sprint": null,
+      "depends_on": [],
+      "paths": [],
+      "criteria": [],
+      "notes": "Open until a scheme, assessor, scope and assessment evidence are named; none has been supplied."
+    }
+  ],
+  "sprints": []
+}

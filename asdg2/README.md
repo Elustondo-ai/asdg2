@@ -23,8 +23,10 @@ flowchart LR
 | [`asdg2-sandbox`](skills/asdg2-sandbox/SKILL.md) | To install the product into a sample project for a first trial | Only when asked |
 | [`asdg2-update-client`](skills/asdg2-update-client/SKILL.md) | To update a project that already has ASDG | Only when asked |
 | [`asdg2-publish`](skills/asdg2-publish/SKILL.md) | To publish a version as a GitHub release; not yet run in this layout | Only when asked |
+| [`asdg2-planner`](skills/asdg2-planner/SKILL.md) | To ask ASFG2-07 where the backlog or a sprint stands, or request a gated transition | Only when asked |
+| [`asdg2-project-plan-sync`](skills/asdg2-project-plan-sync/SKILL.md) | To preview the plan against a GitHub Project and its Issues, and apply it once you approve | Only when asked |
 
-In Claude Code type `/asdg2-check`; in Codex type `$asdg2-check`. The three that write outside this repository never start on an agent's own initiative.
+In Claude Code type `/asdg2-check`; in Codex type `$asdg2-check`. The skills that write outside this repository never start on an agent's own initiative.
 
 ## The tools
 
@@ -34,6 +36,8 @@ In Claude Code type `/asdg2-check`; in Codex type `$asdg2-check`. The three that
 | [`register_skills.py`](tools/register_skills.md) | Writes the adapters for both tools from `asdg2/skills/`, or checks that they are current |
 | [`asdg_command.py`](tools/asdg_command.md) | The developer's `asdg` command: `init` and `update` a chosen project from this checkout |
 | [`install_command.py`](tools/install_command.md) | Run by the root `install.sh`: puts `asdg` on the PATH and records this checkout |
+
+[`planner/`](planner/README.md) holds the ASFG2-07 Planner that the skill runs as `python3 asdg2/planner/cli.py`: advice, gated transitions, write checks and GitHub sync. Its tests are `tests/test_planner_*.py`; the live one runs only against a named test target.
 
 ## Adding or changing a skill
 

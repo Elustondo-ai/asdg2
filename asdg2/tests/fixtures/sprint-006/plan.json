@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "revision": 0,
+  "fixture_note": "Modeled on docs/planning/planner-state-machine.md#acceptance-example--lifebuckets-sprint-006. Criterion texts paraphrase that example; links, revisions and the unrelated task S006-X are invented test data, not LifeBuckets records.",
+  "project": {
+    "name": "LifeBuckets Sprint 006 (fixture)",
+    "repository": "example-owner/lifebuckets-fixture",
+    "product_goal": "Fixture stand-in: people review and update their LifeBuckets from the hosted app.",
+    "sprint_owner": "Pablo",
+    "humans": ["Pablo"],
+    "backlog_sources": []
+  },
+  "github": {"owner": "example-owner", "project_url": "https://github.com/users/example-owner/projects/6"},
+  "definition_of_done": [
+    {"id": "criteria", "text": "Every acceptance criterion has current pass evidence"},
+    {"id": "tests", "text": "automated test results are linked"},
+    {"id": "docs", "text": "affected user and developer documentation is updated and linked"}
+  ],
+  "items": [
+    {"id": "E-HOSTED", "type": "epic", "title": "Hosted LifeBuckets releases", "status": "in_progress", "priority": "High", "order": 1,
+     "owner": "Pablo", "source": "fixture", "depends_on": [], "paths": [], "criteria": [], "sprint": null},
+    {"id": "S006-REL1", "type": "story", "parent": "E-HOSTED", "title": "Release 1 is live and verified on the hosted app",
+     "status": "done", "priority": "High", "order": 2, "owner": "11 DevOps", "source": "fixture", "sprint": "006",
+     "goal_link": "Puts release 1 in users' hands, verified on the hosted app.", "depends_on": [], "paths": ["app/release/"],
+     "criteria": [
+       {"id": "AC14", "text": "Release 1 behaviour is verified on the hosted app", "status": "pass", "hosted": true, "owner": "10 Review and Release",
+        "scope_note": "Scoped to release 1, the release it verified.",
+        "evidence": [{"kind": "hosted check", "link": "https://example.invalid/lifebuckets/checks/ac14-release-1", "owner": "10 Review and Release", "deployed_version": "release-1", "revision": "r1abc12"}]},
+       {"id": "AC15", "text": "The remaining hosted checks for release 1 pass", "status": "unverified", "hosted": true, "owner": "10 Review and Release",
+        "awaits": "release-1", "remaining": "two of four hosted checks not yet run",
+        "evidence": [{"kind": "partial hosted check", "link": "https://example.invalid/lifebuckets/checks/ac15-partial", "owner": "10 Review and Release", "deployed_version": "release-1"}]}
+     ],
+     "dod": {"tests": [{"link": "https://example.invalid/lifebuckets/ci/r1abc12", "owner": "09 Build and Test"}], "docs": []}},
+    {"id": "S006-FIX", "type": "story", "parent": "E-HOSTED", "title": "Tested screen fixes reach the hosted app",
+     "status": "in_progress", "priority": "High", "order": 3, "owner": "09 Build and Test", "source": "fixture", "sprint": "006",
+     "goal_link": "Delivers the tested screen fixes to users.", "depends_on": [], "paths": ["app/screens/"],
+     "blocked_reason": "tested at r2def45, awaiting deployment as release-2",
+     "criteria": [
+       {"id": "AC16", "text": "Fixed screen 1 works on the hosted app", "status": "unverified", "hosted": true, "awaits": "release-2", "owner": "10 Review and Release", "evidence": []},
+       {"id": "AC17", "text": "Fixed screen 2 works on the hosted app", "status": "unverified", "hosted": true, "awaits": "release-2", "owner": "10 Review and Release", "evidence": []},
+       {"id": "AC18", "text": "Fixed screen 3 works on the hosted app and Pablo accepts it", "status": "unverified", "hosted": true, "awaits": "release-2", "owner": "10 Review and Release", "human_acceptance": true, "evidence": []}
+     ],
+     "dod": {"tests": [{"link": "https://example.invalid/lifebuckets/ci/r2def45", "owner": "09 Build and Test"}], "docs": [{"link": "https://example.invalid/lifebuckets/wiki/screens", "owner": "10 Documenter"}]}},
+    {"id": "S006-RELOAD", "type": "story", "parent": "E-HOSTED", "title": "Data survives a reload after the next release",
+     "status": "in_progress", "priority": "Medium", "order": 4, "owner": "09 Build and Test", "source": "fixture", "sprint": "006",
+     "goal_link": "Confirms the fixes hold across a release and reload.", "depends_on": ["S006-FIX"], "paths": ["app/storage/"],
+     "criteria": [
+       {"id": "AC19", "text": "After the subsequent release, a reload keeps the user's data", "status": "unverified", "hosted": true, "awaits": "release-3", "owner": "10 Review and Release", "evidence": []}
+     ],
+     "dod": {}},
+    {"id": "S006-X", "type": "task", "title": "Restyle the settings page (fixture: unrelated to the goal)",
+     "status": "in_progress", "priority": "Low", "order": 5, "owner": "09 Build and Test", "source": "fixture", "sprint": "006",
+     "goal_link": "", "depends_on": [], "paths": ["app/settings/"],
+     "criteria": [{"id": "X1", "text": "The settings page uses the new palette", "status": "unverified", "owner": "09 Build and Test", "evidence": []}],
+     "dod": {}},
+    {"id": "S007-SHEETS", "type": "story", "title": "LifeBucket changes reach the designated Google Sheet", "status": "proposed",
+     "priority": "", "order": 6, "owner": null, "source": "fixture", "sprint": null, "depends_on": [], "paths": [], "criteria": []}
+  ],
+  "sprints": [
+    {"id": "006", "state": "active", "branch": "sprint-006",
+     "goal": "Release 1 and the tested screen fixes are live on the hosted app and verified against AC14-AC19.",
+     "items": ["S006-REL1", "S006-FIX", "S006-RELOAD", "S006-X"],
+     "deployments": [
+       {"version": "release-1", "environment": "production", "status": "live", "contents": "release 1", "owner": "Pablo"},
+       {"version": "release-2", "environment": "production", "status": "awaiting deployment", "contents": "the tested screen fixes at r2def45", "owner": "Pablo"},
+       {"version": "release-3", "environment": "production", "status": "planned", "contents": "the subsequent release for the reload check", "owner": "Pablo"}
+     ],
+     "artifacts": [
+       {"id": "pre-code-review", "title": "Pre-code review page", "owner": "02 Purpose", "gate": "ready", "required": true, "link": "https://example.invalid/lifebuckets/review/006-pre-code"},
+       {"id": "review-page", "title": "Sprint review page", "owner": "ASFG2-07", "gate": "review", "required": true, "link": null},
+       {"id": "status-deck", "title": "Project status deck", "owner": "10 Documenter", "gate": "after close", "required": false, "link": null}
+     ],
+     "approvals": [{"kind": "plan", "actor": "Pablo", "scope_revision": "recorded before this fixture", "at": "2026-11-20T09:00:00+00:00"}],
+     "transitions": [{"event": "start", "from": "ready", "to": "active", "actor": "Pablo", "at": "2026-11-20T09:05:00+00:00", "reason": "", "evidence": {}}]},
+    {"id": "007", "state": "draft", "branch": "sprint-007", "goal": "", "items": [], "deployments": [], "artifacts": [], "approvals": [], "transitions": []}
+  ]
+}

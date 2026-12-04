@@ -1,0 +1,329 @@
+{
+  "items": {
+    "architecture-specialists": {
+      "issue": 2,
+      "url": "https://github.com/Elustondo-ai/asdg2/issues/2",
+      "base": {
+        "title": "Create the architecture specialists",
+        "body": "<!-- asfg2-planner:architecture-specialists -->\n**Story** architecture-specialists · owner unassigned\nSource: [docs/planning/architecture-specialists.md](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/architecture-specialists.md)\nAcceptance criteria: [docs/planning/architecture-specialists.md#acceptance-criteria](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/architecture-specialists.md#acceptance-criteria)\n\n_Kept by ASFG2-07 from the plan. Comment here; change scope and status through the Planner._",
+        "state": "OPEN",
+        "Status": "Backlog",
+        "Priority": "Next story",
+        "Order": "1",
+        "Sprint": "",
+        "Sprint Goal": "",
+        "Owner": "",
+        "Type": "story",
+        "Parent": "",
+        "Blocked by": "",
+        "Evidence": ""
+      }
+    },
+    "planner-scrum-enforcement": {
+      "issue": 3,
+      "url": "https://github.com/Elustondo-ai/asdg2/issues/3",
+      "base": {
+        "title": "Give 07 Planning ownership of Scrum advice, checks and GitHub visibility",
+        "body": "<!-- asfg2-planner:planner-scrum-enforcement -->\n**Story** planner-scrum-enforcement · owner unassigned\nSource: [docs/planning/planner-scrum-enforcement.md](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/planner-scrum-enforcement.md)\nAcceptance criteria: [docs/planning/planner-scrum-enforcement.md#acceptance-criteria](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/planner-scrum-enforcement.md#acceptance-criteria)\nNote: A workshop implementation of ASFG2-07 (asdg2/planner/) is ready for review. The story stays Proposed until Pablo decides.\n\n_Kept by ASFG2-07 from the plan. Comment here; change scope and status through the Planner._",
+        "state": "OPEN",
+        "Status": "Backlog",
+        "Priority": "Important to Pablo; sprint and sequence are open",
+        "Order": "2",
+        "Sprint": "",
+        "Sprint Goal": "",
+        "Owner": "",
+        "Type": "story",
+        "Parent": "",
+        "Blocked by": "",
+        "Evidence": ""
+      }
+    },
+    "stage-10-documenter": {
+      "issue": 4,
+      "url": "https://github.com/Elustondo-ai/asdg2/issues/4",
+      "base": {
+        "title": "Add the Stage 10 Documenter",
+        "body": "<!-- asfg2-planner:stage-10-documenter -->\n**Story** stage-10-documenter · owner unassigned\nSource: [docs/planning/stage-10-documenter.md](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/stage-10-documenter.md)\nAcceptance criteria: [docs/planning/stage-10-documenter.md#acceptance-criteria](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/stage-10-documenter.md#acceptance-criteria)\n\n_Kept by ASFG2-07 from the plan. Comment here; change scope and status through the Planner._",
+        "state": "OPEN",
+        "Status": "Backlog",
+        "Priority": "",
+        "Order": "3",
+        "Sprint": "",
+        "Sprint Goal": "",
+        "Owner": "",
+        "Type": "story",
+        "Parent": "",
+        "Blocked by": "",
+        "Evidence": ""
+      }
+    },
+    "shared-and-specialist-knowledge": {
+      "issue": 5,
+      "url": "https://github.com/Elustondo-ai/asdg2/issues/5",
+      "base": {
+        "title": "How much does every ASFG specialist need to know?",
+        "body": "<!-- asfg2-planner:shared-and-specialist-knowledge -->\n**Story** shared-and-specialist-knowledge · owner unassigned\nSource: [docs/planning/shared-and-specialist-knowledge.md](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/shared-and-specialist-knowledge.md)\nAcceptance criteria: [docs/planning/shared-and-specialist-knowledge.md#acceptance-criteria-for-the-discussion](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/shared-and-specialist-knowledge.md#acceptance-criteria-for-the-discussion)\n\n_Kept by ASFG2-07 from the plan. Comment here; change scope and status through the Planner._",
+        "state": "OPEN",
+        "Status": "Backlog",
+        "Priority": "Unassigned",
+        "Order": "4",
+        "Sprint": "",
+        "Sprint Goal": "",
+        "Owner": "",
+        "Type": "story",
+        "Parent": "",
+        "Blocked by": "",
+        "Evidence": ""
+      }
+    },
+    "context-specialist-purpose": {
+      "issue": 6,
+      "url": "https://github.com/Elustondo-ai/asdg2/issues/6",
+      "base": {
+        "title": "Give 01 Context a clear job and a worked example",
+        "body": "<!-- asfg2-planner:context-specialist-purpose -->\n**Story** context-specialist-purpose · owner unassigned\nSource: [docs/planning/context-specialist-purpose.md](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/context-specialist-purpose.md)\nAcceptance criteria: [docs/planning/context-specialist-purpose.md#acceptance-criteria](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/context-specialist-purpose.md#acceptance-criteria)\n\n_Kept by ASFG2-07 from the plan. Comment here; change scope and status through the Planner._",
+        "state": "OPEN",
+        "Status": "Backlog",
+        "Priority": "Unassigned",
+        "Order": "",
+        "Sprint": "",
+        "Sprint Goal": "",
+        "Owner": "",
+        "Type": "story",
+        "Parent": "",
+        "Blocked by": "",
+        "Evidence": ""
+      }
+    },
+    "asfg-common-and-governance": {
+      "issue": 7,
+      "url": "https://github.com/Elustondo-ai/asdg2/issues/7",
+      "base": {
+        "title": "Explore ASFG Common and 00 Governance as a management specialist",
+        "body": "<!-- asfg2-planner:asfg-common-and-governance -->\n**Story** asfg-common-and-governance · owner unassigned\nSource: [docs/planning/asfg-common-and-governance.md](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/asfg-common-and-governance.md)\nAcceptance criteria: [docs/planning/asfg-common-and-governance.md#what-the-exploration-should-deliver](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/asfg-common-and-governance.md#what-the-exploration-should-deliver)\nBlocked by planner-scrum-enforcement (status proposed)\nNote: Review point, as written: second pass through 00 Governance after the 07 Planner work.\n\n_Kept by ASFG2-07 from the plan. Comment here; change scope and status through the Planner._",
+        "state": "OPEN",
+        "Status": "Blocked",
+        "Priority": "Unranked",
+        "Order": "",
+        "Sprint": "",
+        "Sprint Goal": "",
+        "Owner": "",
+        "Type": "story",
+        "Parent": "",
+        "Blocked by": "planner-scrum-enforcement (status proposed)",
+        "Evidence": ""
+      }
+    },
+    "scrum-certification-assessment": {
+      "issue": 8,
+      "url": "https://github.com/Elustondo-ai/asdg2/issues/8",
+      "base": {
+        "title": "Decide whether to seek a formal Scrum certification assessment",
+        "body": "<!-- asfg2-planner:scrum-certification-assessment -->\n**Task** scrum-certification-assessment · parent planner-scrum-enforcement · owner unassigned\nSource: [asdg2/planner/scrum-guidance.md#open-item-formal-certification-assessment](https://github.com/Elustondo-ai/asdg2/blob/main/asdg2/planner/scrum-guidance.md#open-item-formal-certification-assessment)\nNote: Open until a scheme, assessor, scope and assessment evidence are named; none has been supplied.\n\n_Kept by ASFG2-07 from the plan. Comment here; change scope and status through the Planner._",
+        "state": "OPEN",
+        "Status": "Backlog",
+        "Priority": "",
+        "Order": "",
+        "Sprint": "",
+        "Sprint Goal": "",
+        "Owner": "",
+        "Type": "task",
+        "Parent": "planner-scrum-enforcement",
+        "Blocked by": "",
+        "Evidence": ""
+      }
+    }
+  },
+  "last_success": "2026-12-04T18:29:14+00:00",
+  "journal": null,
+  "conflicts": [],
+  "project": {
+    "id": "PVT_kwDOFDBt9s4BuorB",
+    "number": 4,
+    "title": "asdg2 workshop plan",
+    "url": "https://github.com/orgs/Elustondo-ai/projects/4",
+    "fields": [
+      "Blocked by",
+      "Evidence",
+      "Order",
+      "Owner",
+      "Parent",
+      "Priority",
+      "Sprint",
+      "Sprint Goal",
+      "Status",
+      "Type"
+    ],
+    "views": [
+      {
+        "name": "View 1",
+        "number": 1,
+        "layout": "table",
+        "url": "https://github.com/orgs/Elustondo-ai/projects/4/views/1"
+      }
+    ]
+  },
+  "history": [
+    {
+      "token": "ebd6fb080efa81a1",
+      "approved_by": "Pablo",
+      "at": "2026-12-03T00:07:07+00:00",
+      "status": "complete"
+    },
+    {
+      "token": "8b2c085aba4f7a13",
+      "approved_by": "Pablo",
+      "at": "2026-12-04T18:27:40+00:00",
+      "status": "not converged"
+    },
+    {
+      "token": null,
+      "approved_by": null,
+      "at": "2026-12-04T18:29:14+00:00",
+      "status": "verified by read-only readback"
+    }
+  ],
+  "previous_targets": [
+    {
+      "repository": "Elustondo-ai/asdg2-sandbox",
+      "project": "https://github.com/orgs/Elustondo-ai/projects/3",
+      "items": {
+        "architecture-specialists": {
+          "issue": 13,
+          "url": "https://github.com/Elustondo-ai/asdg2-sandbox/issues/13",
+          "base": {
+            "title": "Create the architecture specialists",
+            "body": "<!-- asfg2-planner:architecture-specialists -->\n**Story** architecture-specialists · owner unassigned\nSource: [docs/planning/architecture-specialists.md](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/architecture-specialists.md)\nAcceptance criteria: [docs/planning/architecture-specialists.md#acceptance-criteria](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/architecture-specialists.md#acceptance-criteria)\n\n_Kept by ASFG2-07 from the plan. Comment here; change scope and status through the Planner._",
+            "state": "OPEN",
+            "Status": "Backlog",
+            "Priority": "Next story",
+            "Order": "1",
+            "Sprint": "",
+            "Sprint Goal": "",
+            "Owner": "",
+            "Type": "story",
+            "Parent": "",
+            "Blocked by": "",
+            "Evidence": ""
+          }
+        },
+        "planner-scrum-enforcement": {
+          "issue": 14,
+          "url": "https://github.com/Elustondo-ai/asdg2-sandbox/issues/14",
+          "base": {
+            "title": "Give 07 Planning ownership of Scrum advice, checks and GitHub visibility",
+            "body": "<!-- asfg2-planner:planner-scrum-enforcement -->\n**Story** planner-scrum-enforcement · owner unassigned\nSource: [docs/planning/planner-scrum-enforcement.md](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/planner-scrum-enforcement.md)\nAcceptance criteria: [docs/planning/planner-scrum-enforcement.md#acceptance-criteria](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/planner-scrum-enforcement.md#acceptance-criteria)\nNote: A workshop implementation of ASFG2-07 (asdg2/planner/) is ready for review. The story stays Proposed until Pablo decides.\n\n_Kept by ASFG2-07 from the plan. Comment here; change scope and status through the Planner._",
+            "state": "OPEN",
+            "Status": "Backlog",
+            "Priority": "Important to Pablo; sprint and sequence are open",
+            "Order": "2",
+            "Sprint": "",
+            "Sprint Goal": "",
+            "Owner": "",
+            "Type": "story",
+            "Parent": "",
+            "Blocked by": "",
+            "Evidence": ""
+          }
+        },
+        "stage-10-documenter": {
+          "issue": 15,
+          "url": "https://github.com/Elustondo-ai/asdg2-sandbox/issues/15",
+          "base": {
+            "title": "Add the Stage 10 Documenter",
+            "body": "<!-- asfg2-planner:stage-10-documenter -->\n**Story** stage-10-documenter · owner unassigned\nSource: [docs/planning/stage-10-documenter.md](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/stage-10-documenter.md)\nAcceptance criteria: [docs/planning/stage-10-documenter.md#acceptance-criteria](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/stage-10-documenter.md#acceptance-criteria)\n\n_Kept by ASFG2-07 from the plan. Comment here; change scope and status through the Planner._",
+            "state": "OPEN",
+            "Status": "Backlog",
+            "Priority": "",
+            "Order": "3",
+            "Sprint": "",
+            "Sprint Goal": "",
+            "Owner": "",
+            "Type": "story",
+            "Parent": "",
+            "Blocked by": "",
+            "Evidence": ""
+          }
+        },
+        "shared-and-specialist-knowledge": {
+          "issue": 16,
+          "url": "https://github.com/Elustondo-ai/asdg2-sandbox/issues/16",
+          "base": {
+            "title": "How much does every ASFG specialist need to know?",
+            "body": "<!-- asfg2-planner:shared-and-specialist-knowledge -->\n**Story** shared-and-specialist-knowledge · owner unassigned\nSource: [docs/planning/shared-and-specialist-knowledge.md](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/shared-and-specialist-knowledge.md)\nAcceptance criteria: [docs/planning/shared-and-specialist-knowledge.md#acceptance-criteria-for-the-discussion](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/shared-and-specialist-knowledge.md#acceptance-criteria-for-the-discussion)\n\n_Kept by ASFG2-07 from the plan. Comment here; change scope and status through the Planner._",
+            "state": "OPEN",
+            "Status": "Backlog",
+            "Priority": "Unassigned",
+            "Order": "4",
+            "Sprint": "",
+            "Sprint Goal": "",
+            "Owner": "",
+            "Type": "story",
+            "Parent": "",
+            "Blocked by": "",
+            "Evidence": ""
+          }
+        },
+        "context-specialist-purpose": {
+          "issue": 17,
+          "url": "https://github.com/Elustondo-ai/asdg2-sandbox/issues/17",
+          "base": {
+            "title": "Give 01 Context a clear job and a worked example",
+            "body": "<!-- asfg2-planner:context-specialist-purpose -->\n**Story** context-specialist-purpose · owner unassigned\nSource: [docs/planning/context-specialist-purpose.md](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/context-specialist-purpose.md)\nAcceptance criteria: [docs/planning/context-specialist-purpose.md#acceptance-criteria](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/context-specialist-purpose.md#acceptance-criteria)\n\n_Kept by ASFG2-07 from the plan. Comment here; change scope and status through the Planner._",
+            "state": "OPEN",
+            "Status": "Backlog",
+            "Priority": "Unassigned",
+            "Order": "",
+            "Sprint": "",
+            "Sprint Goal": "",
+            "Owner": "",
+            "Type": "story",
+            "Parent": "",
+            "Blocked by": "",
+            "Evidence": ""
+          }
+        },
+        "asfg-common-and-governance": {
+          "issue": 18,
+          "url": "https://github.com/Elustondo-ai/asdg2-sandbox/issues/18",
+          "base": {
+            "title": "Explore ASFG Common and 00 Governance as a management specialist",
+            "body": "<!-- asfg2-planner:asfg-common-and-governance -->\n**Story** asfg-common-and-governance · owner unassigned\nSource: [docs/planning/asfg-common-and-governance.md](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/asfg-common-and-governance.md)\nAcceptance criteria: [docs/planning/asfg-common-and-governance.md#what-the-exploration-should-deliver](https://github.com/Elustondo-ai/asdg2/blob/main/docs/planning/asfg-common-and-governance.md#what-the-exploration-should-deliver)\nBlocked by planner-scrum-enforcement (status proposed)\nNote: Review point, as written: second pass through 00 Governance after the 07 Planner work.\n\n_Kept by ASFG2-07 from the plan. Comment here; change scope and status through the Planner._",
+            "state": "OPEN",
+            "Status": "Blocked",
+            "Priority": "Unranked",
+            "Order": "",
+            "Sprint": "",
+            "Sprint Goal": "",
+            "Owner": "",
+            "Type": "story",
+            "Parent": "",
+            "Blocked by": "planner-scrum-enforcement (status proposed)",
+            "Evidence": ""
+          }
+        },
+        "scrum-certification-assessment": {
+          "issue": 19,
+          "url": "https://github.com/Elustondo-ai/asdg2-sandbox/issues/19",
+          "base": {
+            "title": "Decide whether to seek a formal Scrum certification assessment",
+            "body": "<!-- asfg2-planner:scrum-certification-assessment -->\n**Task** scrum-certification-assessment · parent planner-scrum-enforcement · owner unassigned\nSource: [asdg2/planner/scrum-guidance.md#open-item-formal-certification-assessment](https://github.com/Elustondo-ai/asdg2/blob/main/asdg2/planner/scrum-guidance.md#open-item-formal-certification-assessment)\nNote: Open until a scheme, assessor, scope and assessment evidence are named; none has been supplied.\n\n_Kept by ASFG2-07 from the plan. Comment here; change scope and status through the Planner._",
+            "state": "OPEN",
+            "Status": "Backlog",
+            "Priority": "",
+            "Order": "",
+            "Sprint": "",
+            "Sprint Goal": "",
+            "Owner": "",
+            "Type": "task",
+            "Parent": "planner-scrum-enforcement",
+            "Blocked by": "",
+            "Evidence": ""
+          }
+        }
+      },
+      "last_success": "2026-12-03T00:07:07+00:00",
+      "replaced": "2026-12-04T18:12:33+00:00"
+    }
+  ]
+}

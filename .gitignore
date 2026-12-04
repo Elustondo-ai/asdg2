@@ -3,3 +3,5 @@
 **/__pycache__/
 *.pyc
 .DS_Store
+# The Planner's lock file in its planning home.
+/docs/planning/planner/.lock
